@@ -182,7 +182,7 @@ input[type=range]:hover::-moz-range-thumb,input[type=range]:focus-visible::-moz-
 #compositionWarning[hidden]{display:none}
 
 /* Atlas control surface */
-:root{--bg:#0b0b0b;--panel:#121212;--accent:#bcc5ff;--tile:124px}
+:root{--bg:#171717;--panel:#191919;--accent:#bcc5ff;--tile:124px}
 body>header{display:grid;grid-template-columns:210px minmax(0,1fr) auto;align-items:center;gap:0 24px;padding:0 20px;background:#101010;position:sticky;top:0;z-index:5}
 .brand{display:flex;align-items:center;gap:12px}
 .brand i{width:32px;height:32px;background:repeating-linear-gradient(90deg,var(--accent) 0 9px,transparent 9px 11px);mask:repeating-linear-gradient(0deg,#000 0 9px,transparent 9px 11px);transform:rotate(-12deg)}
@@ -305,10 +305,20 @@ html:lang(ja) #composition .chain-link select{width:66px}
 .studyNote{margin:12px 0 0;border-left:2px solid var(--accent);padding:4px 12px;color:#c6c6c6;font:12px/1.65 system-ui,sans-serif}
 .studyNote div+div{margin-top:6px}
 #detail.editing .studyNote{display:none}
+
+#grid .spec:not(:hover):not(:focus-visible) .tag{background:#202020}
+#detail::backdrop{background:rgba(0,0,0,.57)}
+#probe{width:min(510px,94vw);padding:16px;background:#1c1c1c;border-color:#626262;border-top-color:var(--accent)}
+#probe #probeTitle{font-size:18px;line-height:1.35}
+#probeDesc{margin-top:7px;font:14px/1.55 system-ui,sans-serif;color:#ddd;overflow-wrap:anywhere}
+#probe #probeMath{font-size:17px;margin-top:12px}
+#probe math{font-size:20px}
+#probe .matrixLine{font-size:15px}
+@media(max-height:480px){#probe{padding:9px}#probeDesc{font-size:13px;line-height:1.35}}
 </style></head><body><header><div class="brand"><i aria-hidden="true"></i><div><h1>Discrete Kernels</h1><div class="sub">IMAGE OPERATOR ATLAS</div></div></div>
 <div id="deck"><label for="sweep">SWEEP</label><output id="dial" for="sweep">00</output><div class="ruler"><div class="ticks"></div><input id="sweep" type="range" min="-100" max="100" value="0" aria-describedby="sweepHelp"><div class="marks"><span>−100</span><b>REFERENCE</b><span>+100</span></div></div><button id="zero">RESET</button></div>
 <div id="createMenu"><button id="openCreate">＋ Create</button></div><div class="indexRow"><div class="indexMode" id="atlasMode" role="group" aria-label="Browse by"><button>By use</button><button>By math</button></div><nav id="cats" aria-label="Filter categories"></nav></div></header>
-<div id="probe" hidden><strong id="probeTitle"></strong><div class="formula" id="probeMath"></div></div><div class="wrap"><aside><div id="language" role="group" aria-label="Language / 言語"><button lang="ja" data-lang="ja">日本語</button><button lang="en" data-lang="en">English</button></div><section class="source-panel"><h2>INPUT</h2><canvas id="inputPreview" width="192" height="192"></canvas><div id="inputName">Architecture · 192 × 192</div><div class="presets" id="presets"></div><label class="upload" id="drop" for="file">＋ Load image <input type="file" id="file" accept="image/*"></label></section><section hidden><h2>PARAMETERS</h2><div class="ctrl"><label for="sigma">σ / Gaussian <output id="sigmaVal">1.5</output></label><input type="range" id="sigma" min="0.5" max="6" step="0.5" value="1.5"></div><div class="ctrl"><label for="radius">r / morphology <output id="radiusVal">2</output></label><input type="range" id="radius" min="1" max="6" step="1" value="2"></div><div class="ctrl"><label for="gamma">γ / power <output id="gammaVal">2.2</output></label><input type="range" id="gamma" min="0.2" max="4" step="0.1" value="2.2"></div><div class="ctrl"><label for="threshold">t / threshold <output id="thresholdVal">0.50</output></label><input type="range" id="threshold" min="0.05" max="0.95" step="0.05" value="0.5"></div></section><section><h2>DISPLAY</h2><div class="seg" id="display"><button data-v="out" class="active"><span aria-hidden="true">g</span><span>Output</span></button><button data-v="diff"><span aria-hidden="true">Δ</span><span>Diff</span></button><button data-v="abs"><span aria-hidden="true">|Δ|</span><span>Abs</span></button></div><div class="meta" id="displayNote">Output · native response</div><div class="ctrl"><label for="size">Tile size <output id="sizeVal">124</output></label><input type="range" id="size" min="76" max="200" step="4" value="124"></div><div class="seg" id="color"><button data-v="gray" class="active">Gray</button><button data-v="rgb">RGB</button></div><div class="meta">RGB: channel-wise where supported; some operators use encoded luma.</div></section><section><h2>ABOUT</h2><div class="meta"><strong>Learning reference</strong><p>These are teaching examples. Names identify filter families or default settings. Coefficients, scaling and borders may differ from other implementations.</p><p>C is correlation with unit grid spacing. x points right and y down. Raw preserves the operator result, including any absolute value in its formula.</p><span id="sweepHelp">Sweep previews one change per tile. Reset restores your settings. Hover for the base formula and current value. Composition uses the original settings.</span><br>192² samples · replicated borders unless noted.<br>Click a specimen to inspect.<br>All processing stays on this device.</div></section></aside><main class="main"><div class="meta" id="mathHint" hidden></div><div class="bar"><span id="count">SPECIMENS</span><input id="search" type="search" placeholder="Search operators…" aria-label="Search operators"><span id="status" role="status"></span></div><div id="grid"></div><footer>DISCRETE KERNELS / EXPERIMENTAL 008</footer></main></div><dialog id="detail"><div class="dialoghead"><h3 id="dname" aria-live="polite"></h3><div id="detailNav"><button type="button" id="detailPrev" aria-keyshortcuts="ArrowLeft">← Previous</button><span id="detailPosition"></span><button type="button" id="detailNext" aria-keyshortcuts="ArrowRight">Next →</button></div><button id="close" aria-label="Close">×</button></div><div class="compare"><div><canvas id="din" width="192" height="192"></canvas><label>INPUT</label></div><div><canvas id="dout" width="192" height="192"></canvas><label id="dlabel">OUTPUT</label></div></div><div id="opFormula" class="formula" aria-label="Operator formula"></div><div id="sweepNote" hidden></div><div class="detailtext" id="desc"></div><div class="studyNote" id="detailStudy" hidden></div><div id="editor" hidden><div class="editor-title">PARAMETER STUDY</div><div id="editorRows"></div><p id="editor-note">Select a specimen or adjust its value. Changes are local to this operator; other parameters are held constant.</p></div><div class="dialogfoot"><button id="edit">Edit parameters</button><button id="editMatrix">Edit matrix</button><button id="backEdit" hidden>Back / cancel</button><button id="resetEdit" hidden>Use defaults</button><button id="applyEdit" hidden>Apply to specimen</button><button id="save">↓ Export PNG</button></div></dialog><dialog id="kernelLab"><div class="dialoghead"><h3>Create / Kernel Editor</h3><button id="closeLab" aria-label="Close">×</button></div>
+<div id="probe" hidden><div id="probeHeader"><strong id="probeTitle"></strong><div id="probeDesc"></div></div><div class="formula" id="probeMath"></div></div><div class="wrap"><aside><div id="language" role="group" aria-label="Language / 言語"><button lang="ja" data-lang="ja">日本語</button><button lang="en" data-lang="en">English</button></div><section class="source-panel"><h2>INPUT</h2><canvas id="inputPreview" width="192" height="192"></canvas><div id="inputName">Architecture · 192 × 192</div><div class="presets" id="presets"></div><label class="upload" id="drop" for="file">＋ Load image <input type="file" id="file" accept="image/*"></label></section><section hidden><h2>PARAMETERS</h2><div class="ctrl"><label for="sigma">σ / Gaussian <output id="sigmaVal">1.5</output></label><input type="range" id="sigma" min="0.5" max="6" step="0.5" value="1.5"></div><div class="ctrl"><label for="radius">r / morphology <output id="radiusVal">2</output></label><input type="range" id="radius" min="1" max="6" step="1" value="2"></div><div class="ctrl"><label for="gamma">γ / power <output id="gammaVal">2.2</output></label><input type="range" id="gamma" min="0.2" max="4" step="0.1" value="2.2"></div><div class="ctrl"><label for="threshold">t / threshold <output id="thresholdVal">0.50</output></label><input type="range" id="threshold" min="0.05" max="0.95" step="0.05" value="0.5"></div></section><section><h2>DISPLAY</h2><div class="seg" id="display"><button data-v="out" class="active"><span aria-hidden="true">g</span><span>Output</span></button><button data-v="diff"><span aria-hidden="true">Δ</span><span>Diff</span></button><button data-v="abs"><span aria-hidden="true">|Δ|</span><span>Abs</span></button></div><div class="meta" id="displayNote">Output · native response</div><div class="ctrl"><label for="size">Tile size <output id="sizeVal">124</output></label><input type="range" id="size" min="76" max="200" step="4" value="124"></div><div class="seg" id="color"><button data-v="gray" class="active">Gray</button><button data-v="rgb">RGB</button></div><div class="meta">RGB: channel-wise where supported; some operators use encoded luma.</div></section><section><h2>ABOUT</h2><div class="meta"><strong>Learning reference</strong><p>These are teaching examples. Names identify filter families or default settings. Coefficients, scaling and borders may differ from other implementations.</p><p>C is correlation with unit grid spacing. x points right and y down. Raw preserves the operator result, including any absolute value in its formula.</p><span id="sweepHelp">Sweep previews one change per tile. Reset restores your settings. Hover for the base formula and current value. Composition uses the original settings.</span><br>192² samples · replicated borders unless noted.<br>Click a specimen to inspect.<br>All processing stays on this device.</div></section></aside><main class="main"><div class="meta" id="mathHint" hidden></div><div class="bar"><span id="count">SPECIMENS</span><input id="search" type="search" placeholder="Search operators…" aria-label="Search operators"><span id="status" role="status"></span></div><div id="grid"></div><footer>DISCRETE KERNELS / EXPERIMENTAL 008</footer></main></div><dialog id="detail"><div class="dialoghead"><h3 id="dname" aria-live="polite"></h3><div id="detailNav"><button type="button" id="detailPrev" aria-keyshortcuts="ArrowLeft">← Previous</button><span id="detailPosition"></span><button type="button" id="detailNext" aria-keyshortcuts="ArrowRight">Next →</button></div><button id="close" aria-label="Close">×</button></div><div class="compare"><div><canvas id="din" width="192" height="192"></canvas><label>INPUT</label></div><div><canvas id="dout" width="192" height="192"></canvas><label id="dlabel">OUTPUT</label></div></div><div id="opFormula" class="formula" aria-label="Operator formula"></div><div id="sweepNote" hidden></div><div class="detailtext" id="desc"></div><div class="studyNote" id="detailStudy" hidden></div><div id="editor" hidden><div class="editor-title">PARAMETER STUDY</div><div id="editorRows"></div><p id="editor-note">Select a specimen or adjust its value. Changes are local to this operator; other parameters are held constant.</p></div><div class="dialogfoot"><button id="edit">Edit parameters</button><button id="editMatrix">Edit matrix</button><button id="backEdit" hidden>Back / cancel</button><button id="resetEdit" hidden>Use defaults</button><button id="applyEdit" hidden>Apply to specimen</button><button id="save">↓ Export PNG</button></div></dialog><dialog id="kernelLab"><div class="dialoghead"><h3>Create / Kernel Editor</h3><button id="closeLab" aria-label="Close">×</button></div>
 <div class="create-tabs"><button id="toComposition">Composition</button><button aria-current="true" disabled>Kernel Editor</button></div><div class="lab-layout"><div><h2>KERNEL</h2><div class="lab-tools"><select id="kernelPresetA" aria-label="Kernel A preset"></select><select id="kernelSizeA" aria-label="Kernel A size"><option>1</option><option>3</option><option>5</option><option>7</option><option>9</option></select><button id="normA">Σ = 1</button></div><div id="matrixA" class="matrix"></div>
 <div id="legacyKernelCombo"><h2 style="margin-top:24px">COMBINATION</h2><div class="lab-tools"><select id="combineMode" aria-label="Combination"><option value="single">A only</option><option value="sequence">B after A</option><option value="sum">A + B</option></select></div><div id="kernelB" hidden><div class="lab-tools"><select id="kernelPresetB" aria-label="Kernel B preset"></select><select id="kernelSizeB" aria-label="Kernel B size"><option>1</option><option>3</option><option>5</option><option>7</option><option>9</option></select><button id="normB">Σ = 1</button></div><div id="matrixB" class="matrix"></div></div></div>
 <div id="labFormula" class="formula"></div><div id="coeffFormula" class="formula"></div><div class="meta" id="matrixSource" hidden><b class="tag" id="matrixId"></b><div>Editing a copy of the reference coefficients. Sweep, absolute value and display normalization are excluded. Save under a new name.</div></div><div id="lab-status" role="status"></div><div id="lab-result"></div></div>
@@ -842,7 +852,7 @@ function fitFormula(el){
  if(!el.clientWidth)return;
  const hover=el.id==='probeMath',width=el.clientWidth-12;
  if(width<=0)return;
- const budget=hover?Math.max(45,innerHeight-probe.querySelector('strong').offsetHeight-104):Math.max(120,innerHeight*.53);
+ const budget=hover?Math.max(45,innerHeight-$('#probeHeader').offsetHeight-110):Math.max(120,innerHeight*.53);
  const rows=[...el.querySelectorAll('.fitLine')];
  let remaining=budget;
  for(const row of rows){
@@ -1050,11 +1060,19 @@ function showProbe(b){
  if(sweep&&outputs.has(op.id))render(b.firstChild,shown(preview(op)));
 
  $('#probeTitle').textContent=op.id+'  /  '+plan(op).label+(sweep?' · Base formula':'');
+ $('#probeDesc').textContent=locale==='ja'?jaDesc(op):op.desc;
  renderOpMath($('#probeMath'),op,formulas[op.id]||'',op.desc);
+ if(locale==='ja')localizeTree($('#probeTitle'));
  probe.hidden=false;
+ probe.style.transform='none';
  fitFormula($('#probeMath'));
- probe.style.left=Math.max(6,Math.min(innerWidth-probe.offsetWidth-8,rect.right+10+probe.offsetWidth<innerWidth?rect.right+10:rect.left-probe.offsetWidth-10))+'px';
- probe.style.top=Math.max(6,Math.min(innerHeight-probe.offsetHeight-8,rect.top))+'px';
+ const scale=Math.min(1,Math.max(1,innerHeight-16)/probe.offsetHeight);
+ probe.style.transformOrigin='top left';
+ probe.style.transform='scale('+scale+')';
+ const width=probe.offsetWidth*scale,height=probe.offsetHeight*scale;
+ const side=innerWidth-rect.right>=rect.left?rect.right+10:rect.left-width-10;
+ probe.style.left=clamp(side,6,innerWidth-width-8)+'px';
+ probe.style.top=clamp(rect.top,6,innerHeight-height-8)+'px';
 }
 function hideProbe(){probe.hidden=true}
 window.addEventListener('scroll',hideProbe,true);
@@ -1186,7 +1204,25 @@ $('#applyEdit').onclick=()=>{
  if(Object.keys(draft).length)localOverrides.set(selected.id,{...draft});else localOverrides.delete(selected.id);
  outputs.set(selected.id,calculate(selected));makeGrid();exitEditor();
 };
-$('#detail').addEventListener('close',()=>{if(editing)exitEditor()});
+// Require both ends of the gesture on the backdrop. A drag from a slider
+// or selected text must not dismiss the dialog.
+{
+ const detail=$('#detail');
+ let outsideStart=false;
+ const outside=e=>{
+  if(e.target!==detail)return false;
+  const r=detail.getBoundingClientRect();
+  return e.clientX<r.left||e.clientX>=r.right||e.clientY<r.top||e.clientY>=r.bottom;
+ };
+ detail.addEventListener('pointerdown',e=>{outsideStart=e.isPrimary&&e.button===0&&outside(e)});
+ detail.addEventListener('pointercancel',()=>{outsideStart=false});
+ detail.addEventListener('click',e=>{
+  const dismiss=outsideStart&&outside(e);
+  outsideStart=false;
+  if(dismiss)detail.close();
+ });
+ detail.addEventListener('close',()=>{outsideStart=false;hideProbe();if(editing)exitEditor()});
+}
 
 
 const kernelPresets={
