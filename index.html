@@ -40,7 +40,36 @@ footer{color:#777}
 #editor-note{color:#999;font-size:11px;line-height:1.5;margin:12px 0}
 #detail.editing #desc{font-size:12px;color:#aaa}
 @media(max-width:600px){#detail{padding:14px}.sweep{grid-template-columns:repeat(auto-fill,minmax(76px,1fr))}}
-</style></head><body><header><div><h1>Discrete Kernels</h1><div class="sub">IMAGE OPERATOR ATLAS</div></div><nav id="cats" aria-label="Filter categories"></nav></header><div class="wrap"><aside><section><h2>INPUT</h2><canvas id="inputPreview" width="192" height="192"></canvas><div id="inputName">Architecture · 192 × 192</div><div class="presets" id="presets"></div><label class="upload" id="drop" for="file">＋ Load image <input type="file" id="file" accept="image/*"></label></section><section><h2>PARAMETERS</h2><div class="ctrl"><label for="sigma">σ / Gaussian <output id="sigmaVal">1.5</output></label><input type="range" id="sigma" min="0.5" max="6" step="0.5" value="1.5" style="accent-color:#8fbbe8"></div><div class="ctrl"><label for="radius">r / morphology <output id="radiusVal">2</output></label><input type="range" id="radius" min="1" max="6" step="1" value="2" style="accent-color:#b3a4ed"></div><div class="ctrl"><label for="gamma">γ / power <output id="gammaVal">2.2</output></label><input type="range" id="gamma" min="0.2" max="4" step="0.1" value="2.2" style="accent-color:#e6a8bf"></div><div class="ctrl"><label for="threshold">t / threshold <output id="thresholdVal">0.50</output></label><input type="range" id="threshold" min="0.05" max="0.95" step="0.05" value="0.5" style="accent-color:#96cdb1"></div></section><section><h2>DISPLAY</h2><div class="seg" id="display"><button data-v="out" class="active">Output</button><button data-v="diff">Δ Diff</button><button data-v="abs">|Δ| Abs</button></div><div class="meta" id="displayNote">Output · native response</div><div class="ctrl"><label for="size">Tile size <output id="sizeVal">112</output></label><input type="range" id="size" min="76" max="200" step="4" value="112"></div><div class="seg" id="color"><button data-v="gray" class="active">Gray</button><button data-v="rgb">RGB</button></div><div class="meta">RGB: channel-wise where supported; structural filters use luminance.</div></section><section><h2>ABOUT</h2><div class="meta">Browser-native image operators.<br>192² samples · clamp boundaries.<br>Click a specimen to inspect.<br>All processing stays on this device.</div></section></aside><main class="main"><div class="bar"><span id="count">SPECIMENS</span><input id="search" type="search" placeholder="Search operators…" aria-label="Search operators"><span id="status" role="status"></span></div><div id="grid"></div><footer>DISCRETE KERNELS / EXPERIMENTAL 003</footer></main></div><dialog id="detail"><div class="dialoghead"><h3 id="dname"></h3><button id="close" aria-label="Close">×</button></div><div class="compare"><div><canvas id="din" width="192" height="192"></canvas><label>INPUT</label></div><div><canvas id="dout" width="192" height="192"></canvas><label id="dlabel">OUTPUT</label></div></div><div class="detailtext" id="desc"></div><div id="editor" hidden><div class="editor-title">PARAMETER STUDY</div><div id="editorRows"></div><p id="editor-note">Select a specimen or adjust its value. Changes are local to this operator; other parameters are held constant.</p></div><div class="dialogfoot"><button id="edit">Edit parameters</button><button id="backEdit" hidden>Back / cancel</button><button id="resetEdit" hidden>Use defaults</button><button id="applyEdit" hidden>Apply to specimen</button><button id="save">↓ Export PNG</button></div></dialog><script>
+
+.formula{font:19px/1.8 Georgia,'Times New Roman',serif;color:#ddd;padding:10px 0;overflow-wrap:anywhere}
+.formula [data-var]{padding:2px 3px;border:1px solid transparent;border-radius:0}
+.formula [data-var].lit{background:#404040;border-color:#888;color:white}
+.formula small{font:11px var(--mono);color:#999;display:block}
+#kernelLab{background:#111;border:1px solid #444;border-radius:0;width:min(1100px,96vw);max-height:94vh;overflow:auto}
+#kernelLab button,#kernelLab select,#kernelLab input{background:#181818;border:1px solid #444;border-radius:0}
+#kernelLab button:hover{border-color:#999}
+#kernelLab input:focus,#kernelLab select:focus{outline:1px solid #aaa}
+.lab-layout{display:grid;grid-template-columns:minmax(260px,1fr) minmax(240px,1fr);gap:24px}
+.lab-tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:12px 0}
+.lab-tools input,.lab-tools select{padding:6px;max-width:100%}
+.matrix{display:grid;gap:3px;max-width:470px;overflow:auto}
+.matrix input{width:100%;min-width:0;text-align:center;padding:6px 0;font-size:12px}
+.matrix input:focus{background:#444!important}
+.matrix .coeff{font-size:10px;text-align:center;padding:5px 1px;overflow-wrap:anywhere;color:#ccc;background:#1b1b1b}
+#kernelLab canvas{border:0}
+#lab-result{margin:12px 0}
+#lab-status{color:#aaa;font-size:11px;line-height:1.6;min-height:18px}
+#kernelLab .spec{border:0;background:#111;padding:0}
+#kernelLab .sweep{grid-template-columns:repeat(auto-fill,minmax(100px,1fr))}
+#kernelLab .dialoghead h3{color:#ddd}
+#customName{flex:1;min-width:100px}
+@media(max-width:700px){.lab-layout{grid-template-columns:1fr}}
+</style></head><body><header><div><h1>Discrete Kernels</h1><div class="sub">IMAGE OPERATOR ATLAS</div></div><div><button id="openLab">Kernel Lab</button><nav id="cats" aria-label="Filter categories"></nav></div></header><div class="wrap"><aside><section><h2>INPUT</h2><canvas id="inputPreview" width="192" height="192"></canvas><div id="inputName">Architecture · 192 × 192</div><div class="presets" id="presets"></div><label class="upload" id="drop" for="file">＋ Load image <input type="file" id="file" accept="image/*"></label></section><section><h2>PARAMETERS</h2><div class="ctrl"><label for="sigma">σ / Gaussian <output id="sigmaVal">1.5</output></label><input type="range" id="sigma" min="0.5" max="6" step="0.5" value="1.5" style="accent-color:#8fbbe8"></div><div class="ctrl"><label for="radius">r / morphology <output id="radiusVal">2</output></label><input type="range" id="radius" min="1" max="6" step="1" value="2" style="accent-color:#b3a4ed"></div><div class="ctrl"><label for="gamma">γ / power <output id="gammaVal">2.2</output></label><input type="range" id="gamma" min="0.2" max="4" step="0.1" value="2.2" style="accent-color:#e6a8bf"></div><div class="ctrl"><label for="threshold">t / threshold <output id="thresholdVal">0.50</output></label><input type="range" id="threshold" min="0.05" max="0.95" step="0.05" value="0.5" style="accent-color:#96cdb1"></div></section><section><h2>DISPLAY</h2><div class="seg" id="display"><button data-v="out" class="active">Output</button><button data-v="diff">Δ Diff</button><button data-v="abs">|Δ| Abs</button></div><div class="meta" id="displayNote">Output · native response</div><div class="ctrl"><label for="size">Tile size <output id="sizeVal">112</output></label><input type="range" id="size" min="76" max="200" step="4" value="112"></div><div class="seg" id="color"><button data-v="gray" class="active">Gray</button><button data-v="rgb">RGB</button></div><div class="meta">RGB: channel-wise where supported; structural filters use luminance.</div></section><section><h2>ABOUT</h2><div class="meta">Browser-native image operators.<br>192² samples · clamp boundaries.<br>Click a specimen to inspect.<br>All processing stays on this device.</div></section></aside><main class="main"><div class="bar"><span id="count">SPECIMENS</span><input id="search" type="search" placeholder="Search operators…" aria-label="Search operators"><span id="status" role="status"></span></div><div id="grid"></div><footer>DISCRETE KERNELS / EXPERIMENTAL 004</footer></main></div><dialog id="detail"><div class="dialoghead"><h3 id="dname"></h3><button id="close" aria-label="Close">×</button></div><div class="compare"><div><canvas id="din" width="192" height="192"></canvas><label>INPUT</label></div><div><canvas id="dout" width="192" height="192"></canvas><label id="dlabel">OUTPUT</label></div></div><div id="opFormula" class="formula" aria-label="Operator formula"></div><div class="detailtext" id="desc"></div><div id="editor" hidden><div class="editor-title">PARAMETER STUDY</div><div id="editorRows"></div><p id="editor-note">Select a specimen or adjust its value. Changes are local to this operator; other parameters are held constant.</p></div><div class="dialogfoot"><button id="editKernel" hidden>Edit kernel</button><button id="edit">Edit parameters</button><button id="backEdit" hidden>Back / cancel</button><button id="resetEdit" hidden>Use defaults</button><button id="applyEdit" hidden>Apply to specimen</button><button id="save">↓ Export PNG</button></div></dialog><dialog id="kernelLab"><div class="dialoghead"><h3>Kernel Lab</h3><button id="closeLab" aria-label="Close">×</button></div>
+<div class="lab-layout"><div><h2>KERNEL A</h2><div class="lab-tools"><select id="kernelPresetA" aria-label="Kernel A preset"></select><select id="kernelSizeA" aria-label="Kernel A size"><option>1</option><option>3</option><option>5</option><option>7</option><option>9</option></select><button id="normA">Σ = 1</button></div><div id="matrixA" class="matrix"></div>
+<h2 style="margin-top:24px">COMBINATION</h2><div class="lab-tools"><select id="combineMode" aria-label="Combination"><option value="single">A only</option><option value="sequence">B after A</option><option value="sum">A + B</option></select></div><div id="kernelB" hidden><div class="lab-tools"><select id="kernelPresetB" aria-label="Kernel B preset"></select><select id="kernelSizeB" aria-label="Kernel B size"><option>1</option><option>3</option><option>5</option><option>7</option><option>9</option></select><button id="normB">Σ = 1</button></div><div id="matrixB" class="matrix"></div></div>
+<div id="labFormula" class="formula"></div><div id="lab-status" role="status"></div><div id="lab-result"></div></div>
+<div><div class="compare"><div><canvas id="labIn" width="192" height="192"></canvas><label>INPUT</label></div><div><canvas id="labOut" width="192" height="192"></canvas><label>OUTPUT</label></div></div><div class="lab-tools"><select id="labView" aria-label="Response display"><option value="clip">Clipped</option><option value="signed">Signed · zero = gray</option><option value="abs">Absolute</option></select></div><h2>COEFFICIENT STUDY</h2><div id="coeffLabel" class="meta"></div><div id="coeffSweep" class="sweep"></div></div></div>
+<div class="lab-tools"><input id="customName" placeholder="Custom kernel name" maxlength="48"><button id="saveKernel">Add to atlas</button><button id="resetLab">Reset</button></div><div class="meta">Custom specimens are saved in this browser when storage is available. No intermediate clipping in sequential composition. Clamp boundaries at each stage.</div></dialog><script>
 'use strict';
 const N=192,L=N*N, $=s=>document.querySelector(s), clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), ix=(x,y)=>clamp(y,0,N-1)*N+clamp(x,0,N-1), arr=()=>new Float32Array(L), map=(a,f)=>Float32Array.from(a,f), combine=(a,b,f)=>map(a,(v,i)=>f(v,b[i])), p={sigma:1.5,radius:2,gamma:2.2,threshold:.5};
 let mode='gray', display='out',cat='ALL',activePreset='architecture', source=null, sourceName='', outputs=new Map(), current=null, timer=0, selected=null;
@@ -107,6 +136,56 @@ for(const [id,v] of [['gabor_0',0],['gabor_45',45],['gabor_90',90]])fixed(id,{an
 fixed('dog',{sigma1:def('sigma',1,{label:'σ1'}),sigma2:def('sigma',3,{label:'σ2'})},(a,s)=>abs(sub(gauss(a,s.sigma1),gauss(a,s.sigma2))));
 for(const [id,axis] of [['shift_x','x'],['shift_y','y']])fixed(id,{offset:field('Offset (px)',-48,48,1,16,[-48,-32,-16,0,16,32,48])},(a,s)=>shift(a,axis==='x'?s.offset:0,axis==='y'?s.offset:0));
 fixed('pixelate',{block:field('Block size',2,32,1,8,[2,4,6,8,12,16,24,32])},(a,s)=>map(a,(_,i)=>a[ix(Math.floor((i%N)/s.block)*s.block+Math.floor(s.block/2),Math.floor((i/N|0)/s.block)*s.block+Math.floor(s.block/2))]));
+
+// Formula tokens match the parameters actually used by the operator.
+const formulas={
+ id:'g(x) = f(x)',inv:'g(x) = 1 − f(x)',gray:'Y = 0.2126 R + 0.7152 G + 0.0722 B',
+ threshold:'g(x) = 1[f(x) ≥ {threshold|t}]',
+ 'gamma_γ':'g(x) = f(x)^{gamma|γ}', 'gamma0.5':'g(x) = f(x)^{gamma|γ}',
+ mean3:'g(x) = Σ_{|u|∞ ≤ {radius|r}} f(x+u) / (2{radius|r}+1)²',
+ mean7:'g(x) = Σ_{|u|∞ ≤ {radius|r}} f(x+u) / (2{radius|r}+1)²',
+ median3:'g(x) = median { f(x+u) : ‖u‖∞ ≤ {radius|r} }',
+ median5:'g(x) = median { f(x+u) : ‖u‖∞ ≤ {radius|r} }',
+ gauss1:'g = C(G_{sigma|σ}, f); G_{sigma|σ}(u) ∝ exp(−‖u‖² / (2{sigma|σ}²))',
+ unsharp:'g = f + 1.5 [f − C(G_{sigma|σ}, f)]',
+ log:'g = |C(L, C(G_{sigma|σ}, f))|',
+ highpass:'g = |f − C(G_{sigma|σ}, f)|',
+ dog:'g = |C(G_{sigma1|σ₁}, f) − C(G_{sigma2|σ₂}, f)|',
+ adaptive:'g(x) = 1[f(x) ≥ mean_{radius|r}(f)(x) − {bias|b}]',
+ sigmoid:'g(x) = 1 / (1 + exp(−{slope|a}(f(x) − {mid|m})))',
+ log_tone:'g(x) = log(1 + {strength|a} f(x)) / log(1 + {strength|a})',
+ quant4:'g(x) = round(({levels|L}−1) f(x)) / ({levels|L}−1)',
+ distance:'b(x) = 1[f(x) ≥ {threshold|t}]; g(x) = min_{b(y)=0} ‖x−y‖₂ / N',
+ skeleton:'b(x) = 1[f(x) ≥ {threshold|t}]; g = Thin_ZS(b)',
+ shift_x:'g(x,y) = f(x − {offset|d}, y)',shift_y:'g(x,y) = f(x, y − {offset|d})',
+ pixelate:'g(x,y) = f({block|b}⌊x/{block|b}⌋+⌊{block|b}/2⌋, {block|b}⌊y/{block|b}⌋+⌊{block|b}/2⌋)',
+ flip_x:'g(x,y) = f(N−1−x,y)',rot90:'g(x,y) = f(y,N−1−x)',
+ sobel_mag:'g = √(C(Kₓ,f)² + C(Kᵧ,f)²)',
+ roberts:'g = √(C(K₁,f)² + C(K₂,f)²)',
+ haar_x:'g(x,y) = |f(x,y) − f(x−1,y)|',haar_y:'g(x,y) = |f(x,y) − f(x,y−1)|'
+};
+for(const id of ['gauss_σ','gauss4'])formulas[id]=formulas.gauss1;
+formulas.quant8=formulas.quant4;
+for(const id of ['gabor_0','gabor_45','gabor_90'])formulas[id]='g = |C(K_{angle|θ}, f)|; K_{angle|θ}(u,v) ∝ exp(−(u′²+0.5v′²)/8) cos(2πu′/4)'; 
+for(const id of dependencies.radius){
+ const shape=id.includes('disk')?'disk':id.includes('cross')?'cross':'square';
+ const D='D_{radius|r}',E='E_{radius|r}';
+ const ex={opening:D+'('+E+'(f))',closing:E+'('+D+'(f))',top_hat:'f − '+D+'('+E+'(f))',black_hat:E+'('+D+'(f)) − f',morph_grad:D+'(f) − '+E+'(f)',internal_grad:'f − '+E+'(f)',external_grad:D+'(f) − f'};
+ formulas[id]='g = '+(ex[id]||(id.startsWith('dilate')?'max_{u ∈ B_{radius|r}} f(x+u)':'min_{u ∈ B_{radius|r}} f(x+u)'))+'; B_{radius|r}: '+shape;
+}
+function showFormula(el,formula,note=''){
+ el.replaceChildren();let end=0;
+ for(const m of formula.matchAll(/\{([a-zA-Z0-9_,]+)\|([^}]+)\}/g)){el.append(document.createTextNode(formula.slice(end,m.index)));let s=document.createElement('span');s.dataset.var=m[1];s.textContent=m[2];el.append(s);end=m.index+m[0].length}
+ el.append(document.createTextNode(formula.slice(end)));
+ if(note){const small=document.createElement('small');small.textContent=note;el.append(small)}
+}
+function highlight(el,key){for(const span of el.querySelectorAll('[data-var]'))span.classList.toggle('lit',span.dataset.var===key)}
+function bindFormulaControl(el,target,key){
+ el.addEventListener('pointerenter',()=>highlight(target,key));
+ el.addEventListener('pointerleave',()=>{if(!el.matches(':focus-within'))highlight(target,null)});
+ el.addEventListener('focusin',()=>highlight(target,key));
+ el.addEventListener('focusout',()=>highlight(target,null));
+}
 function paramsFor(op){return fixedEditors[op.id]?.params||Object.fromEntries(op.params.map(k=>[k,commonParams[k]]))}
 function defaultFor(op,key){const spec=paramsFor(op)[key];return spec.default??p[key]}
 function effective(op,key,overrides){return overrides[key]??defaultFor(op,key)}
@@ -141,15 +220,15 @@ function canvas(){let c=document.createElement('canvas');c.width=c.height=N;retu
 function drawPreset(key){let c=canvas(),x=c.getContext('2d');x.fillStyle='#080a0d';x.fillRect(0,0,N,N);if(key==='architecture'){let grad=x.createLinearGradient(0,0,0,N);grad.addColorStop(0,'#3c78aa');grad.addColorStop(1,'#a1c7dc');x.fillStyle=grad;x.fillRect(0,0,N,N);function poly(points,col){x.fillStyle=col;x.beginPath();points.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.closePath();x.fill()}poly([[0,105],[96,48],[192,97],[192,192],[0,192]],'#d8d6cd');poly([[96,48],[192,97],[192,192],[96,192]],'#eeebe1');poly([[0,122],[96,68],[96,82],[0,136]],'#383e42');poly([[96,68],[192,116],[192,130],[96,82]],'#68777a');poly([[0,157],[96,103],[96,119],[0,173]],'#41484b');poly([[96,103],[192,151],[192,167],[96,119]],'#677677');for(let i=0;i<6;i++){let a=i*16;poly([[a,122-a*.56],[a+2,121-a*.56],[a+2,192],[a,192]],'#b0afa7');let b=96+i*16;poly([[b,68+(b-96)*.5],[b+2,69+(b-96)*.5],[b+2,192],[b,192]],'#c4c1b7')}}else if(key==='disk'){x.fillStyle='#fff';x.beginPath();x.arc(N/2,N/2,43,0,2*Math.PI);x.fill();x.fillRect(20,20,5,5);x.fillRect(145,145,17,17)}else if(key==='stripes'){for(let i=0;i<N;i++){x.fillStyle=i%12<6?'#fff':'#000';x.fillRect(i,0,1,N)}x.fillStyle='#888';x.fillRect(0,80,N,32)}else if(key==='noise'){let d=x.createImageData(N,N),s=42;for(let i=0;i<L;i++){s=(Math.imul(s,1664525)+1013904223)>>>0;let v=s>>>24;d.data.set([v,v,v,255],i*4)}x.putImageData(d,0,0)}else if(key==='checker'){for(let j=0;j<12;j++)for(let i=0;i<12;i++){x.fillStyle=(i+j)%2?'#eee':'#141414';x.fillRect(i*16,j*16,16,16)}}else if(key==='ramp'){let g=x.createLinearGradient(0,0,N,0);g.addColorStop(0,'#000');g.addColorStop(1,'#fff');x.fillStyle=g;x.fillRect(0,0,N,N)}else if(key==='impulse'){x.fillStyle='white';x.fillRect(N/2,N/2,1,1)}else if(key==='color'){let d=x.createImageData(N,N);for(let j=0;j<N;j++)for(let i=0;i<N;i++){let k=(j*N+i)*4;d.data.set([i/(N-1)*255,j/(N-1)*255,(1-i/(N-1))*255,255],k)}x.putImageData(d,0,0)}else if(key==='rings'){x.strokeStyle='#fff';x.lineWidth=2;for(let r=10;r<100;r+=10){x.beginPath();x.arc(N/2,N/2,r,0,Math.PI*2);x.stroke()}}else if(key==='text'){x.fillStyle='#ddd';x.font='bold 100px Georgia';x.textAlign='center';x.textBaseline='middle';x.fillText('Aa',96,96)}return c}
 const presets=['architecture','disk','stripes','noise','checker','ramp','impulse','color','rings','text'];function selectPreset(key){activePreset=key;const c=drawPreset(key);if(key==='architecture'&&photo.complete&&photo.naturalWidth)c.getContext('2d').drawImage(photo,0,0,N,N);setSource(c,key);for(let b of $('#presets').children)b.classList.toggle('active',b.dataset.key===key)}
 function setSource(c,name){$('#inputPreview').getContext('2d').drawImage(c,0,0,N,N);source=readCanvas(c);sourceName=name;$('#inputName').textContent=`${name} · ${N} × ${N}`;schedule()}
-function makeGrid(){let q=$('#search').value.toLowerCase().trim(),visible=ops.filter(o=>(cat==='ALL'||o.cat===cat)&&(!q||(o.id+' '+o.desc).toLowerCase().includes(q)));$('#count').textContent=`${String(visible.length).padStart(2,'0')} / ${ops.length} SPECIMENS`;let g=$('#grid');g.replaceChildren();for(let op of visible){let b=document.createElement('button');b.className='spec';b.title=op.desc;b.dataset.id=op.id;let c=canvas(),t=document.createElement('span');t.className='tag';t.textContent=op.id;b.append(c,t);b.onclick=()=>openDetail(op);g.append(b);if(outputs.has(op.id))render(c,shown(outputs.get(op.id)))}if(!visible.length){let e=document.createElement('div');e.className='empty';e.textContent='No matching operators';g.append(e)}markLinked()}
+function makeGrid(){const all=$('#cats').querySelector('[data-category=ALL]');if(all)all.textContent='ALL '+ops.length;let q=$('#search').value.toLowerCase().trim(),visible=ops.filter(o=>(cat==='ALL'||o.cat===cat)&&(!q||(o.id+' '+o.desc).toLowerCase().includes(q)));$('#count').textContent=`${String(visible.length).padStart(2,'0')} / ${ops.length} SPECIMENS`;let g=$('#grid');g.replaceChildren();for(let op of visible){let b=document.createElement('button');b.className='spec';b.title=op.desc;b.dataset.id=op.id;let c=canvas(),t=document.createElement('span');t.className='tag';t.textContent=op.id;b.append(c,t);b.onclick=()=>openDetail(op);g.append(b);if(outputs.has(op.id))render(c,shown(outputs.get(op.id)))}if(!visible.length){let e=document.createElement('div');e.className='empty';e.textContent='No matching operators';g.append(e)}markLinked()}
 function schedule(){clearTimeout(timer);$('#status').textContent='Computing…';timer=setTimeout(recompute,45)}
 function recompute(){if(!source)return;let start=performance.now();outputs.clear();for(let op of ops){try{outputs.set(op.id,calculate(op))}catch(e){console.error(op.id,e)}}makeGrid();$('#status').textContent=`${Math.round(performance.now()-start)} ms`;if($('#detail').open&&selected){if(editing)renderEditor(true);else fillDetail(selected)}}
-function fillDetail(op){let ch=outputs.get(op.id);if(!ch)return;$('#dname').textContent=op.id;render($('#din'),mode==='rgb'?source.rgb:[source.gray]);render($('#dout'),shown(ch));$('#dlabel').textContent=display==='out'?'OUTPUT':display==='diff'?'SIGNED DISPLAY DIFFERENCE':'ABS DISPLAY DIFFERENCE';$('#desc').textContent=op.cat+' / '+op.desc+(localOverrides.has(op.id)?' Local parameters: '+Object.entries(localOverrides.get(op.id)).map(([k,v])=>k+'='+fmt(v)).join(', ')+'.':'')+' '+(op.view==='peak'?'Peak normalization is a display operation. ':'')+'Differences compare clipped/visualized values, not raw signed operator responses.'}
+function fillDetail(op){let ch=outputs.get(op.id);if(!ch)return;$('#dname').textContent=op.id;updateOpFormula(op);render($('#din'),mode==='rgb'?source.rgb:[source.gray]);render($('#dout'),shown(ch));$('#dlabel').textContent=display==='out'?'OUTPUT':display==='diff'?'SIGNED DISPLAY DIFFERENCE':'ABS DISPLAY DIFFERENCE';$('#desc').textContent=op.cat+' / '+op.desc+(localOverrides.has(op.id)?' Local parameters: '+Object.entries(localOverrides.get(op.id)).map(([k,v])=>k+'='+fmt(v)).join(', ')+'.':'')+' '+(op.view==='peak'?'Peak normalization is a display operation. ':'')+'Differences compare clipped/visualized values, not raw signed operator responses.'}
 
 function openDetail(op){
  if(editing)exitEditor();
  selected=op;fillDetail(op);
- $('#edit').disabled=!Object.keys(paramsFor(op)).length;
+ $('#editKernel').hidden=!(op.kernelConfig||kernelForOperator(op));$('#edit').disabled=!Object.keys(paramsFor(op)).length;
  $('#edit').title=$('#edit').disabled?'No adjustable parameter for this operator':'Compare representative values';
  if(!$('#detail').open)$('#detail').showModal();
 }
@@ -177,7 +256,7 @@ function enterEditor(){
    tiles.push({v,b,c});
   }
   input.oninput=()=>{draft[key]=+input.value;out.value=fmt(draft[key]);queueEditor(key)};
-  $('#editorRows').append(row);editorRows.push({key,input,out,tiles});
+  bindFormulaControl(row,$('#opFormula'),key);$('#editorRows').append(row);editorRows.push({key,input,out,tiles});
  }
  renderEditor(true);
 }
@@ -199,7 +278,7 @@ function renderEditor(all=false,changed=null){
  }
 }
 function exitEditor(){
- cancelAnimationFrame(editorFrame);editing=false;draft=null;editorRows=[];
+ highlight($('#opFormula'),null);cancelAnimationFrame(editorFrame);editing=false;draft=null;editorRows=[];
  $('#detail').classList.remove('editing');$('#editor').hidden=true;$('#edit').hidden=false;
  for(const id of ['backEdit','resetEdit','applyEdit'])$('#'+id).hidden=true;
  if(selected)fillDetail(selected);
@@ -214,7 +293,110 @@ $('#applyEdit').onclick=()=>{
 };
 $('#detail').addEventListener('close',()=>{if(editing)exitEditor()});
 
-for(let key of ['ALL','CONV','MORPH','EDGE','TONE','FREQ','GEOM']){let b=document.createElement('button');b.textContent=key==='ALL'?`ALL ${ops.length}`:key;b.className=key==='ALL'?'active':'';b.onclick=()=>{cat=key;for(let c of $('#cats').children)c.classList.toggle('active',c===b);makeGrid()};$('#cats').append(b)}
+
+const kernelPresets={
+ identity:[0,0,0,0,1,0,0,0,0],box3:Array(9).fill(1/9),gaussian3:[1,2,1,2,4,2,1,2,1].map(v=>v/16),
+ sharpen:[0,-1,0,-1,5,-1,0,-1,0],laplacian:lap.map(v=>v/4),
+ sobel_x:sx.map(v=>v/4),sobel_y:sy.map(v=>v/4),
+ prewitt_x:px.map(v=>v/3),prewitt_y:py.map(v=>v/3),
+ scharr_x:shx.map(v=>v/16),scharr_y:shy.map(v=>v/16)
+};
+function gaussianMatrix(s){const r=Math.ceil(3*s),n=2*r+1,k=[];for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++)k.push(Math.exp(-(x*x+y*y)/(2*s*s)));const sum=k.reduce((a,b)=>a+b,0);return k.map(v=>v/sum)}
+function kernelForOperator(op){
+ if(op.kernelConfig&&op.kernelConfig.mode==='single')return op.kernelConfig.a.slice();
+ const ov=localOverrides.get(op.id)||{};
+ if(['mean3','mean7'].includes(op.id)){const r=effective(op,'radius',ov),n=2*r+1;return Array(n*n).fill(1/(n*n))}
+ if(['gauss1','gauss_σ','gauss4'].includes(op.id))return gaussianMatrix(effective(op,'sigma',ov));
+ return kernelPresets[op.id]?.slice()||null;
+}
+function updateOpFormula(op){
+ const k=kernelForOperator(op);
+ let formula=formulas[op.id],note='';
+ if(op.kernelConfig){formula=op.kernelConfig.mode==='sequence'?'g = C(B, C(A, f))':op.kernelConfig.mode==='sum'?'g = C(A+B, f)':'g = C(K, f)';note='C(K,f)(x) = Σᵤ K(u) f(x+u); clamp boundaries.'}
+ else if(k&&!formula){formula=op.id==='laplacian'||/^(sobel|prewitt|scharr)_/.test(op.id)?'g(x) = |Σᵤ K(u) f(x+u)|':'g(x) = Σᵤ K(u) f(x+u)';note='K: '+Math.sqrt(k.length)+' × '+Math.sqrt(k.length)+' · coefficients as implemented.'}
+ else if(formula){note='C denotes correlation: C(K,f)(x) = Σᵤ K(u) f(x+u).';if(op.cat==='MORPH')note='Dᵣ and Eᵣ denote neighborhood maximum and minimum.';if(op.cat==='TONE'||op.cat==='GEOM')note='';if(op.id.startsWith('gabor'))note='Angle in degrees; rotate coordinates, remove kernel mean and normalize L1 norm.'}
+ if(!formula){showFormula($('#opFormula'),'','Formal equation not yet documented for this operator.');return}
+ showFormula($('#opFormula'),formula,note);
+}
+function resizeKernel(k,n){const old=Math.sqrt(k.length),r=(old-1)/2,s=(n-1)/2;return Array.from({length:n*n},(_,i)=>{const x=i%n-s+r,y=Math.floor(i/n)-s+r;return x>=0&&x<old&&y>=0&&y<old?k[y*old+x]:0})}
+function combineKernels(a,b,mode){
+ const n=Math.sqrt(a.length),m=Math.sqrt(b.length);
+ if(mode==='single')return a.slice();
+ if(mode==='sum'){const s=Math.max(n,m),aa=resizeKernel(a,s),bb=resizeKernel(b,s);return aa.map((v,i)=>v+bb[i])}
+ const s=n+m-1,out=Array(s*s).fill(0);
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++)for(let j=0;j<m;j++)for(let i=0;i<m;i++)out[(y+j)*s+x+i]+=a[y*n+x]*b[j*m+i];
+ return out;
+}
+function applyKernelConfig(a,c){
+ if(c.mode==='sequence')return conv(conv(a,c.a),c.b);
+ return conv(a,combineKernels(c.a,c.b,c.mode));
+}
+function kernelChannels(c){return (mode==='rgb'?source.rgb:[source.gray]).map(a=>applyKernelConfig(a,c))}
+function labShown(ch){const v=$('#labView').value;return v==='clip'?ch:ch.map(a=>map(a,x=>v==='signed'?.5+.5*x:Math.abs(x)))}
+let lab={a:kernelPresets.identity.slice(),b:kernelPresets.gaussian3.slice(),mode:'single'},activeCoeff={side:'a',index:4},labFrame=0,labFromDetail=false;
+const allowedSizes=[1,3,5,7,9,11,13,15,17,19,21,23,25,27,29,31,33,35,37];
+function validKernel(k){return Array.isArray(k)&&allowedSizes.includes(Math.sqrt(k.length))&&k.every(v=>typeof v==='number'&&Number.isFinite(v)&&Math.abs(v)<=10000)}
+function validConfig(c){return c&&['single','sequence','sum'].includes(c.mode)&&validKernel(c.a)&&validKernel(c.b)}
+function makeCustom(id,c){
+ const config={a:c.a.slice(),b:c.b.slice(),mode:c.mode};const op={id,cat:'CUSTOM',kind:'channel',view:'native',params:[],kernelConfig:config,desc:'Custom '+config.mode+' kernel · raw correlation, clamp boundaries.',fn:a=>applyKernelConfig(a,config)};ops.push(op);return op;
+}
+function readCustom(){try{const data=JSON.parse(localStorage.getItem('discrete-kernels-custom-v1')||'[]');if(Array.isArray(data))for(const item of data.slice(0,100))if(typeof item.id==='string'&&item.id.length<=48&&!ops.some(o=>o.id===item.id)&&validConfig(item.config))makeCustom(item.id,item.config)}catch(e){}}
+function saveCustom(){try{localStorage.setItem('discrete-kernels-custom-v1',JSON.stringify(ops.filter(o=>o.kernelConfig).map(o=>({id:o.id,config:o.kernelConfig}))));return true}catch(e){return false}}
+readCustom();
+function syncLabMatrix(side){
+ const upper=side.toUpperCase(),k=lab[side],n=Math.sqrt(k.length),grid=$('#matrix'+upper),sel=$('#kernelSize'+upper);
+ if(!Array.from(sel.options).some(o=>+o.value===n)){let o=document.createElement('option');o.value=n;o.textContent=n;sel.append(o)}
+ sel.value=n;grid.style.gridTemplateColumns='repeat('+n+',minmax(42px,1fr))';grid.replaceChildren();
+ k.forEach((v,i)=>{const inp=document.createElement('input');inp.type='number';inp.step='any';inp.min=-10000;inp.max=10000;inp.value=Number(v.toPrecision(7));inp.setAttribute('aria-label',upper+' row '+(Math.floor(i/n)+1)+' column '+(i%n+1));inp.addEventListener('focus',()=>{activeCoeff={side,index:i};highlight($('#labFormula'),side);drawCoeffSweep()});inp.addEventListener('pointerenter',()=>highlight($('#labFormula'),side));inp.addEventListener('pointerleave',()=>{if(document.activeElement!==inp)highlight($('#labFormula'),null)});inp.addEventListener('blur',()=>{inp.value=Number(lab[side][i].toPrecision(7));highlight($('#labFormula'),null)});inp.oninput=()=>{if(inp.value!==''&&Number.isFinite(+inp.value)&&Math.abs(+inp.value)<=10000){lab[side][i]=+inp.value;queueLab(false)}};grid.append(inp)});
+}
+function coeffConfig(v){const c={a:lab.a.slice(),b:lab.b.slice(),mode:lab.mode};c[activeCoeff.side][activeCoeff.index]=v;return c}
+function drawCoeffSweep(){
+ if(!$('#kernelLab').open||!source)return;
+ const side=activeCoeff.side,k=lab[side],n=Math.sqrt(k.length),i=activeCoeff.index;
+ if(i>=k.length)return;
+ const grid=$('#coeffSweep');grid.replaceChildren();$('#coeffLabel').textContent=side.toUpperCase()+'['+(Math.floor(i/n)-(n>>1))+','+(i%n-(n>>1))+'] · other coefficients fixed';
+ for(const v of [-2,-1,-.5,0,.5,1,2]){const b=document.createElement('button'),c=canvas(),tag=document.createElement('span');b.className='spec';tag.className='tag';tag.textContent='k = '+v;b.append(c,tag);b.onclick=()=>{lab[side][i]=v;syncLabMatrix(side);renderLab(true)};grid.append(b);render(c,labShown(kernelChannels(coeffConfig(v))))}
+}
+function queueLab(full){cancelAnimationFrame(labFrame);labFrame=requestAnimationFrame(()=>renderLab(full))}
+function renderLab(full=true){
+ if(!source)return;
+ render($('#labIn'),mode==='rgb'?source.rgb:[source.gray]);render($('#labOut'),labShown(kernelChannels(lab)));
+ const formula=lab.mode==='single'?'g(x) = Σᵤ {a|A}(u) f(x+u)':lab.mode==='sequence'?'g = C({b|B}, C({a|A}, f)); K = {a|A} ∗ {b|B}':'g = C({a|A} + {b|B}, f)';
+ if(full)showFormula($('#labFormula'),formula,'C uses f(x+u). ∗ is discrete kernel convolution.');
+ const k=combineKernels(lab.a,lab.b,lab.mode),n=Math.sqrt(k.length);
+ $('#lab-status').textContent=n+' × '+n+' combined kernel · Σ = '+Number(k.reduce((a,b)=>a+b,0).toPrecision(6))+(lab.mode==='sequence'?' · Equivalent in the interior; clamp boundaries may differ.':'');
+ const box=$('#lab-result');box.replaceChildren();
+ if(lab.mode!=='single'){const title=document.createElement('h2');title.textContent='COMBINED COEFFICIENTS';const grid=document.createElement('div');grid.className='matrix';grid.style.gridTemplateColumns='repeat('+n+',minmax(34px,1fr))';for(const v of k){const s=document.createElement('span');s.className='coeff';s.textContent=Number(v.toPrecision(3));s.title=String(v);grid.append(s)}box.append(title,grid)}
+ if(full)drawCoeffSweep();
+}
+function openKernelLab(op=null){
+ if(!source)return;
+ labFromDetail=!!op;
+ lab=op?.kernelConfig?{a:op.kernelConfig.a.slice(),b:op.kernelConfig.b.slice(),mode:op.kernelConfig.mode}:{a:(op&&kernelForOperator(op))||kernelPresets.identity.slice(),b:kernelPresets.gaussian3.slice(),mode:'single'};
+ activeCoeff={side:'a',index:lab.a.length>>1};$('#combineMode').value=lab.mode;$('#kernelB').hidden=lab.mode==='single';$('#customName').value='';
+ syncLabMatrix('a');syncLabMatrix('b');if($('#detail').open)$('#detail').close();$('#kernelLab').showModal();renderLab();
+ if(op&&/^(sobel|prewitt|scharr|laplacian)/.test(op.id))$('#lab-status').textContent+=' · Editing raw linear kernel; original specimen takes absolute response.';
+}
+for(const side of ['a','b']){
+ const upper=side.toUpperCase(),select=$('#kernelPreset'+upper);const blank=document.createElement('option');blank.value='';blank.textContent='Choose preset';select.append(blank);
+ for(const id of Object.keys(kernelPresets)){const opt=document.createElement('option');opt.value=id;opt.textContent=id;select.append(opt)}
+ select.onchange=()=>{if(select.value){lab[side]=kernelPresets[select.value].slice();activeCoeff={side,index:lab[side].length>>1};syncLabMatrix(side);renderLab();select.value=''}};
+ $('#kernelSize'+upper).onchange=e=>{lab[side]=resizeKernel(lab[side],+e.target.value);activeCoeff={side,index:lab[side].length>>1};syncLabMatrix(side);renderLab()};
+ $('#norm'+upper).onclick=()=>{const s=lab[side].reduce((a,b)=>a+b,0);if(Math.abs(s)<1e-9){$('#lab-status').textContent='Cannot normalize a zero-sum kernel.';return}const k=lab[side].map(v=>v/s);if(!validKernel(k)){ $('#lab-status').textContent='Normalized coefficients exceed the permitted range.';return }lab[side]=k;syncLabMatrix(side);renderLab()};
+}
+$('#combineMode').onchange=e=>{lab.mode=e.target.value;$('#kernelB').hidden=lab.mode==='single';if(lab.mode==='single'&&activeCoeff.side==='b')activeCoeff={side:'a',index:lab.a.length>>1};renderLab()};
+$('#labView').onchange=()=>renderLab();
+$('#openLab').onclick=()=>openKernelLab();
+$('#editKernel').onclick=()=>openKernelLab(selected);
+$('#closeLab').onclick=()=>$('#kernelLab').close();
+$('#kernelLab').addEventListener('close',()=>{cancelAnimationFrame(labFrame);if(labFromDetail&&selected){labFromDetail=false;openDetail(selected)}});
+$('#resetLab').onclick=()=>{lab={a:kernelPresets.identity.slice(),b:kernelPresets.gaussian3.slice(),mode:'single'};activeCoeff={side:'a',index:4};$('#combineMode').value='single';$('#kernelB').hidden=true;syncLabMatrix('a');syncLabMatrix('b');renderLab()};
+$('#saveKernel').onclick=()=>{
+ const id=$('#customName').value.trim();if(!id||ops.some(o=>o.id===id)){ $('#lab-status').textContent='Choose a unique specimen name.';return }
+ if(!validConfig(lab)||ops.filter(o=>o.kernelConfig).length>=100){$('#lab-status').textContent='Invalid kernel or custom specimen limit reached.';return}
+ const op=makeCustom(id,lab);const saved=saveCustom();outputs.set(id,calculate(op));makeGrid();$('#lab-status').textContent=saved?'Added and saved: '+id:'Added for this session; browser storage unavailable.';
+};
+for(let key of ['ALL','CONV','MORPH','EDGE','TONE','FREQ','GEOM','CUSTOM']){let b=document.createElement('button');b.dataset.category=key;b.textContent=key==='ALL'?`ALL ${ops.length}`:key;b.className=key==='ALL'?'active':'';b.onclick=()=>{cat=key;for(let c of $('#cats').children)c.classList.toggle('active',c===b);makeGrid()};$('#cats').append(b)}
 for(let key of presets){let b=document.createElement('button');b.className='preset';b.dataset.key=key;b.title=key;b.setAttribute('aria-label',key);b.append(drawPreset(key));b.onclick=()=>selectPreset(key);$('#presets').append(b)}
 document.addEventListener('pointerdown',()=>{keyboardMode=false;keyboardParam=null;markLinked()},true);
 document.addEventListener('keydown',()=>{keyboardMode=true},true);
