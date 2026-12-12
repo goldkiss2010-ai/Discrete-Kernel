@@ -416,6 +416,10 @@ function calculate(op,overrides=localOverrides.get(op.id)||{}){
    ch=inp.map(op.fn);
   }
  }finally{Object.assign(p,saved)}
+ if(op.view==='absPeak')ch=ch.map(a=>{
+  let peak=0;for(const v of a)peak=Math.max(peak,Math.abs(v));
+  return peak>1e-12?map(a,v=>Math.abs(v)/peak):arr();
+ });
  if(op.view==='peak')ch=ch.map(a=>{let peak=0;for(let x of a)peak=Math.max(peak,x);return peak>0?map(a,v=>v/peak):a});
  return ch;
 }
@@ -507,6 +511,7 @@ const kernelPresets={
 };
 function gaussianMatrix(s){const r=Math.ceil(3*s),n=2*r+1,k=[];for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++)k.push(Math.exp(-(x*x+y*y)/(2*s*s)));const sum=k.reduce((a,b)=>a+b,0);return k.map(v=>v/sum)}
 function kernelForOperator(op){
+ if(op.cat==='CUSTOM'&&!op.kernelConfig)return null;
  if(op.kernelConfig&&op.kernelConfig.mode==='single')return op.kernelConfig.a.slice();
  const ov=localOverrides.get(op.id)||{};
  if(['mean3','mean7'].includes(op.id)){const r=effective(op,'radius',ov),n=2*r+1;return Array(n*n).fill(1/(n*n))}
@@ -556,6 +561,94 @@ function makeCustom(id,c){
 function readCustom(){try{const data=JSON.parse(localStorage.getItem('discrete-kernels-custom-v1')||'[]');if(Array.isArray(data))for(const item of data.slice(0,100))if(typeof item.id==='string'&&item.id.length<=48&&!ops.some(o=>o.id===item.id)&&validConfig(item.config))makeCustom(item.id,item.config)}catch(e){}}
 function saveCustom(){try{localStorage.setItem('discrete-kernels-custom-v1',JSON.stringify(ops.filter(o=>o.kernelConfig).map(o=>({id:o.id,config:o.kernelConfig}))));return true}catch(e){return false}}
 readCustom();
+
+// Fixed linear filters. x increases rightward, y downward. All stages use
+// signed correlation; the atlas alone uses absolute peak for zero-DC masks.
+function installFilterBank(){
+ const sum=k=>k.reduce((s,v)=>s+v,0);
+ const unit=k=>k.map(v=>v/sum(k));
+ const outer=(y,x)=>y.flatMap(a=>x.map(b=>a*b));
+ const grid=(r,f)=>Array.from({length:(2*r+1)**2},(_,i)=>f(i%(2*r+1)-r,Math.floor(i/(2*r+1))-r));
+ function put(cat,id,k,desc){
+  const dc=sum(k),signed=Math.abs(dc)<1e-9;
+  if(!validKernel(k)||(!signed&&Math.abs(dc-1)>1e-9)||Object.hasOwn(kernelPresets,id))throw Error(id);
+  kernelPresets[id]=k;
+  if(ops.some(o=>o.id===id))return; // preserve locally saved names
+  const n=Math.sqrt(k.length),r=n>>1;
+  const taps=[];
+  k.forEach((v,i)=>{if(v)taps.push([i%n-r,Math.floor(i/n)-r,v])});
+  function filter(a){
+   const b=arr();
+   for(let y=0;y<N;y++)for(let x=0;x<N;x++){
+    let s=0;
+    for(let j=0;j<taps.length;j++){
+     const t=taps[j];
+     s+=a[ix(x+t[0],y+t[1])]*t[2];
+    }
+    b[y*N+x]=s;
+   }
+   return b;
+  }
+  ops.push({id,cat,params:[],kind:'channel',view:signed?'absPeak':'native',fn:filter,
+   desc:desc+' · '+n+' × '+n+' correlation, replicated borders.'+(signed?' Atlas shows absolute peak-normalized response. Composition receives signed values.':'')});
+ }
+ const smooth=(id,k,d)=>put('BLUR',id,unit(k),d);
+ smooth('box5',Array(25).fill(1),'Box mean');
+ smooth('tent5',outer([1,2,3,2,1],[1,2,3,2,1]),'Triangular blur');
+ smooth('binomial3',kernelPresets.gaussian3,'Pascal smoothing · Gaussian approximation');
+ const b7=[1,6,15,20,15,6,1];
+ smooth('binomial7',outer(b7,b7),'Pascal smoothing');
+ for(const r of [2,3]){
+  smooth('disk'+(2*r+1),grid(r,(x,y)=>+(x*x+y*y<=r*r)),'Circular aperture');
+  smooth('diamond'+(2*r+1),grid(r,(x,y)=>+(Math.abs(x)+Math.abs(y)<=r)),'Diamond aperture');
+ }
+ for(const [dir,f] of Object.entries({x:(x,y)=>y,y:x=>x,down:(x,y)=>x-y,up:(x,y)=>x+y}))
+  smooth('motion_'+dir,grid(3,(x,y)=>+(f(x,y)===0)),'Uniform linear motion');
+ smooth('sg5',grid(2,(x,y)=>27-5*(x*x+y*y)),'Savitzky–Golay quadratic surface fit');
+ const diff=(id,k,d)=>put('DIFF',id,k,d);
+ function pair(id,d,s,desc){
+  diff(id+'_x',outer(s,d),desc+' · x');
+  diff(id+'_y',outer(d,s),desc+' · y');
+ }
+ pair('forward',[0,-1,1],[0,1,0],'Forward difference');
+ pair('backward',[-1,1,0],[0,1,0],'Backward difference');
+ pair('central',[-.5,0,.5],[0,1,0],'Centered first derivative');
+ pair('central5',[1,-8,0,8,-1].map(v=>v/12),[0,0,1,0,0],'Fourth-order first derivative');
+ pair('second',[1,-2,1],[0,1,0],'Hessian diagonal');
+ pair('second5',[-1,16,-30,16,-1].map(v=>v/12),[0,0,1,0,0],'Fourth-order second derivative');
+ pair('sob5',[-1,-2,0,2,1].map(v=>v/8),unit([1,4,6,4,1]),'Sobel 5 · unit ramp');
+ pair('frei',[-.5,0,.5],unit([1,Math.SQRT2,1]),'Frei–Chen gradient · unit ramp');
+ pair('farid',[-.10960376296,-.27669098846,0,.27669098846,.10960376296],[.0376593172,.2491533962,.4263745732,.2491533962,.0376593172],'Farid–Simoncelli derivative');
+ diff('mixed_xy',outer([-.5,0,.5],[-.5,0,.5]),'Hessian mixed derivative');
+ diff('lap4_raw',[0,1,0,1,-4,1,0,1,0],'Four-neighbor Laplacian');
+ diff('lap8',[1,1,1,1,-8,1,1,1,1],'Eight-neighbor Laplacian');
+ diff('lap_iso',[1,4,1,4,-20,4,1,4,1].map(v=>v/6),'Nine-point isotropic Laplacian');
+ diff('biharmonic',[0,0,1,0,0,0,2,-8,2,0,1,-8,20,-8,1,0,2,-8,2,0,0,0,1,0,0],'Squared Laplacian stencil');
+ diff('sharp8',[-1,-1,-1,-1,9,-1,-1,-1,-1],'Eight-neighbor sharpening');
+ diff('boost3',kernelPresets.gaussian3.map((v,i)=>2*(i===4)-v),'High boost · twice identity minus binomial');
+ // Kirsch, clockwise from north. https://www.mvtec.com/doc/halcon/13/en/kirsch_amp.html
+ const ring=[1,2,5,8,7,6,3,0];
+ for(const [i,d] of ['n','ne','e','se','s','sw','w','nw'].entries()){
+  const k=Array(9).fill(-3);k[4]=0;
+  for(let j=-1;j<=1;j++)k[ring[(i+j+8)%8]]=5;
+  put('COMPASS','kirsch_'+d,k,'Kirsch compass · positive sector '+d.toUpperCase());
+ }
+ for(const [d,f] of Object.entries({h:(x,y)=>y,v:x=>x,down:(x,y)=>x-y,up:(x,y)=>x+y}))
+  put('COMPASS','line_'+d,grid(1,(x,y)=>f(x,y)===0?2:-1),'Bright line detector');
+ // Laws texture masks, not pooled energies. First letter = vertical.
+ const laws={L:[1,4,6,4,1],E:[-1,-2,0,2,1],S:[-1,0,2,0,-1],W:[-1,2,0,-2,1],R:[1,-4,6,-4,1]};
+ for(const [y,a] of Object.entries(laws))for(const [x,b] of Object.entries(laws)){
+  const k=outer(a,b),z=sum(k.map(Math.abs));
+  put('LAWS','laws_'+y+x,k.map(v=>v/z),'Laws texture mask '+y+'5 (vertical) × '+x+'5 (horizontal), unit L1'+(y+x==='LL'?' · binomial5':''));
+ }
+ for(const deg of [0,45,90,135])for(const odd of [false,true]){
+  const t=deg*Math.PI/180;
+  const k=grid(4,(x,y)=>Math.exp(-(x*x+y*y)/8)*(odd?Math.sin:Math.cos)(Math.PI/2*(x*Math.cos(t)+y*Math.sin(t))));
+  const mean=sum(k)/k.length,h=k.map(v=>v-mean),z=sum(h.map(Math.abs));
+  put('FREQ','gab'+(odd?'_sin_':'_cos_')+deg,h.map(v=>Math.abs(v)<1e-14?0:v/z),'Zero-DC Gabor · σ 2, wavelength 4, frequency axis '+deg+'°, unit L1');
+ }
+}
+installFilterBank();
 readCompositions();
 function syncLabMatrix(side){
  const upper=side.toUpperCase(),k=lab[side],n=Math.sqrt(k.length),grid=$('#matrix'+upper),sel=$('#kernelSize'+upper);
@@ -599,7 +692,14 @@ function openKernelLab(op=null){
 }
 for(const side of ['a','b']){
  const upper=side.toUpperCase(),select=$('#kernelPreset'+upper);const blank=document.createElement('option');blank.value='';blank.textContent='Choose preset';select.append(blank);
- for(const id of Object.keys(kernelPresets)){const opt=document.createElement('option');opt.value=id;opt.textContent=id;select.append(opt)}
+ const groups=new Map();
+ for(const id of Object.keys(kernelPresets)){
+  const group=ops.find(o=>o.id===id)?.cat||'BASIC';
+  if(!groups.has(group)){
+   const node=document.createElement('optgroup');node.label=group;select.append(node);groups.set(group,node);
+  }
+  const opt=document.createElement('option');opt.value=id;opt.textContent=id;groups.get(group).append(opt);
+ }
  select.onchange=()=>{if(select.value){lab[side]=kernelPresets[select.value].slice();activeCoeff={side,index:lab[side].length>>1};syncLabMatrix(side);renderLab();select.value=''}};
  $('#kernelSize'+upper).onchange=e=>{lab[side]=resizeKernel(lab[side],+e.target.value);activeCoeff={side,index:lab[side].length>>1};syncLabMatrix(side);renderLab()};
  $('#norm'+upper).onclick=()=>{const s=lab[side].reduce((a,b)=>a+b,0);if(Math.abs(s)<1e-9){$('#lab-status').textContent='Cannot normalize a zero-sum kernel.';return}const k=lab[side].map(v=>v/s);if(!validKernel(k)){ $('#lab-status').textContent='Normalized coefficients exceed the permitted range.';return }lab[side]=k;syncLabMatrix(side);renderLab()};
@@ -671,7 +771,7 @@ function showChainMath(el,steps){
 }
 function buildPicker(){
  const cats=$('#pickerCats');cats.replaceChildren();
- for(const c of ['ALL','CONV','MORPH','EDGE','TONE','FREQ','GEOM','CUSTOM']){
+ for(const c of ['ALL','CONV','MORPH','EDGE','TONE','FREQ','GEOM','BLUR','DIFF','COMPASS','LAWS','CUSTOM']){
   const b=document.createElement('button');b.textContent=c;b.classList.toggle('active',c===pickerCat);b.onclick=()=>{pickerCat=c;buildPicker()};cats.append(b);
  }
  const grid=$('#pickerGrid');grid.replaceChildren();
@@ -765,7 +865,7 @@ $('#saveComposition').onclick=()=>{
  if(!stages.length||!stages.every(validStage)||ops.filter(o=>o.chainConfig).length>=100){status.textContent='Add valid stages first, or check custom composition limit.';return}
  const op=makeComposition(id,stages),saved=saveCompositions();outputs.set(id,calculate(op));makeGrid();status.textContent=saved?'Added and saved: '+id:'Added for this session; storage unavailable.';
 };
-for(let key of ['ALL','CONV','MORPH','EDGE','TONE','FREQ','GEOM','CUSTOM']){let b=document.createElement('button');b.dataset.category=key;b.textContent=key==='ALL'?`ALL ${ops.length}`:key;b.className=key==='ALL'?'active':'';b.onclick=()=>{cat=key;for(let c of $('#cats').children)c.classList.toggle('active',c===b);makeGrid()};$('#cats').append(b)}
+for(let key of ['ALL','CONV','MORPH','EDGE','TONE','FREQ','GEOM','BLUR','DIFF','COMPASS','LAWS','CUSTOM']){let b=document.createElement('button');b.dataset.category=key;b.textContent=key==='ALL'?`ALL ${ops.length}`:key;b.className=key==='ALL'?'active':'';b.onclick=()=>{cat=key;for(let c of $('#cats').children)c.classList.toggle('active',c===b);makeGrid()};$('#cats').append(b)}
 for(let key of presets){let b=document.createElement('button');b.className='preset';b.dataset.key=key;b.title=key;b.setAttribute('aria-label',key);b.append(drawPreset(key));b.onclick=()=>selectPreset(key);$('#presets').append(b)}
 document.addEventListener('pointerdown',()=>{keyboardMode=false;keyboardParam=null;markLinked()},true);
 document.addEventListener('keydown',()=>{keyboardMode=true},true);
