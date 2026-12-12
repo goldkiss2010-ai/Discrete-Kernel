@@ -64,12 +64,50 @@ footer{color:#777}
 #kernelLab .dialoghead h3{color:#ddd}
 #customName{flex:1;min-width:100px}
 @media(max-width:700px){.lab-layout{grid-template-columns:1fr}}
-</style></head><body><header><div><h1>Discrete Kernels</h1><div class="sub">IMAGE OPERATOR ATLAS</div></div><div><button id="openLab">Kernel Lab</button><nav id="cats" aria-label="Filter categories"></nav></div></header><div class="wrap"><aside><section><h2>INPUT</h2><canvas id="inputPreview" width="192" height="192"></canvas><div id="inputName">Architecture · 192 × 192</div><div class="presets" id="presets"></div><label class="upload" id="drop" for="file">＋ Load image <input type="file" id="file" accept="image/*"></label></section><section><h2>PARAMETERS</h2><div class="ctrl"><label for="sigma">σ / Gaussian <output id="sigmaVal">1.5</output></label><input type="range" id="sigma" min="0.5" max="6" step="0.5" value="1.5" style="accent-color:#8fbbe8"></div><div class="ctrl"><label for="radius">r / morphology <output id="radiusVal">2</output></label><input type="range" id="radius" min="1" max="6" step="1" value="2" style="accent-color:#b3a4ed"></div><div class="ctrl"><label for="gamma">γ / power <output id="gammaVal">2.2</output></label><input type="range" id="gamma" min="0.2" max="4" step="0.1" value="2.2" style="accent-color:#e6a8bf"></div><div class="ctrl"><label for="threshold">t / threshold <output id="thresholdVal">0.50</output></label><input type="range" id="threshold" min="0.05" max="0.95" step="0.05" value="0.5" style="accent-color:#96cdb1"></div></section><section><h2>DISPLAY</h2><div class="seg" id="display"><button data-v="out" class="active">Output</button><button data-v="diff">Δ Diff</button><button data-v="abs">|Δ| Abs</button></div><div class="meta" id="displayNote">Output · native response</div><div class="ctrl"><label for="size">Tile size <output id="sizeVal">112</output></label><input type="range" id="size" min="76" max="200" step="4" value="112"></div><div class="seg" id="color"><button data-v="gray" class="active">Gray</button><button data-v="rgb">RGB</button></div><div class="meta">RGB: channel-wise where supported; structural filters use luminance.</div></section><section><h2>ABOUT</h2><div class="meta">Browser-native image operators.<br>192² samples · clamp boundaries.<br>Click a specimen to inspect.<br>All processing stays on this device.</div></section></aside><main class="main"><div class="bar"><span id="count">SPECIMENS</span><input id="search" type="search" placeholder="Search operators…" aria-label="Search operators"><span id="status" role="status"></span></div><div id="grid"></div><footer>DISCRETE KERNELS / EXPERIMENTAL 004</footer></main></div><dialog id="detail"><div class="dialoghead"><h3 id="dname"></h3><button id="close" aria-label="Close">×</button></div><div class="compare"><div><canvas id="din" width="192" height="192"></canvas><label>INPUT</label></div><div><canvas id="dout" width="192" height="192"></canvas><label id="dlabel">OUTPUT</label></div></div><div id="opFormula" class="formula" aria-label="Operator formula"></div><div class="detailtext" id="desc"></div><div id="editor" hidden><div class="editor-title">PARAMETER STUDY</div><div id="editorRows"></div><p id="editor-note">Select a specimen or adjust its value. Changes are local to this operator; other parameters are held constant.</p></div><div class="dialogfoot"><button id="editKernel" hidden>Edit kernel</button><button id="edit">Edit parameters</button><button id="backEdit" hidden>Back / cancel</button><button id="resetEdit" hidden>Use defaults</button><button id="applyEdit" hidden>Apply to specimen</button><button id="save">↓ Export PNG</button></div></dialog><dialog id="kernelLab"><div class="dialoghead"><h3>Kernel Lab</h3><button id="closeLab" aria-label="Close">×</button></div>
-<div class="lab-layout"><div><h2>KERNEL A</h2><div class="lab-tools"><select id="kernelPresetA" aria-label="Kernel A preset"></select><select id="kernelSizeA" aria-label="Kernel A size"><option>1</option><option>3</option><option>5</option><option>7</option><option>9</option></select><button id="normA">Σ = 1</button></div><div id="matrixA" class="matrix"></div>
-<h2 style="margin-top:24px">COMBINATION</h2><div class="lab-tools"><select id="combineMode" aria-label="Combination"><option value="single">A only</option><option value="sequence">B after A</option><option value="sum">A + B</option></select></div><div id="kernelB" hidden><div class="lab-tools"><select id="kernelPresetB" aria-label="Kernel B preset"></select><select id="kernelSizeB" aria-label="Kernel B size"><option>1</option><option>3</option><option>5</option><option>7</option><option>9</option></select><button id="normB">Σ = 1</button></div><div id="matrixB" class="matrix"></div></div>
+
+/* Creation workspace and display mathematics */
+#createMenu{display:flex;justify-content:flex-end;gap:8px;align-items:center}
+#createMenu button,.create-tabs button{border-radius:0;background:transparent;border:1px solid #444;color:#ddd}
+.create-tabs{display:flex;gap:8px;margin-bottom:22px}
+.create-tabs button[aria-current=true]{border-color:#aaa;color:#fff}
+.formula{display:block;text-align:center;border-block:1px solid #303030;margin:16px 0;padding:18px 4px;overflow-x:auto}
+.formula math{display:block;font-size:1.22em;margin:8px auto;min-width:max-content}
+.formula [data-var]{padding:0;border:0}
+.formula [data-var].lit{background:#444;color:#fff;outline:1px solid #999}
+.formula small{margin:10px auto 0;white-space:normal;text-align:left}
+#composition{background:#111;border:1px solid #444;border-radius:0;width:min(1220px,96vw);max-height:94vh;overflow:auto}
+#composition button,#composition input{border-radius:0}
+#composition button:not(.spec){background:#191919;border-color:#444}
+#composition button.active:not(.spec){background:#333;color:white;border-color:#888}
+#composition .dialoghead h3{color:#ddd}
+#chain{display:flex;gap:12px;overflow:auto;align-items:flex-start;padding:4px 4px 12px}
+.chain-item{width:128px;flex:0 0 128px}
+.chain-item .spec{width:100%}
+.chain-item.selected canvas{outline:1px solid #999;outline-offset:3px}
+.chain-arrow{align-self:flex-start;padding-top:56px;color:#888}
+.chain-tools{display:flex;gap:4px;justify-content:center;margin-top:7px}
+.chain-tools button{padding:4px 8px;font-size:12px}
+#chainParams{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;align-items:start}
+#chainParams .ctrl{margin:4px 0}
+#chainParams input{accent-color:#aaa}
+#pickerCats{display:flex;gap:5px;flex-wrap:wrap;margin:12px 0}
+#pickerGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:16px 12px;max-height:43vh;overflow:auto;padding:4px}
+#pickerGrid .spec:hover canvas{outline:1px solid #777;outline-offset:2px}
+#compositionStatus{font-size:11px;color:#aaa;min-height:16px}
+#compositionName{padding:8px;min-width:100px;flex:1;background:#171717;border:1px solid #444}
+#legacyKernelCombo{display:none}
+#kernelLab h2{margin-bottom:10px}
+</style></head><body><header><div><h1>Discrete Kernels</h1><div class="sub">IMAGE OPERATOR ATLAS</div></div><div><div id="createMenu"><button id="openCreate">Create</button></div><nav id="cats" aria-label="Filter categories"></nav></div></header><div class="wrap"><aside><section><h2>INPUT</h2><canvas id="inputPreview" width="192" height="192"></canvas><div id="inputName">Architecture · 192 × 192</div><div class="presets" id="presets"></div><label class="upload" id="drop" for="file">＋ Load image <input type="file" id="file" accept="image/*"></label></section><section><h2>PARAMETERS</h2><div class="ctrl"><label for="sigma">σ / Gaussian <output id="sigmaVal">1.5</output></label><input type="range" id="sigma" min="0.5" max="6" step="0.5" value="1.5" style="accent-color:#8fbbe8"></div><div class="ctrl"><label for="radius">r / morphology <output id="radiusVal">2</output></label><input type="range" id="radius" min="1" max="6" step="1" value="2" style="accent-color:#b3a4ed"></div><div class="ctrl"><label for="gamma">γ / power <output id="gammaVal">2.2</output></label><input type="range" id="gamma" min="0.2" max="4" step="0.1" value="2.2" style="accent-color:#e6a8bf"></div><div class="ctrl"><label for="threshold">t / threshold <output id="thresholdVal">0.50</output></label><input type="range" id="threshold" min="0.05" max="0.95" step="0.05" value="0.5" style="accent-color:#96cdb1"></div></section><section><h2>DISPLAY</h2><div class="seg" id="display"><button data-v="out" class="active">Output</button><button data-v="diff">Δ Diff</button><button data-v="abs">|Δ| Abs</button></div><div class="meta" id="displayNote">Output · native response</div><div class="ctrl"><label for="size">Tile size <output id="sizeVal">112</output></label><input type="range" id="size" min="76" max="200" step="4" value="112"></div><div class="seg" id="color"><button data-v="gray" class="active">Gray</button><button data-v="rgb">RGB</button></div><div class="meta">RGB: channel-wise where supported; structural filters use luminance.</div></section><section><h2>ABOUT</h2><div class="meta">Browser-native image operators.<br>192² samples · clamp boundaries.<br>Click a specimen to inspect.<br>All processing stays on this device.</div></section></aside><main class="main"><div class="bar"><span id="count">SPECIMENS</span><input id="search" type="search" placeholder="Search operators…" aria-label="Search operators"><span id="status" role="status"></span></div><div id="grid"></div><footer>DISCRETE KERNELS / EXPERIMENTAL 005</footer></main></div><dialog id="detail"><div class="dialoghead"><h3 id="dname"></h3><button id="close" aria-label="Close">×</button></div><div class="compare"><div><canvas id="din" width="192" height="192"></canvas><label>INPUT</label></div><div><canvas id="dout" width="192" height="192"></canvas><label id="dlabel">OUTPUT</label></div></div><div id="opFormula" class="formula" aria-label="Operator formula"></div><div class="detailtext" id="desc"></div><div id="editor" hidden><div class="editor-title">PARAMETER STUDY</div><div id="editorRows"></div><p id="editor-note">Select a specimen or adjust its value. Changes are local to this operator; other parameters are held constant.</p></div><div class="dialogfoot"><button id="edit">Edit parameters</button><button id="backEdit" hidden>Back / cancel</button><button id="resetEdit" hidden>Use defaults</button><button id="applyEdit" hidden>Apply to specimen</button><button id="save">↓ Export PNG</button></div></dialog><dialog id="kernelLab"><div class="dialoghead"><h3>Create / Kernel Editor</h3><button id="closeLab" aria-label="Close">×</button></div>
+<div class="create-tabs"><button id="toComposition">Composition</button><button aria-current="true" disabled>Kernel Editor</button></div><div class="lab-layout"><div><h2>KERNEL</h2><div class="lab-tools"><select id="kernelPresetA" aria-label="Kernel A preset"></select><select id="kernelSizeA" aria-label="Kernel A size"><option>1</option><option>3</option><option>5</option><option>7</option><option>9</option></select><button id="normA">Σ = 1</button></div><div id="matrixA" class="matrix"></div>
+<div id="legacyKernelCombo"><h2 style="margin-top:24px">COMBINATION</h2><div class="lab-tools"><select id="combineMode" aria-label="Combination"><option value="single">A only</option><option value="sequence">B after A</option><option value="sum">A + B</option></select></div><div id="kernelB" hidden><div class="lab-tools"><select id="kernelPresetB" aria-label="Kernel B preset"></select><select id="kernelSizeB" aria-label="Kernel B size"><option>1</option><option>3</option><option>5</option><option>7</option><option>9</option></select><button id="normB">Σ = 1</button></div><div id="matrixB" class="matrix"></div></div></div>
 <div id="labFormula" class="formula"></div><div id="coeffFormula" class="formula"></div><div id="lab-status" role="status"></div><div id="lab-result"></div></div>
 <div><div class="compare"><div><canvas id="labIn" width="192" height="192"></canvas><label>INPUT</label></div><div><canvas id="labOut" width="192" height="192"></canvas><label>OUTPUT</label></div></div><div class="lab-tools"><select id="labView" aria-label="Response display"><option value="clip">Clipped</option><option value="signed">Signed · zero = gray</option><option value="abs">Absolute</option></select></div><h2>COEFFICIENT STUDY</h2><div id="coeffLabel" class="meta"></div><div id="coeffSweep" class="sweep"></div></div></div>
-<div class="lab-tools"><input id="customName" placeholder="Custom kernel name" maxlength="48"><button id="saveKernel">Add to atlas</button><button id="resetLab">Reset</button></div><div class="meta">Custom specimens are saved in this browser when storage is available. No intermediate clipping in sequential composition. Clamp boundaries at each stage.</div></dialog><script>
+<div class="lab-tools"><input id="customName" placeholder="Custom kernel name" maxlength="48"><button id="saveKernel">Add to atlas</button><button id="resetLab">Reset</button></div><div class="meta">Custom specimens are saved in this browser when storage is available. Raw linear correlation; clamp boundary sampling.</div></dialog><dialog id="composition"><div class="dialoghead"><h3>Create / Composition</h3><button id="closeComposition" aria-label="Close">×</button></div>
+<div class="create-tabs"><button aria-current="true" disabled>Composition</button><button id="toKernel">Kernel Editor</button></div>
+<h2>OPERATOR SEQUENCE</h2><div id="chain"></div><div id="chainFormula" class="formula"></div><div id="stageFormula" class="formula" hidden></div><div id="chainParams"></div>
+<div class="meta">Choose an operator below to append it. Drag stages or use arrows to reorder. Each stage uses the preceding displayed-range output: peak-normalized when specified, then clipped to [0,1]. RGB operations use channels where supported; a grayscale stage reduces subsequent input to grayscale.</div>
+<h2 style="margin-top:24px">AVAILABLE OPERATORS</h2><div id="pickerCats"></div><div id="pickerGrid"></div>
+<div class="lab-tools"><input id="compositionName" maxlength="48" placeholder="New operator name"><button id="saveComposition">Add to atlas</button><button id="clearComposition">Clear</button></div><div id="compositionStatus" role="status"></div></dialog><script>
 'use strict';
 const N=192,L=N*N, $=s=>document.querySelector(s), clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), ix=(x,y)=>clamp(y,0,N-1)*N+clamp(x,0,N-1), arr=()=>new Float32Array(L), map=(a,f)=>Float32Array.from(a,f), combine=(a,b,f)=>map(a,(v,i)=>f(v,b[i])), p={sigma:1.5,radius:2,gamma:2.2,threshold:.5};
 let mode='gray', display='out',cat='ALL',activePreset='architecture', source=null, sourceName='', outputs=new Map(), current=null, timer=0, selected=null;
@@ -173,6 +211,50 @@ for(const id of dependencies.radius){
  const ex={opening:D+'('+E+'(f))',closing:E+'('+D+'(f))',top_hat:'f − '+D+'('+E+'(f))',black_hat:E+'('+D+'(f)) − f',morph_grad:D+'(f) − '+E+'(f)',internal_grad:'f − '+E+'(f)',external_grad:D+'(f) − f'};
  formulas[id]='g = '+(ex[id]||(id.startsWith('dilate')?'max_{u ∈ B_{radius|r}} f(x+u)':'min_{u ∈ B_{radius|r}} f(x+u)'))+'; B_{radius|r}: '+shape;
 }
+
+const MNS='http://www.w3.org/1998/Math/MathML';
+const mi=s=>'<mi>'+s+'</mi>',mo=s=>'<mo>'+s+'</mo>',mn=s=>'<mn>'+s+'</mn>',mr=(...s)=>'<mrow>'+s.join('')+'</mrow>',subm=(a,b)=>'<msub>'+a+b+'</msub>',powm=(a,b)=>'<msup>'+a+b+'</msup>',fracm=(a,b)=>'<mfrac>'+a+b+'</mfrac>',rootm=a=>'<msqrt>'+a+'</msqrt>',txtm=s=>'<mtext>'+s+'</mtext>',vm=(key,s)=>'<mi data-var="'+key+'">'+s+'</mi>';
+const par=(...s)=>mr(mo('('),...s,mo(')')),absM=a=>mr(mo('|'),a,mo('|')),callM=(s,...args)=>mr(typeof s==='string'&&!s.startsWith('<')?mi(s):s,par(...args.flatMap((a,i)=>i?[mo(','),a]:[a]))),eqM=(a,b)=>mr(a,mo('='),b);
+const F=mi('f'),G=mi('g'),X=mi('x'),Y=mi('y'),U=mi('u'),R=vm('radius','r'),S=vm('sigma','σ'),T=vm('threshold','t'),gammaM=vm('gamma','γ');
+const fx=callM(F,X),gx=callM(G,X),fu=callM(F,mr(X,mo('+'),U)),one=mn(1),two=mn(2),sq=a=>powm(a,two),indicator=a=>mr('<mi mathvariant="double-struck">1</mi>',mo('['),a,mo(']')),corr=(k,f=F)=>callM('C',k,f),gaussM=s=>subm(mi('G'),s),blurM=s=>corr(gaussM(s)),sumM=(under,a)=>mr('<munder>'+mo('∑')+under+'</munder>',a),normM=a=>mr(mo('‖'),a,mo('‖')),minus=(a,b)=>mr(a,mo('−'),b);
+const gaussianEquation=eqM(G,blurM(S)) + mo(',') + mr(callM(gaussM(S),U),mo('∝'),callM('exp',fracm(mr(mo('−'),sq(normM(U))),mr(two,sq(S)))));
+const boxEquation=eqM(gx,fracm(sumM(mr(subm(normM(U),mo('∞')),mo('≤'),R),fu),sq(par(two,R,mo('+'),one))));
+const medEquation=eqM(gx,mr(mi('median'),mo('{'),fu,mo(':'),subm(normM(U),mo('∞')),mo('≤'),R,mo('}')));
+const mathById={
+ id:eqM(gx,fx),inv:eqM(gx,minus(one,fx)),
+ gray:eqM(mi('Y'),mr(mn(.2126),mi('R'),mo('+'),mn(.7152),mi('G'),mo('+'),mn(.0722),mi('B'))),
+ threshold:eqM(gx,indicator(mr(fx,mo('≥'),T))),
+ 'gamma_γ':eqM(gx,powm(fx,gammaM)), 'gamma0.5':eqM(gx,powm(fx,gammaM)),
+ mean3:boxEquation,mean7:boxEquation,median3:medEquation,median5:medEquation,
+ gauss1:gaussianEquation,'gauss_σ':gaussianEquation,gauss4:gaussianEquation,
+ unsharp:eqM(G,mr(F,mo('+'),mn(1.5),mo('['),minus(F,blurM(S)),mo(']'))),
+ log:eqM(G,absM(corr(mi('L'),blurM(S)))),highpass:eqM(G,absM(minus(F,blurM(S)))),
+ dog:eqM(G,absM(minus(blurM(vm('sigma1','σ₁')),blurM(vm('sigma2','σ₂'))))),
+ adaptive:eqM(gx,indicator(mr(fx,mo('≥'),callM(subm(mi('mean'),R),F),par(X),mo('−'),vm('bias','b')))),
+ sigmoid:eqM(gx,fracm(one,mr(one,mo('+'),callM('exp',mr(mo('−'),vm('slope','a'),par(minus(fx,vm('mid','m')))))))),
+ log_tone:eqM(gx,fracm(callM('log',mr(one,mo('+'),vm('strength','a'),fx)),callM('log',mr(one,mo('+'),vm('strength','a'))))),
+ quant4:eqM(gx,fracm(callM('round',mr(par(minus(vm('levels','L'),one)),fx)),minus(vm('levels','L'),one))),
+ distance:mr(eqM(callM('b',X),indicator(mr(fx,mo('≥'),T))),mo(','),eqM(gx,fracm(mr('<munder>'+mi('min')+eqM(callM('b',Y),mn(0))+'</munder>',subm(normM(minus(X,Y)),two)),mi('N')))),
+ skeleton:mr(eqM(callM('b',X),indicator(mr(fx,mo('≥'),T))),mo(','),eqM(G,callM(subm(mi('Thin'),txtm('ZS')),mi('b')))),
+ shift_x:eqM(callM(G,X,Y),callM(F,minus(X,vm('offset','d')),Y)),shift_y:eqM(callM(G,X,Y),callM(F,X,minus(Y,vm('offset','d')))),
+ pixelate:(()=>{const b=vm('block','b'),c=x=>mr(b,mo('⌊'),fracm(x,b),mo('⌋'),mo('+'),mo('⌊'),fracm(b,two),mo('⌋'));return eqM(callM(G,X,Y),callM(F,c(X),c(Y)))})(),
+ sobel_mag:eqM(G,rootm(mr(sq(corr(subm(mi('K'),X))),mo('+'),sq(corr(subm(mi('K'),Y)))))),
+ roberts:eqM(G,rootm(mr(sq(corr(subm(mi('K'),one))),mo('+'),sq(corr(subm(mi('K'),two))))))
+};
+mathById.quant8=mathById.quant4;
+for(const id of dependencies.radius){
+ const d=f=>callM(subm(mi('D'),R),f),e=f=>callM(subm(mi('E'),R),f),B=subm(mi('B'),R);
+ const values={opening:d(e(F)),closing:e(d(F)),top_hat:minus(F,d(e(F))),black_hat:minus(e(d(F)),F),morph_grad:minus(d(F),e(F)),internal_grad:minus(F,e(F)),external_grad:minus(d(F),F)};
+ mathById[id]=values[id]?eqM(G,values[id]):eqM(gx,mr('<munder>'+mi(id.startsWith('dilate')?'max':'min')+mr(U,mo('∈'),B)+'</munder>',fu));
+}
+for(const id of ['gabor_0','gabor_45','gabor_90']){
+ const k=subm(mi('K'),vm('angle','θ')),u=mi('u′'),v=mi('v′');
+ mathById[id]=mr(eqM(G,absM(corr(k))),mo(','),callM(k,U,mi('v')),mo('∝'),callM('exp',fracm(mr(mo('−'),par(sq(u),mo('+'),mn(.5),sq(v))),mn(8))),callM('cos',fracm(mr(two,mi('π'),u),mn(4))));
+}
+function displayMath(el,markup,note=''){
+ el.replaceChildren();const math=document.createElementNS(MNS,'math');math.setAttribute('display','block');math.innerHTML=markup;el.append(math);
+ if(note){const small=document.createElement('small');small.textContent=note;el.append(small)}
+}
 function showFormula(el,formula,note=''){
  el.replaceChildren();let end=0;
  for(const m of formula.matchAll(/\{([a-zA-Z0-9_,]+)\|([^}]+)\}/g)){el.append(document.createTextNode(formula.slice(end,m.index)));let s=document.createElement('span');s.dataset.var=m[1];s.textContent=m[2];el.append(s);end=m.index+m[0].length}
@@ -201,6 +283,7 @@ function render(c,channels){let ctx=c.getContext('2d'),d=ctx.createImageData(N,N
 
 function calculate(op,overrides=localOverrides.get(op.id)||{}){
  let inp=op.kind.startsWith('channel')&&op.kind.length>7?[source.rgb[+op.kind.slice(7)]]:op.kind==='gray'||mode==='gray'?[source.gray]:source.rgb;
+ if(op.chainConfig)return runChain(op.chainConfig,mode==='rgb'?source.rgb:[source.gray]).at(-1);
  const saved={...p},fixed=fixedEditors[op.id];
  let ch;
  try{
@@ -228,7 +311,7 @@ function fillDetail(op){let ch=outputs.get(op.id);if(!ch)return;$('#dname').text
 function openDetail(op){
  if(editing)exitEditor();
  selected=op;fillDetail(op);
- $('#editKernel').hidden=!(op.kernelConfig||kernelForOperator(op));$('#edit').disabled=!Object.keys(paramsFor(op)).length;
+ $('#edit').disabled=!Object.keys(paramsFor(op)).length;
  $('#edit').title=$('#edit').disabled?'No adjustable parameter for this operator':'Compare representative values';
  if(!$('#detail').open)$('#detail').showModal();
 }
@@ -312,11 +395,20 @@ function kernelForOperator(op){
 function updateOpFormula(op){
  const k=kernelForOperator(op);
  let formula=formulas[op.id],note='';
+ if(op.chainConfig){showChainMath($('#opFormula'),op.chainConfig);return}
  if(op.kernelConfig){formula=op.kernelConfig.mode==='sequence'?'g = C(B, C(A, f))':op.kernelConfig.mode==='sum'?'g = C(A+B, f)':'g = C(K, f)';note='C(K,f)(x) = Σᵤ K(u) f(x+u); clamp boundaries.'}
  else if(k&&!formula){formula=op.id==='laplacian'||/^(sobel|prewitt|scharr)_/.test(op.id)?'g(x) = |Σᵤ K(u) f(x+u)|':'g(x) = Σᵤ K(u) f(x+u)';note='K: '+Math.sqrt(k.length)+' × '+Math.sqrt(k.length)+' · coefficients as implemented.'}
  else if(formula){note='C denotes correlation: C(K,f)(x) = Σᵤ K(u) f(x+u).';if(op.cat==='MORPH')note='Dᵣ and Eᵣ denote neighborhood maximum and minimum.';if(op.id==='distance')note='If no background pixel exists, the implementation returns 1.';if(op.cat==='TONE'||op.cat==='GEOM')note='';if(op.id.startsWith('gabor'))note='Angle in degrees; rotate coordinates, remove kernel mean and normalize L1 norm.'}
- if(!formula){showFormula($('#opFormula'),'','Formal equation not yet documented for this operator.');return}
- showFormula($('#opFormula'),formula,note);
+ if(!formula){renderOpMath($('#opFormula'),op);return}
+ renderOpMath($('#opFormula'),op,formula,note);
+}
+function renderOpMath(el,op,formula='',note=''){
+ if(op.chainConfig){showChainMath(el,op.chainConfig);return}
+ if(mathById[op.id]){displayMath(el,mathById[op.id],note);return}
+ if(op.kernelConfig){const k=op.kernelConfig.mode==='sequence'?corr(mi('B'),corr(mi('A'))):corr(op.kernelConfig.mode==='sum'?mr(mi('A'),mo('+'),mi('B')):mi('K'));displayMath(el,eqM(G,k),note);return}
+ if(kernelForOperator(op)){const s=sumM(U,mr(callM('K',U),fu));displayMath(el,eqM(gx,/^(sobel|prewitt|scharr|laplacian)/.test(op.id)?absM(s):s),note);return}
+ // For equations not yet typeset, preserve the documented formula as a centered block.
+ if(formula)showFormula(el,formula,note);else showFormula(el,'','Formal equation not yet documented for this operator.');
 }
 function resizeKernel(k,n){const old=Math.sqrt(k.length),r=(old-1)/2,s=(n-1)/2;return Array.from({length:n*n},(_,i)=>{const x=i%n-s+r,y=Math.floor(i/n)-s+r;return x>=0&&x<old&&y>=0&&y<old?k[y*old+x]:0})}
 function combineKernels(a,b,mode){
@@ -343,6 +435,7 @@ function makeCustom(id,c){
 function readCustom(){try{const data=JSON.parse(localStorage.getItem('discrete-kernels-custom-v1')||'[]');if(Array.isArray(data))for(const item of data.slice(0,100))if(typeof item.id==='string'&&item.id.length<=48&&!ops.some(o=>o.id===item.id)&&validConfig(item.config))makeCustom(item.id,item.config)}catch(e){}}
 function saveCustom(){try{localStorage.setItem('discrete-kernels-custom-v1',JSON.stringify(ops.filter(o=>o.kernelConfig).map(o=>({id:o.id,config:o.kernelConfig}))));return true}catch(e){return false}}
 readCustom();
+readCompositions();
 function syncLabMatrix(side){
  const upper=side.toUpperCase(),k=lab[side],n=Math.sqrt(k.length),grid=$('#matrix'+upper),sel=$('#kernelSize'+upper);
  if(!Array.from(sel.options).some(o=>+o.value===n)){let o=document.createElement('option');o.value=n;o.textContent=n;sel.append(o)}
@@ -353,7 +446,7 @@ function coeffConfig(v){const c={a:lab.a.slice(),b:lab.b.slice(),mode:lab.mode};
 function updateCoeffFormula(side,index,lit=false){
  const n=Math.sqrt(lab[side].length),u=index%n-(n>>1),v=Math.floor(index/n)-(n>>1),name=side.toUpperCase();
  const input=side==='b'&&lab.mode==='sequence'?'h':'f';
- showFormula($('#coeffFormula'),'{coeff|'+name+'('+u+', '+v+')} · '+input+'(x '+(u<0?'− ':'+ ')+Math.abs(u)+', y '+(v<0?'− ':'+ ')+Math.abs(v)+')','Selected coefficient’s contribution'+(input==='h'?' · h = C(A, f)':''));
+ displayMath($('#coeffFormula'),mr(callM(vm('coeff','K'),mn(u),mn(v)),mo('·'),callM(input,mr(X,mo(u<0?'−':'+'),mn(Math.abs(u))),mr(Y,mo(v<0?'−':'+'),mn(Math.abs(v))))),'Selected coefficient’s contribution');
  if(lit)highlight($('#coeffFormula'),'coeff');
 }
 function drawCoeffSweep(){
@@ -368,7 +461,7 @@ function renderLab(full=true){
  if(!source)return;
  render($('#labIn'),mode==='rgb'?source.rgb:[source.gray]);render($('#labOut'),labShown(kernelChannels(lab)));
  const formula=lab.mode==='single'?'g(x) = Σᵤ {a|A}(u) f(x+u)':lab.mode==='sequence'?'g = C({b|B}, C({a|A}, f)); K = {a|A} ∗ {b|B}':'g = C({a|A} + {b|B}, f)';
- if(full)showFormula($('#labFormula'),formula,'C uses f(x+u). ∗ is discrete kernel convolution.');
+ if(full)displayMath($('#labFormula'),eqM(gx,sumM(U,mr(callM(vm('a','K'),U),fu))),'C uses f(x+u), with clamp boundaries.');
  const k=combineKernels(lab.a,lab.b,lab.mode),n=Math.sqrt(k.length);
  $('#lab-status').textContent=n+' × '+n+' combined kernel · Σ = '+Number(k.reduce((a,b)=>a+b,0).toPrecision(6))+(lab.mode==='sequence'?' · Equivalent in the interior; clamp boundaries may differ.':'');
  const box=$('#lab-result');box.replaceChildren();
@@ -392,8 +485,8 @@ for(const side of ['a','b']){
 }
 $('#combineMode').onchange=e=>{lab.mode=e.target.value;$('#kernelB').hidden=lab.mode==='single';if(lab.mode==='single'&&activeCoeff.side==='b')activeCoeff={side:'a',index:lab.a.length>>1};renderLab()};
 $('#labView').onchange=()=>renderLab();
-$('#openLab').onclick=()=>openKernelLab();
-$('#editKernel').onclick=()=>openKernelLab(selected);
+
+
 $('#closeLab').onclick=()=>$('#kernelLab').close();
 $('#kernelLab').addEventListener('close',()=>{cancelAnimationFrame(labFrame);if(labFromDetail&&selected){labFromDetail=false;openDetail(selected)}});
 $('#resetLab').onclick=()=>{lab={a:kernelPresets.identity.slice(),b:kernelPresets.gaussian3.slice(),mode:'single'};activeCoeff={side:'a',index:4};$('#combineMode').value='single';$('#kernelB').hidden=true;syncLabMatrix('a');syncLabMatrix('b');renderLab()};
@@ -401,6 +494,97 @@ $('#saveKernel').onclick=()=>{
  const id=$('#customName').value.trim();if(!id||ops.some(o=>o.id===id)){ $('#lab-status').textContent='Choose a unique specimen name.';return }
  if(!validConfig(lab)||ops.filter(o=>o.kernelConfig).length>=100){$('#lab-status').textContent='Invalid kernel or custom specimen limit reached.';return}
  const op=makeCustom(id,lab);const saved=saveCustom();outputs.set(id,calculate(op));makeGrid();$('#lab-status').textContent=saved?'Added and saved: '+id:'Added for this session; browser storage unavailable.';
+};
+
+function snapshotStage(op){return {id:op.id,values:Object.fromEntries(Object.keys(paramsFor(op)).map(k=>[k,effective(op,k,localOverrides.get(op.id)||{})]))}}
+function validStage(s){
+ const op=s&&ops.find(o=>o.id===s.id&&!o.chainConfig);if(!op||!s.values||typeof s.values!=='object')return false;
+ return Object.entries(paramsFor(op)).every(([k,v])=>typeof s.values[k]==='number'&&Number.isFinite(s.values[k])&&s.values[k]>=v.min&&s.values[k]<=v.max);
+}
+function stageInput(ch,op){
+ if(op.kind.startsWith('channel')&&op.kind.length>7)return [ch[+op.kind.slice(7)]||ch[0]];
+ if(op.kind==='gray'&&ch.length===3)return [map(ch[0],(v,i)=>.2126*v+.7152*ch[1][i]+.0722*ch[2][i])];
+ return ch;
+}
+function evaluateStage(ch,stage){
+ const op=ops.find(o=>o.id===stage.id&&!o.chainConfig);if(!op)throw Error('Unavailable operator: '+stage.id);
+ const inp=stageInput(ch,op),saved={...p},fixed=fixedEditors[op.id];let out;
+ try{
+  if(fixed)out=inp.map(a=>fixed.run(a,stage.values));
+  else{for(const k of op.params)p[k]=stage.values[k];out=inp.map(op.fn)}
+ }finally{Object.assign(p,saved)}
+ return out.map(a=>{let peak=0;if(op.view==='peak')for(const v of a)peak=Math.max(peak,v);return map(a,v=>clamp(peak>0?v/peak:v))});
+}
+function runChain(stages,input){const list=[input];for(const s of stages)list.push(evaluateStage(list.at(-1),s));return list}
+function makeComposition(id,stages){
+ const config=stages.map(s=>({id:s.id,values:{...s.values}}));
+ const op={id,cat:'CUSTOM',kind:'channel',view:'native',params:[],chainConfig:config,desc:'Sequential composition: '+config.map(s=>s.id).join(' → ')+'; stage outputs clipped.',fn:a=>runChain(config,[a]).at(-1)[0]};ops.push(op);return op;
+}
+function readCompositions(){try{const items=JSON.parse(localStorage.getItem('discrete-kernels-chains-v1')||'[]');if(Array.isArray(items))for(const item of items.slice(0,100))if(typeof item.id==='string'&&item.id.length<=48&&!ops.some(o=>o.id===item.id)&&Array.isArray(item.stages)&&item.stages.length>0&&item.stages.length<=12&&item.stages.every(validStage))makeComposition(item.id,item.stages)}catch(e){}}
+function saveCompositions(){try{localStorage.setItem('discrete-kernels-chains-v1',JSON.stringify(ops.filter(o=>o.chainConfig).map(o=>({id:o.id,stages:o.chainConfig}))));return true}catch(e){return false}}
+let stages=[],stageIndex=-1,pickerCat='ALL',chainFrame=0,dragIndex=-1;
+function showChainMath(el,steps){
+ if(!steps.length){displayMath(el,eqM(G,F),'Select an operator to begin.');return}
+ const expr=[];for(let i=steps.length;i>0;i--){if(expr.length)expr.push(mo('∘'));expr.push(subm(mi('P'),mn(i)))}
+ displayMath(el,eqM(G,mr(par(...expr),par(F))),steps.map((s,i)=>'P'+(i+1)+' = '+s.id).join(' · ')+' · P includes stage output mapping.');
+}
+function buildPicker(){
+ const cats=$('#pickerCats');cats.replaceChildren();
+ for(const c of ['ALL','CONV','MORPH','EDGE','TONE','FREQ','GEOM','CUSTOM']){
+  const b=document.createElement('button');b.textContent=c;b.classList.toggle('active',c===pickerCat);b.onclick=()=>{pickerCat=c;buildPicker()};cats.append(b);
+ }
+ const grid=$('#pickerGrid');grid.replaceChildren();
+ for(const op of ops.filter(o=>!o.chainConfig&&(pickerCat==='ALL'||o.cat===pickerCat))){
+  const b=document.createElement('button'),c=canvas(),tag=document.createElement('span');b.className='spec';b.title='Append '+op.id;tag.className='tag';tag.textContent=op.id;b.append(c,tag);grid.append(b);
+  if(outputs.has(op.id))render(c,outputs.get(op.id));
+  b.onclick=()=>{if(stages.length>=12){$('#compositionStatus').textContent='Maximum 12 stages.';return}stages.push(snapshotStage(op));stageIndex=stages.length-1;buildChain()};
+ }
+}
+function moveStage(from,to){if(from<0||to<0||to>=stages.length||from===to)return;const item=stages.splice(from,1)[0];stages.splice(to,0,item);stageIndex=to;buildChain()}
+function removeStage(i){stages.splice(i,1);stageIndex=Math.min(i,stages.length-1);buildChain()}
+function buildChain(){
+ cancelAnimationFrame(chainFrame);
+ const wrap=$('#chain');wrap.replaceChildren();
+ function item(name,i){
+  const d=document.createElement('div');d.className='chain-item';d.dataset.stage=i;if(i===stageIndex&&i>=0)d.classList.add('selected');
+  const b=document.createElement('button'),c=canvas(),t=document.createElement('span');b.className='spec';b.dataset.preview=i;t.className='tag';t.textContent=name;b.append(c,t);d.append(b);
+  if(i>=0){
+   b.onclick=()=>{stageIndex=i;buildChain()};d.draggable=true;d.ondragstart=e=>{dragIndex=i;e.dataTransfer.setData('text/plain',String(i))};d.ondragend=()=>dragIndex=-1;d.ondragover=e=>e.preventDefault();d.ondrop=e=>{e.preventDefault();if(dragIndex>=0)moveStage(dragIndex,i);dragIndex=-1};
+   const tools=document.createElement('div');tools.className='chain-tools';
+   for(const [label,fn,disabled] of [['←',()=>moveStage(i,i-1),i===0],['→',()=>moveStage(i,i+1),i===stages.length-1],['×',()=>removeStage(i),false]]){const a=document.createElement('button');a.textContent=label;a.disabled=disabled;a.onclick=fn;tools.append(a)}d.append(tools);
+  }else{b.disabled=true}
+  wrap.append(d);
+ }
+ item('input',-1);
+ stages.forEach((s,i)=>{const arrow=document.createElement('span');arrow.className='chain-arrow';arrow.textContent='→';wrap.append(arrow);item(s.id,i)});
+ const plus=document.createElement('button');plus.textContent='＋';plus.className='chain-arrow';plus.style.padding='12px';plus.onclick=()=>$('#pickerCats').scrollIntoView({block:'nearest'});wrap.append(plus);
+ showChainMath($('#chainFormula'),stages);
+ const controls=$('#chainParams'),formula=$('#stageFormula');controls.replaceChildren();formula.hidden=stageIndex<0;
+ if(stageIndex>=0){
+  const stage=stages[stageIndex],op=ops.find(o=>o.id===stage.id);renderOpMath(formula,op,formulas[op.id]||'',op.desc);
+  for(const [key,spec] of Object.entries(paramsFor(op))){
+   const div=document.createElement('div'),label=document.createElement('label'),out=document.createElement('output'),input=document.createElement('input');div.className='ctrl';input.type='range';input.id='stage-'+key;input.min=spec.min;input.max=spec.max;input.step=spec.step;input.value=stage.values[key];out.value=fmt(stage.values[key]);label.htmlFor=input.id;label.textContent=spec.label;label.append(out);div.append(label,input);controls.append(div);bindFormulaControl(div,formula,key);
+   input.oninput=()=>{stage.values[key]=+input.value;out.value=fmt(stage.values[key]);cancelAnimationFrame(chainFrame);chainFrame=requestAnimationFrame(updateChainPreviews)};
+  }
+ }
+ updateChainPreviews();
+}
+function updateChainPreviews(){
+ if(!source||!$('#composition').open)return;
+ const result=runChain(stages,mode==='rgb'?source.rgb:[source.gray]);
+ for(const c of $('#chain').querySelectorAll('canvas')){const i=+c.parentElement.dataset.preview;render(c,result[i+1])}
+}
+function openComposition(){if(!source)return;if(!$('#composition').open)$('#composition').showModal();buildPicker();buildChain()}
+$('#openCreate').onclick=openComposition;
+$('#closeComposition').onclick=()=>$('#composition').close();
+$('#toKernel').onclick=()=>{$('#composition').close();openKernelLab()};
+$('#toComposition').onclick=()=>{$('#kernelLab').close();openComposition()};
+$('#clearComposition').onclick=()=>{stages=[];stageIndex=-1;buildChain();$('#compositionStatus').textContent=''};
+$('#saveComposition').onclick=()=>{
+ const id=$('#compositionName').value.trim(),status=$('#compositionStatus');
+ if(!id||ops.some(o=>o.id===id)){status.textContent='Choose a unique operator name.';return}
+ if(!stages.length||!stages.every(validStage)||ops.filter(o=>o.chainConfig).length>=100){status.textContent='Add valid stages first, or check custom composition limit.';return}
+ const op=makeComposition(id,stages),saved=saveCompositions();outputs.set(id,calculate(op));makeGrid();status.textContent=saved?'Added and saved: '+id:'Added for this session; storage unavailable.';
 };
 for(let key of ['ALL','CONV','MORPH','EDGE','TONE','FREQ','GEOM','CUSTOM']){let b=document.createElement('button');b.dataset.category=key;b.textContent=key==='ALL'?`ALL ${ops.length}`:key;b.className=key==='ALL'?'active':'';b.onclick=()=>{cat=key;for(let c of $('#cats').children)c.classList.toggle('active',c===b);makeGrid()};$('#cats').append(b)}
 for(let key of presets){let b=document.createElement('button');b.className='preset';b.dataset.key=key;b.title=key;b.setAttribute('aria-label',key);b.append(drawPreset(key));b.onclick=()=>selectPreset(key);$('#presets').append(b)}
