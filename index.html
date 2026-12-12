@@ -340,6 +340,10 @@ html:lang(ja) #composition .chain-link select{width:66px}
 #stageDesign{margin:12px 0}
 #stageEdit,#detail #editMatrix{white-space:normal}
 #sourceStage{color:var(--accent)}
+.pickerBar{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+#composition #pickerSearch{flex:1;min-width:0;background:#171717;border:1px solid #444;padding:9px 10px;color:var(--text);font:inherit}
+#pickerCount{font-size:11px;color:var(--accent);white-space:nowrap}
+#pickerGrid .empty{grid-column:1/-1;padding:10px 0}
 </style></head><body><header><div class="brand"><i aria-hidden="true"></i><div><h1>Discrete Kernels</h1><div class="sub">IMAGE OPERATOR ATLAS</div></div></div>
 <div id="deck"><label for="sweep">SWEEP</label><output id="dial" for="sweep">00</output><div class="ruler"><div class="ticks"></div><input id="sweep" type="range" min="-100" max="100" value="0" aria-describedby="sweepHelp"><div class="marks"><span>−100</span><b>REFERENCE</b><span>+100</span></div></div><button id="zero">RESET</button></div>
 <div id="createMenu"><button id="openCreate">＋ Create</button></div><div class="indexRow"><div class="indexMode" id="atlasMode" role="group" aria-label="Browse by"><button>By use</button><button>By math</button></div><nav id="cats" aria-label="Filter categories"></nav></div></header>
@@ -358,7 +362,7 @@ html:lang(ja) #composition .chain-link select{width:66px}
 <div class="create-tabs"><button aria-current="true" disabled>Composition</button><button id="toKernel">Filter design</button></div>
 <div class="composition-layout"><div class="composition-controls"><h2>OPERATOR SEQUENCE</h2><div class="meta">Raw keeps intrinsic absolute values. Normalization uses one maximum absolute value across all channels and pixels.</div><div id="chain"></div><div id="chainFormula" class="formula"></div><div id="stageFormula" class="formula" hidden></div><div class="studyNote" id="stageStudy" hidden></div><div class="lab-tools" id="stageDesign" hidden><button id="stageEdit">Adjust and create a new filter</button></div><div id="chainParams"></div>
 <div class="meta">Choose an operator below to append it. Drag stages or use arrows to reorder. Transfer after each operator: raw = unchanged, clip = clamp to [0,1], norm = divide by the shared maximum absolute value (sign preserved). The final transfer determines the saved operator output. Image display is clipped independently. RGB stages use channels where supported; a grayscale stage reduces subsequent input to grayscale.</div>
-<h2 style="margin-top:24px">AVAILABLE OPERATORS</h2><div class="indexMode" id="pickerMode" role="group" aria-label="Browse by"><button>By use</button><button>By math</button></div><div id="pickerCats"></div><div id="pickerGrid"></div>
+<h2 style="margin-top:24px">AVAILABLE OPERATORS</h2><div class="pickerBar"><input id="pickerSearch" type="search" autocomplete="off" placeholder="Search operators…" aria-label="Search operators"><span id="pickerCount" role="status"></span></div><div class="indexMode" id="pickerMode" role="group" aria-label="Browse by"><button>By use</button><button>By math</button></div><div id="pickerCats"></div><div id="pickerGrid"></div>
 <div class="lab-tools"><input id="compositionName" maxlength="48" placeholder="New operator name"><button id="saveComposition">Add to atlas</button><button id="clearComposition">Clear</button></div><div id="compositionStatus" role="status"></div></div>
 <div class="composition-preview"><h2>PREVIEW</h2><div class="seg" id="compositionView" aria-label="Preview display"><button class="active" data-v="out" aria-pressed="true"><span aria-hidden="true">g</span><span>Output</span></button><button data-v="diff" aria-pressed="false"><span aria-hidden="true">Δ</span><span>Diff</span></button><button data-v="abs" aria-pressed="false"><span aria-hidden="true">|Δ|</span><span>Abs</span></button></div>
 <div class="composition-preview-body"><div><canvas class="preview-image" id="compositionOut" width="192" height="192" aria-label="Final composition output"></canvas><div class="preview-caption"><span id="compositionOutLabel">OUTPUT</span><span id="compositionStageCount">0 stages</span></div></div>
@@ -1120,7 +1124,7 @@ function makeGrid(){
  const hint=$('#mathHint');
  hint.hidden=!$('#atlasMode').lastElementChild.classList.contains('active');
  hint.textContent=mathIndex.get(cat)?.note||'An operator can appear under several mathematical concepts.';
- lastPainted=null;hideProbe();for(const b of $('#cats').children){const key=b.dataset.category,n=key==='ALL'?ops.length:ops.filter(o=>belongs(o,key)).length;b.innerHTML=key+'<small>'+n+'</small>'}let q=$('#search').value.toLowerCase().trim(),visible=ops.filter(o=>belongs(o,cat)&&(!q||(o.id+' '+o.desc+' '+jaDesc(o)+' '+labels[o.cat]+' '+mathSearch(o)).toLowerCase().includes(q)));$('#count').textContent=`${String(visible.length).padStart(2,'0')} / ${ops.length} SPECIMENS`;let g=$('#grid');g.replaceChildren();for(let op of visible){let b=document.createElement('button');b.className='spec';b.operator=op;b.onmouseenter=b.onfocus=()=>showProbe(b);b.onmouseleave=b.onblur=hideProbe;b.dataset.id=op.id;let c=canvas(),t=document.createElement('span');t.className='tag';t.textContent=op.id;t.dataset.index=String(ops.indexOf(op)+1).padStart(3,'0');b.append(c,t);b.onclick=()=>{hideProbe();openDetail(op)};g.append(b);}if(!visible.length){let e=document.createElement('div');e.className='empty';e.textContent='No matching operators';g.append(e)}markLinked();queueTiles();if($('#detail').open)updateDetailNav()}
+ lastPainted=null;hideProbe();for(const b of $('#cats').children){const key=b.dataset.category,n=key==='ALL'?ops.length:ops.filter(o=>belongs(o,key)).length;b.innerHTML=key+'<small>'+n+'</small>'}const visible=searchOperators($('#search').value,cat);$('#count').textContent=`${String(visible.length).padStart(2,'0')} / ${ops.length} SPECIMENS`;let g=$('#grid');g.replaceChildren();for(let op of visible){let b=document.createElement('button');b.className='spec';b.operator=op;b.onmouseenter=b.onfocus=()=>showProbe(b);b.onmouseleave=b.onblur=hideProbe;b.dataset.id=op.id;let c=canvas(),t=document.createElement('span');t.className='tag';t.textContent=op.id;t.dataset.index=String(ops.indexOf(op)+1).padStart(3,'0');b.append(c,t);b.onclick=()=>{hideProbe();openDetail(op)};g.append(b);}if(!visible.length){let e=document.createElement('div');e.className='empty';e.textContent='No matching operators';g.append(e)}markLinked();queueTiles();if($('#detail').open)updateDetailNav()}
 function schedule(){cancelAnimationFrame(paintFrame);clearTimeout(timer);$('#status').textContent='Computing…';timer=setTimeout(recompute,45)}
 function recompute(){if(!source)return;let start=performance.now();outputs.clear();for(let op of ops){try{outputs.set(op.id,calculate(op))}catch(e){console.error(op.id,e)}}makeGrid();$('#status').textContent=`${Math.round(performance.now()-start)} ms`;if($('#detail').open&&selected){if(editing)renderEditor(true);else fillDetail(selected)}if($('#composition').open){buildPicker();updateChainPreviews()}}
 function fillDetail(op){showStudy($("#detailStudy"),op);let ch=preview(op);$('#sweepNote').hidden=!sweep;$('#sweepNote').textContent='SWEEP '+sweep+'  /  '+plan(op).label+' · Preview only. Formula and editor show the reference operator.';if(!ch)return;$('#dname').textContent=op.id;updateOpFormula(op);render($('#din'),mode==='rgb'?source.rgb:[source.gray]);render($('#dout'),shown(ch));$('#dlabel').textContent=display==='out'?'OUTPUT':display==='diff'?'SIGNED DISPLAY DIFFERENCE':'ABS DISPLAY DIFFERENCE';$('#desc').textContent=locale==='ja'?labels[op.cat]+' / '+(localOverrides.has(op.id)?'初期設定：':'')+jaDesc(op)+(localOverrides.has(op.id)?' 個別設定：'+Object.entries(localOverrides.get(op.id)).map(([k,v])=>k+'='+fmt(v)).join('、')+'。':'')+(op.view==='peak'?' 最大値による正規化は表示時のみ行います。':'')+' 差分は表示処理後の値で比較します。':op.cat+' / '+(localOverrides.has(op.id)?'Default settings: ':'')+op.desc+(localOverrides.has(op.id)?' Local parameters: '+Object.entries(localOverrides.get(op.id)).map(([k,v])=>k+'='+fmt(v)).join(', ')+'.':'')+' '+(op.view==='peak'?'Peak normalization is a display operation. ':'')+'Differences compare clipped/visualized values, not raw signed operator responses.'}
@@ -1910,9 +1914,27 @@ function showChainMath(el,steps){
  const expr=[];for(let i=steps.length;i>0;i--){if(expr.length)expr.push(mo('∘'));expr.push(subm(mi('φ'),mn(i)),mo('∘'),subm(mi('T'),mn(i)))}
  displayMath(el,eqM(G,mr(par(...expr),par(F))),steps.map((s,i)=>'T'+(i+1)+' = '+s.id+'; φ'+(i+1)+' = '+(s.post??'legacy')).join(' · ')+' · raw: identity; clip: clamp to [0,1]; norm: divide by maximum absolute value across channels; legacy: original per-operator display mapping.');
 }
+function searchOperators(query,category,picker=false){
+ const normalize=text=>text.normalize('NFKC').toLowerCase();
+ const words=normalize(query).trim().split(/\s+/).filter(Boolean);
+ return ops.filter(o=>{
+  if((picker&&o.chainConfig)||!belongs(o,category))return false;
+  if(!words.length)return true;
+  const haystack=normalize([o.id,o.desc,jaDesc(o),o.cat,labels[o.cat],mathSearch(o)].join(' '));
+  return words.every(word=>haystack.includes(word));
+ });
+}
+const pickerSearch=$('#pickerSearch');
+pickerSearch.addEventListener('input',e=>{if(!e.isComposing)buildPicker()});
+pickerSearch.addEventListener('compositionend',buildPicker);
 function buildPicker(){
- const grid=$('#pickerGrid');grid.replaceChildren();
- for(const op of ops.filter(o=>!o.chainConfig&&belongs(o,pickerCat))){
+ const grid=$('#pickerGrid');grid.replaceChildren();grid.scrollTop=0;
+ const visible=searchOperators(pickerSearch.value,pickerCat,true);
+ $('#pickerCount').textContent=visible.length+' / '+ops.filter(o=>!o.chainConfig&&belongs(o,pickerCat)).length;
+ if(!visible.length){
+  const empty=document.createElement('div');empty.className='empty';empty.textContent='No matching operators';grid.append(empty);
+ }
+ for(const op of visible){
   const b=document.createElement('button'),c=canvas(),tag=document.createElement('span');b.className='spec';b.title='Append '+op.id;tag.className='tag';tag.textContent=op.id;b.append(c,tag);grid.append(b);
   if(outputs.has(op.id))render(c,outputs.get(op.id));
   b.onclick=()=>{if(stages.length>=12){$('#compositionStatus').textContent='Maximum 12 stages.';return}stages.push(snapshotStage(op));stageIndex=stages.length-1;buildChain()};
