@@ -257,10 +257,19 @@ html:lang(ja) #composition .chain-link select{width:66px}
 }
 :is(#display,#compositionView) button[data-v="out"] span:first-child{font-style:italic}
 #color button{white-space:nowrap}
+
+.indexRow{grid-column:1/-1;display:flex;align-items:center;gap:12px;min-width:0;border-top:1px solid #303030}
+.indexMode{display:flex;flex:none;gap:1px}
+.indexMode button{border:0;font-size:11px;padding:6px 9px;white-space:nowrap}
+.indexMode button.active{background:var(--accent);color:#111}
+.indexRow #cats{border:0;min-width:0}
+#mathHint{color:#ccc;padding:12px 0 0;line-height:1.6}
+#pickerMode{margin-bottom:8px}
+@media(max-width:600px){.indexRow{gap:5px}.indexMode button{padding:6px;font-size:10px}}
 </style></head><body><header><div class="brand"><i aria-hidden="true"></i><div><h1>Discrete Kernels</h1><div class="sub">IMAGE OPERATOR ATLAS</div></div></div>
 <div id="deck"><label for="sweep">SWEEP</label><output id="dial" for="sweep">00</output><div class="ruler"><div class="ticks"></div><input id="sweep" type="range" min="-100" max="100" value="0" aria-describedby="sweepHelp"><div class="marks"><span>−100</span><b>REFERENCE</b><span>+100</span></div></div><button id="zero">RESET</button></div>
-<div id="createMenu"><button id="openCreate">＋ Create</button></div><nav id="cats" aria-label="Filter categories"></nav></header>
-<div id="probe" hidden><strong id="probeTitle"></strong><div class="formula" id="probeMath"></div></div><div class="wrap"><aside><div id="language" role="group" aria-label="Language / 言語"><button lang="ja" data-lang="ja">日本語</button><button lang="en" data-lang="en">English</button></div><section class="source-panel"><h2>INPUT</h2><canvas id="inputPreview" width="192" height="192"></canvas><div id="inputName">Architecture · 192 × 192</div><div class="presets" id="presets"></div><label class="upload" id="drop" for="file">＋ Load image <input type="file" id="file" accept="image/*"></label></section><section hidden><h2>PARAMETERS</h2><div class="ctrl"><label for="sigma">σ / Gaussian <output id="sigmaVal">1.5</output></label><input type="range" id="sigma" min="0.5" max="6" step="0.5" value="1.5"></div><div class="ctrl"><label for="radius">r / morphology <output id="radiusVal">2</output></label><input type="range" id="radius" min="1" max="6" step="1" value="2"></div><div class="ctrl"><label for="gamma">γ / power <output id="gammaVal">2.2</output></label><input type="range" id="gamma" min="0.2" max="4" step="0.1" value="2.2"></div><div class="ctrl"><label for="threshold">t / threshold <output id="thresholdVal">0.50</output></label><input type="range" id="threshold" min="0.05" max="0.95" step="0.05" value="0.5"></div></section><section><h2>DISPLAY</h2><div class="seg" id="display"><button data-v="out" class="active"><span aria-hidden="true">g</span><span>Output</span></button><button data-v="diff"><span aria-hidden="true">Δ</span><span>Diff</span></button><button data-v="abs"><span aria-hidden="true">|Δ|</span><span>Abs</span></button></div><div class="meta" id="displayNote">Output · native response</div><div class="ctrl"><label for="size">Tile size <output id="sizeVal">124</output></label><input type="range" id="size" min="76" max="200" step="4" value="124"></div><div class="seg" id="color"><button data-v="gray" class="active">Gray</button><button data-v="rgb">RGB</button></div><div class="meta">RGB: channel-wise where supported; structural filters use luminance.</div></section><section><h2>ABOUT</h2><div class="meta"><span id="sweepHelp">Sweep previews one change per tile. Reset restores your settings. Hover for the base formula and current value. Composition uses the original settings.</span><br>192² samples · clamp boundaries.<br>Click a specimen to inspect.<br>All processing stays on this device.</div></section></aside><main class="main"><div class="bar"><span id="count">SPECIMENS</span><input id="search" type="search" placeholder="Search operators…" aria-label="Search operators"><span id="status" role="status"></span></div><div id="grid"></div><footer>DISCRETE KERNELS / EXPERIMENTAL 008</footer></main></div><dialog id="detail"><div class="dialoghead"><h3 id="dname"></h3><button id="close" aria-label="Close">×</button></div><div class="compare"><div><canvas id="din" width="192" height="192"></canvas><label>INPUT</label></div><div><canvas id="dout" width="192" height="192"></canvas><label id="dlabel">OUTPUT</label></div></div><div id="opFormula" class="formula" aria-label="Operator formula"></div><div id="sweepNote" hidden></div><div class="detailtext" id="desc"></div><div id="editor" hidden><div class="editor-title">PARAMETER STUDY</div><div id="editorRows"></div><p id="editor-note">Select a specimen or adjust its value. Changes are local to this operator; other parameters are held constant.</p></div><div class="dialogfoot"><button id="edit">Edit parameters</button><button id="backEdit" hidden>Back / cancel</button><button id="resetEdit" hidden>Use defaults</button><button id="applyEdit" hidden>Apply to specimen</button><button id="save">↓ Export PNG</button></div></dialog><dialog id="kernelLab"><div class="dialoghead"><h3>Create / Kernel Editor</h3><button id="closeLab" aria-label="Close">×</button></div>
+<div id="createMenu"><button id="openCreate">＋ Create</button></div><div class="indexRow"><div class="indexMode" id="atlasMode" role="group" aria-label="Browse by"><button>By use</button><button>By math</button></div><nav id="cats" aria-label="Filter categories"></nav></div></header>
+<div id="probe" hidden><strong id="probeTitle"></strong><div class="formula" id="probeMath"></div></div><div class="wrap"><aside><div id="language" role="group" aria-label="Language / 言語"><button lang="ja" data-lang="ja">日本語</button><button lang="en" data-lang="en">English</button></div><section class="source-panel"><h2>INPUT</h2><canvas id="inputPreview" width="192" height="192"></canvas><div id="inputName">Architecture · 192 × 192</div><div class="presets" id="presets"></div><label class="upload" id="drop" for="file">＋ Load image <input type="file" id="file" accept="image/*"></label></section><section hidden><h2>PARAMETERS</h2><div class="ctrl"><label for="sigma">σ / Gaussian <output id="sigmaVal">1.5</output></label><input type="range" id="sigma" min="0.5" max="6" step="0.5" value="1.5"></div><div class="ctrl"><label for="radius">r / morphology <output id="radiusVal">2</output></label><input type="range" id="radius" min="1" max="6" step="1" value="2"></div><div class="ctrl"><label for="gamma">γ / power <output id="gammaVal">2.2</output></label><input type="range" id="gamma" min="0.2" max="4" step="0.1" value="2.2"></div><div class="ctrl"><label for="threshold">t / threshold <output id="thresholdVal">0.50</output></label><input type="range" id="threshold" min="0.05" max="0.95" step="0.05" value="0.5"></div></section><section><h2>DISPLAY</h2><div class="seg" id="display"><button data-v="out" class="active"><span aria-hidden="true">g</span><span>Output</span></button><button data-v="diff"><span aria-hidden="true">Δ</span><span>Diff</span></button><button data-v="abs"><span aria-hidden="true">|Δ|</span><span>Abs</span></button></div><div class="meta" id="displayNote">Output · native response</div><div class="ctrl"><label for="size">Tile size <output id="sizeVal">124</output></label><input type="range" id="size" min="76" max="200" step="4" value="124"></div><div class="seg" id="color"><button data-v="gray" class="active">Gray</button><button data-v="rgb">RGB</button></div><div class="meta">RGB: channel-wise where supported; structural filters use luminance.</div></section><section><h2>ABOUT</h2><div class="meta"><span id="sweepHelp">Sweep previews one change per tile. Reset restores your settings. Hover for the base formula and current value. Composition uses the original settings.</span><br>192² samples · clamp boundaries.<br>Click a specimen to inspect.<br>All processing stays on this device.</div></section></aside><main class="main"><div class="meta" id="mathHint" hidden></div><div class="bar"><span id="count">SPECIMENS</span><input id="search" type="search" placeholder="Search operators…" aria-label="Search operators"><span id="status" role="status"></span></div><div id="grid"></div><footer>DISCRETE KERNELS / EXPERIMENTAL 008</footer></main></div><dialog id="detail"><div class="dialoghead"><h3 id="dname"></h3><button id="close" aria-label="Close">×</button></div><div class="compare"><div><canvas id="din" width="192" height="192"></canvas><label>INPUT</label></div><div><canvas id="dout" width="192" height="192"></canvas><label id="dlabel">OUTPUT</label></div></div><div id="opFormula" class="formula" aria-label="Operator formula"></div><div id="sweepNote" hidden></div><div class="detailtext" id="desc"></div><div id="editor" hidden><div class="editor-title">PARAMETER STUDY</div><div id="editorRows"></div><p id="editor-note">Select a specimen or adjust its value. Changes are local to this operator; other parameters are held constant.</p></div><div class="dialogfoot"><button id="edit">Edit parameters</button><button id="backEdit" hidden>Back / cancel</button><button id="resetEdit" hidden>Use defaults</button><button id="applyEdit" hidden>Apply to specimen</button><button id="save">↓ Export PNG</button></div></dialog><dialog id="kernelLab"><div class="dialoghead"><h3>Create / Kernel Editor</h3><button id="closeLab" aria-label="Close">×</button></div>
 <div class="create-tabs"><button id="toComposition">Composition</button><button aria-current="true" disabled>Kernel Editor</button></div><div class="lab-layout"><div><h2>KERNEL</h2><div class="lab-tools"><select id="kernelPresetA" aria-label="Kernel A preset"></select><select id="kernelSizeA" aria-label="Kernel A size"><option>1</option><option>3</option><option>5</option><option>7</option><option>9</option></select><button id="normA">Σ = 1</button></div><div id="matrixA" class="matrix"></div>
 <div id="legacyKernelCombo"><h2 style="margin-top:24px">COMBINATION</h2><div class="lab-tools"><select id="combineMode" aria-label="Combination"><option value="single">A only</option><option value="sequence">B after A</option><option value="sum">A + B</option></select></div><div id="kernelB" hidden><div class="lab-tools"><select id="kernelPresetB" aria-label="Kernel B preset"></select><select id="kernelSizeB" aria-label="Kernel B size"><option>1</option><option>3</option><option>5</option><option>7</option><option>9</option></select><button id="normB">Σ = 1</button></div><div id="matrixB" class="matrix"></div></div></div>
 <div id="labFormula" class="formula"></div><div id="coeffFormula" class="formula"></div><div id="lab-status" role="status"></div><div id="lab-result"></div></div>
@@ -269,7 +278,7 @@ html:lang(ja) #composition .chain-link select{width:66px}
 <div class="create-tabs"><button aria-current="true" disabled>Composition</button><button id="toKernel">Kernel Editor</button></div>
 <div class="composition-layout"><div class="composition-controls"><h2>OPERATOR SEQUENCE</h2><div id="chain"></div><div id="chainFormula" class="formula"></div><div id="stageFormula" class="formula" hidden></div><div id="chainParams"></div>
 <div class="meta">Choose an operator below to append it. Drag stages or use arrows to reorder. Transfer after each operator: raw = unchanged, clip = clamp to [0,1], norm = divide by the shared maximum absolute value (sign preserved). The final transfer determines the saved operator output. Image display is clipped independently. RGB stages use channels where supported; a grayscale stage reduces subsequent input to grayscale.</div>
-<h2 style="margin-top:24px">AVAILABLE OPERATORS</h2><div id="pickerCats"></div><div id="pickerGrid"></div>
+<h2 style="margin-top:24px">AVAILABLE OPERATORS</h2><div class="indexMode" id="pickerMode" role="group" aria-label="Browse by"><button>By use</button><button>By math</button></div><div id="pickerCats"></div><div id="pickerGrid"></div>
 <div class="lab-tools"><input id="compositionName" maxlength="48" placeholder="New operator name"><button id="saveComposition">Add to atlas</button><button id="clearComposition">Clear</button></div><div id="compositionStatus" role="status"></div></div>
 <div class="composition-preview"><h2>PREVIEW</h2><div class="seg" id="compositionView" aria-label="Preview display"><button class="active" data-v="out" aria-pressed="true"><span aria-hidden="true">g</span><span>Output</span></button><button data-v="diff" aria-pressed="false"><span aria-hidden="true">Δ</span><span>Diff</span></button><button data-v="abs" aria-pressed="false"><span aria-hidden="true">|Δ|</span><span>Abs</span></button></div>
 <div class="composition-preview-body"><div><canvas class="preview-image" id="compositionOut" width="192" height="192" aria-label="Final composition output"></canvas><div class="preview-caption"><span id="compositionOutLabel">OUTPUT</span><span id="compositionStageCount">0 stages</span></div></div>
@@ -939,7 +948,11 @@ function setSweep(value){
 deck.oninput=()=>setSweep(+deck.value);
 deck.ondblclick=$('#zero').onclick=()=>setSweep(0);
 
-function makeGrid(){lastPainted=null;hideProbe();for(const b of $('#cats').children){const key=b.dataset.category,n=key==='ALL'?ops.length:ops.filter(o=>o.cat===key).length;b.innerHTML=key+'<small>'+n+'</small>'}let q=$('#search').value.toLowerCase().trim(),visible=ops.filter(o=>(cat==='ALL'||o.cat===cat)&&(!q||(o.id+' '+o.desc+' '+jaDesc(o)+' '+labels[o.cat]).toLowerCase().includes(q)));$('#count').textContent=`${String(visible.length).padStart(2,'0')} / ${ops.length} SPECIMENS`;let g=$('#grid');g.replaceChildren();for(let op of visible){let b=document.createElement('button');b.className='spec';b.operator=op;b.onmouseenter=b.onfocus=()=>showProbe(b);b.onmouseleave=b.onblur=hideProbe;b.dataset.id=op.id;let c=canvas(),t=document.createElement('span');t.className='tag';t.textContent=op.id;t.dataset.index=String(ops.indexOf(op)+1).padStart(3,'0');b.append(c,t);b.onclick=()=>{hideProbe();openDetail(op)};g.append(b);}if(!visible.length){let e=document.createElement('div');e.className='empty';e.textContent='No matching operators';g.append(e)}markLinked();queueTiles()}
+function makeGrid(){
+ const hint=$('#mathHint');
+ hint.hidden=!$('#atlasMode').lastElementChild.classList.contains('active');
+ hint.textContent=mathIndex.get(cat)?.note||'An operator can appear under several mathematical concepts.';
+ lastPainted=null;hideProbe();for(const b of $('#cats').children){const key=b.dataset.category,n=key==='ALL'?ops.length:ops.filter(o=>belongs(o,key)).length;b.innerHTML=key+'<small>'+n+'</small>'}let q=$('#search').value.toLowerCase().trim(),visible=ops.filter(o=>belongs(o,cat)&&(!q||(o.id+' '+o.desc+' '+jaDesc(o)+' '+labels[o.cat]+' '+mathSearch(o)).toLowerCase().includes(q)));$('#count').textContent=`${String(visible.length).padStart(2,'0')} / ${ops.length} SPECIMENS`;let g=$('#grid');g.replaceChildren();for(let op of visible){let b=document.createElement('button');b.className='spec';b.operator=op;b.onmouseenter=b.onfocus=()=>showProbe(b);b.onmouseleave=b.onblur=hideProbe;b.dataset.id=op.id;let c=canvas(),t=document.createElement('span');t.className='tag';t.textContent=op.id;t.dataset.index=String(ops.indexOf(op)+1).padStart(3,'0');b.append(c,t);b.onclick=()=>{hideProbe();openDetail(op)};g.append(b);}if(!visible.length){let e=document.createElement('div');e.className='empty';e.textContent='No matching operators';g.append(e)}markLinked();queueTiles()}
 function schedule(){cancelAnimationFrame(paintFrame);clearTimeout(timer);$('#status').textContent='Computing…';timer=setTimeout(recompute,45)}
 function recompute(){if(!source)return;let start=performance.now();outputs.clear();for(let op of ops){try{outputs.set(op.id,calculate(op))}catch(e){console.error(op.id,e)}}makeGrid();$('#status').textContent=`${Math.round(performance.now()-start)} ms`;if($('#detail').open&&selected){if(editing)renderEditor(true);else fillDetail(selected)}if($('#composition').open){buildPicker();updateChainPreviews()}}
 function fillDetail(op){let ch=preview(op);$('#sweepNote').hidden=!sweep;$('#sweepNote').textContent='SWEEP '+sweep+'  /  '+plan(op).label+' · Preview only. Formula and editor show the reference operator.';if(!ch)return;$('#dname').textContent=op.id;updateOpFormula(op);render($('#din'),mode==='rgb'?source.rgb:[source.gray]);render($('#dout'),shown(ch));$('#dlabel').textContent=display==='out'?'OUTPUT':display==='diff'?'SIGNED DISPLAY DIFFERENCE':'ABS DISPLAY DIFFERENCE';$('#desc').textContent=locale==='ja'?labels[op.cat]+' / '+jaDesc(op)+(localOverrides.has(op.id)?' 個別設定：'+Object.entries(localOverrides.get(op.id)).map(([k,v])=>k+'='+fmt(v)).join('、')+'。':'')+(op.view==='peak'?' 最大値による正規化は表示時のみ行います。':'')+' 差分は表示処理後の値で比較します。':op.cat+' / '+op.desc+(localOverrides.has(op.id)?' Local parameters: '+Object.entries(localOverrides.get(op.id)).map(([k,v])=>k+'='+fmt(v)).join(', ')+'.':'')+' '+(op.view==='peak'?'Peak normalization is a display operation. ':'')+'Differences compare clipped/visualized values, not raw signed operator responses.'}
@@ -1369,12 +1382,8 @@ function showChainMath(el,steps){
  displayMath(el,eqM(G,mr(par(...expr),par(F))),steps.map((s,i)=>'T'+(i+1)+' = '+s.id+'; φ'+(i+1)+' = '+(s.post??'legacy')).join(' · ')+' · raw: identity; clip: clamp to [0,1]; norm: divide by maximum absolute value across channels; legacy: original per-operator display mapping.');
 }
 function buildPicker(){
- const cats=$('#pickerCats');cats.replaceChildren();
- for(const c of ['ALL','CONV','MORPH','EDGE','TONE','FREQ','GEOM','BLUR','DIFF','COMPASS','LAWS','WAVE','INTERP','NONFLAT','MAXPLUS','CUSTOM']){
-  const b=document.createElement('button');b.textContent=c;b.classList.toggle('active',c===pickerCat);b.onclick=()=>{pickerCat=c;buildPicker()};cats.append(b);
- }
  const grid=$('#pickerGrid');grid.replaceChildren();
- for(const op of ops.filter(o=>!o.chainConfig&&(pickerCat==='ALL'||o.cat===pickerCat))){
+ for(const op of ops.filter(o=>!o.chainConfig&&belongs(o,pickerCat))){
   const b=document.createElement('button'),c=canvas(),tag=document.createElement('span');b.className='spec';b.title='Append '+op.id;tag.className='tag';tag.textContent=op.id;b.append(c,tag);grid.append(b);
   if(outputs.has(op.id))render(c,outputs.get(op.id));
   b.onclick=()=>{if(stages.length>=12){$('#compositionStatus').textContent='Maximum 12 stages.';return}stages.push(snapshotStage(op));stageIndex=stages.length-1;buildChain()};
@@ -1464,7 +1473,96 @@ $('#saveComposition').onclick=()=>{
  if(!stages.length||!stages.every(validStage)||ops.filter(o=>o.chainConfig).length>=100){status.textContent='Add valid stages first, or check custom composition limit.';return}
  const op=makeComposition(id,stages),saved=saveCompositions();outputs.set(id,calculate(op));makeGrid();status.textContent=saved?'Added and saved: '+id:'Added for this session; storage unavailable.';
 };
-for(let key of ['ALL','CONV','MORPH','EDGE','TONE','FREQ','GEOM','BLUR','DIFF','COMPASS','LAWS','WAVE','INTERP','NONFLAT','MAXPLUS','CUSTOM']){let b=document.createElement('button');b.dataset.category=key;b.textContent=key==='ALL'?`ALL ${ops.length}`:key;b.className=key==='ALL'?'active':'';b.onclick=()=>{cat=key;for(let c of $('#cats').children)c.classList.toggle('active',c===b);makeGrid()};$('#cats').append(b)}
+
+// This second index describes mathematical operations used by an operator.
+// Membership is intentionally many-to-many and never changes the execution category.
+const families=['ALL','CONV','MORPH','EDGE','TONE','FREQ','GEOM','BLUR','DIFF','COMPASS','LAWS','WAVE','INTERP','NONFLAT','MAXPLUS','CUSTOM'];
+const mathIndex=new Map();
+function concept(en,ja,ids,note,help){
+ const members=new Set(ids.split(' '));
+ if([...members].some(id=>!ops.some(o=>o.id===id&&o.cat!=='CUSTOM')))throw Error('Unknown operator in '+en);
+ labels[en]=ja;labels[note]=help;
+ mathIndex.set(en,{members,note});
+}
+const first='forward_x forward_y backward_x backward_y central_x central_y central5_x central5_y';
+const grad='sobel_x sobel_y sobel_mag prewitt_x prewitt_y scharr_x scharr_y sob5_x sob5_y frei_x frei_y farid_x farid_y roberts';
+const hess='second_x second_y second5_x second5_y mixed_xy';
+const lapOps='laplacian lap4_raw lap8 lap_iso log';
+concept('1st derivative','1階微分',first+' '+grad+' haar_x haar_y',
+ 'First differences and gradient components, including magnitude and absolute responses.',
+ '1階差分と勾配成分を集めました。絶対値や勾配の大きさを返す演算も含みます。');
+concept('2nd derivative','2階微分',hess+' '+lapOps,
+ 'Pure and mixed second derivatives, including Laplacians and LoG.',
+ '2階偏微分、混合偏微分、ラプラシアンとガウス平滑化後のラプラシアンを含みます。');
+concept('4th derivative','4階微分','biharmonic',
+ 'The biharmonic stencil approximates Δ². Accuracy order is distinct from derivative order.',
+ '双調和演算子 Δ² はラプラシアンを2回作用させた4階の演算です。差分の精度次数とは区別します。');
+concept('Gradient ∇','勾配 ∇',first+' '+grad,
+ 'Components of the image gradient and discrete gradient magnitudes.',
+ '画像の勾配を構成する方向別の成分と、勾配の大きさを比較できます。');
+concept('Hessian entries','ヘッセ行列の成分',hess,
+ 'Second partials fₓₓ, fₓᵧ and fᵧᵧ are individual entries of the Hessian.',
+ 'ヘッセ行列の各成分を個別に表示します。対角成分は fₓₓ と fᵧᵧ、非対角成分は fₓᵧ です。');
+concept('Laplacian Δ','ラプラシアン Δ',lapOps,
+ 'Δf = fₓₓ + fᵧᵧ. Compare stencils, scaling and smoothing.',
+ 'Δf = fₓₓ + fᵧᵧ。近傍の取り方や係数の倍率、平滑化の有無を比較できます。');
+concept('Finite differences','有限差分',first+' '+hess+' lap4_raw lap8 lap_iso biharmonic',
+ 'Compare forward, backward and centered differences at unit grid spacing.',
+ '格子間隔を1とした前進差分、後退差分、中心差分などを比較できます。');
+concept('Weighted means','加重平均','mean3 mean7 gauss1 gauss4 gauss_σ box5 tent5 binomial3 binomial7 disk5 disk7 diamond5 diamond7 motion_x motion_y motion_up motion_down laws_LL haar_LL',
+ 'Nonnegative weights with unit sum preserve a constant image.',
+ '重みはすべて非負で、総和は1です。一様な画像の値を保ちます。');
+concept('Order statistics','順序統計','median3 median5 dilate erode dilate_disk erode_disk dilate_cross',
+ 'Select the minimum, median or maximum of a neighborhood.',
+ '近傍の画素値を順序で比較し、最小値・中央値・最大値を選びます。');
+concept('Max-plus','Max-Plus 演算','dilate dilate_disk dilate_cross dil_cone dil_parabola dil_dome dil_pyramid dil_ridge_x dil_ridge_y max_l1 max_chamfer max_east max_south max_se max_sw',
+ 'Take the maximum after adding weights. Flat dilation uses zero weights on its support.',
+ '重みを加えた後に最大値を取ります。平坦な膨張は対象範囲の重みを0とした場合です。');
+concept('Min-plus','Min-Plus 演算','erode erode_disk ero_cone ero_parabola ero_dome ero_pyramid ero_ridge_x ero_ridge_y min_l1 min_chamfer min_east min_south min_se min_sw',
+ 'Erosion minimizes f(x+u) − B(u), a min-plus operation with cost −B.',
+ '収縮は f(x+u) − B(u) の最小値を取ります。加えるコストは −B です。');
+concept('Idempotence','べき等性','id opening closing threshold quant4 quant8',
+ 'T(T(f)) = T(f) at fixed settings, up to numerical precision.',
+ '設定を固定すると、数値誤差を除いて T(T(f)) = T(f) となります。');
+concept('Pointwise','点ごとの演算','id inv gray r g b threshold gamma0.5 gamma_γ log_tone sigmoid quant4 quant8',
+ 'Each output depends only on the input at the same position and fixed parameters.',
+ '各位置の出力が、同じ位置の入力値と固定したパラメータだけで決まります。');
+Object.assign(labels,{'By use':'用途別','By math':'数学別','Browse by':'分類方法','An operator can appear under several mathematical concepts.':'演算子は複数の数学的な分類にまたがって表示されます。'});
+const mathKeys=['ALL',...mathIndex.keys()];
+function belongs(o,key){
+ if(key==='ALL')return true;
+ const entry=mathIndex.get(key);
+ return entry?entry.members.has(o.id):o.cat===key;
+}
+function mathSearch(o){
+ return [...mathIndex].filter(([,v])=>v.members.has(o.id)).map(([en])=>en+' '+labels[en]).join(' ');
+}
+function setupIndex(toggle,nav,choose){
+ const memory=['ALL','ALL'];
+ function build(i){
+  for(const [j,b] of [...toggle.children].entries()){
+   b.classList.toggle('active',i===j);b.setAttribute('aria-pressed',String(i===j));
+  }
+  nav.replaceChildren();
+  for(const key of i?mathKeys:families){
+   const b=document.createElement('button');b.dataset.category=key;
+   b.textContent=key;b.classList.toggle('active',memory[i]===key);
+   b.setAttribute('aria-pressed',String(memory[i]===key));
+   b.onclick=()=>{
+    memory[i]=key;
+    for(const c of nav.children){c.classList.toggle('active',c===b);c.setAttribute('aria-pressed',String(c===b))}
+    choose(key);
+   };
+   nav.append(b);
+  }
+  nav.scrollLeft=0;
+ }
+ for(const [i,b] of [...toggle.children].entries())b.onclick=()=>{build(i);choose(memory[i])};
+ build(0);
+}
+
+setupIndex($('#atlasMode'),$('#cats'),key=>{cat=key;makeGrid()});
+setupIndex($('#pickerMode'),$('#pickerCats'),key=>{pickerCat=key;buildPicker()});
 for(let key of presets){let b=document.createElement('button');b.className='preset';b.dataset.key=key;b.title=key;b.setAttribute('aria-label',key);b.append(drawPreset(key));b.onclick=()=>selectPreset(key);$('#presets').append(b)}
 document.addEventListener('pointerdown',()=>{keyboardMode=false;keyboardParam=null;markLinked()},true);
 document.addEventListener('keydown',()=>{keyboardMode=true},true);
