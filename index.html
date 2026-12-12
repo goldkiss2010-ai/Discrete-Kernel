@@ -180,7 +180,68 @@ input[type=range]:hover::-moz-range-thumb,input[type=range]:focus-visible::-moz-
 #compositionRange{font-size:11px;line-height:1.6;color:#bbb;margin:10px 0;overflow-wrap:anywhere}
 #compositionWarning{font-size:11px;line-height:1.6;color:#ddd;border-left:2px solid #999;padding-left:8px;margin-top:8px}
 #compositionWarning[hidden]{display:none}
-</style></head><body><header><div><h1>Discrete Kernels</h1><div class="sub">IMAGE OPERATOR ATLAS</div></div><div><div id="createMenu"><button id="openCreate">Create</button></div><nav id="cats" aria-label="Filter categories"></nav></div></header><div class="wrap"><aside><section><h2>INPUT</h2><canvas id="inputPreview" width="192" height="192"></canvas><div id="inputName">Architecture · 192 × 192</div><div class="presets" id="presets"></div><label class="upload" id="drop" for="file">＋ Load image <input type="file" id="file" accept="image/*"></label></section><section><h2>PARAMETERS</h2><div class="ctrl"><label for="sigma">σ / Gaussian <output id="sigmaVal">1.5</output></label><input type="range" id="sigma" min="0.5" max="6" step="0.5" value="1.5"></div><div class="ctrl"><label for="radius">r / morphology <output id="radiusVal">2</output></label><input type="range" id="radius" min="1" max="6" step="1" value="2"></div><div class="ctrl"><label for="gamma">γ / power <output id="gammaVal">2.2</output></label><input type="range" id="gamma" min="0.2" max="4" step="0.1" value="2.2"></div><div class="ctrl"><label for="threshold">t / threshold <output id="thresholdVal">0.50</output></label><input type="range" id="threshold" min="0.05" max="0.95" step="0.05" value="0.5"></div></section><section><h2>DISPLAY</h2><div class="seg" id="display"><button data-v="out" class="active">Output</button><button data-v="diff">Δ Diff</button><button data-v="abs">|Δ| Abs</button></div><div class="meta" id="displayNote">Output · native response</div><div class="ctrl"><label for="size">Tile size <output id="sizeVal">112</output></label><input type="range" id="size" min="76" max="200" step="4" value="112"></div><div class="seg" id="color"><button data-v="gray" class="active">Gray</button><button data-v="rgb">RGB</button></div><div class="meta">RGB: channel-wise where supported; structural filters use luminance.</div></section><section><h2>ABOUT</h2><div class="meta">Browser-native image operators.<br>192² samples · clamp boundaries.<br>Click a specimen to inspect.<br>All processing stays on this device.</div></section></aside><main class="main"><div class="bar"><span id="count">SPECIMENS</span><input id="search" type="search" placeholder="Search operators…" aria-label="Search operators"><span id="status" role="status"></span></div><div id="grid"></div><footer>DISCRETE KERNELS / EXPERIMENTAL 007</footer></main></div><dialog id="detail"><div class="dialoghead"><h3 id="dname"></h3><button id="close" aria-label="Close">×</button></div><div class="compare"><div><canvas id="din" width="192" height="192"></canvas><label>INPUT</label></div><div><canvas id="dout" width="192" height="192"></canvas><label id="dlabel">OUTPUT</label></div></div><div id="opFormula" class="formula" aria-label="Operator formula"></div><div class="detailtext" id="desc"></div><div id="editor" hidden><div class="editor-title">PARAMETER STUDY</div><div id="editorRows"></div><p id="editor-note">Select a specimen or adjust its value. Changes are local to this operator; other parameters are held constant.</p></div><div class="dialogfoot"><button id="edit">Edit parameters</button><button id="backEdit" hidden>Back / cancel</button><button id="resetEdit" hidden>Use defaults</button><button id="applyEdit" hidden>Apply to specimen</button><button id="save">↓ Export PNG</button></div></dialog><dialog id="kernelLab"><div class="dialoghead"><h3>Create / Kernel Editor</h3><button id="closeLab" aria-label="Close">×</button></div>
+
+/* Atlas control surface */
+:root{--bg:#0b0b0b;--panel:#121212;--accent:#bcc5ff;--tile:124px}
+body>header{display:grid;grid-template-columns:210px minmax(0,1fr) auto;align-items:center;gap:0 24px;padding:0 20px;background:#101010;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:12px}
+.brand i{width:32px;height:32px;background:repeating-linear-gradient(90deg,var(--accent) 0 9px,transparent 9px 11px);mask:repeating-linear-gradient(0deg,#000 0 9px,transparent 9px 11px);transform:rotate(-12deg)}
+.brand h1{font:650 19px/1 Arial,sans-serif;letter-spacing:-.04em;white-space:nowrap}
+.brand .sub{font-size:9px;letter-spacing:.15em}
+#openCreate{background:var(--accent);color:#111;padding:10px 17px;font-weight:bold;border:0}
+#deck{display:flex;align-items:center;gap:16px;min-width:0;padding:14px 0}
+#deck label{font-size:11px;letter-spacing:.14em}
+#dial{font-size:26px;color:var(--accent);width:4ch;text-align:right}
+#zero{font-size:10px;background:none;color:#ccc}
+.ruler{flex:1;min-width:0;position:relative;padding:0 5px}
+.ticks{height:28px;position:absolute;inset:0 10px auto;background:linear-gradient(90deg,transparent 49.9%,var(--accent) 49.9% 50.1%,transparent 50.1%),repeating-linear-gradient(90deg,#888 0 1px,transparent 1px 10%) top/100% 12px no-repeat,repeating-linear-gradient(90deg,#555 0 1px,transparent 1px 2%) top/100% 6px no-repeat;pointer-events:none}
+#sweep{height:30px;position:relative;touch-action:none}
+#sweep::-webkit-slider-runnable-track{height:2px;background:#666}
+#sweep::-webkit-slider-thumb{width:10px;height:28px;background:var(--accent);border:0;margin-top:-13px;box-shadow:0 0 0 2px #111}
+.marks{display:flex;justify-content:space-between;font-size:9px;color:#aaa}
+.marks b{color:var(--accent);letter-spacing:.12em}
+#cats{grid-column:1/-1;flex-wrap:nowrap;overflow:auto;justify-content:flex-start;border-top:1px solid #303030;gap:3px;scrollbar-width:thin}
+#cats button{flex:none;white-space:nowrap;font-size:11px;padding:11px 8px;letter-spacing:.025em}
+#cats button.active{color:var(--accent);border-bottom:2px solid var(--accent);background:#1c1c1c}
+#cats button:hover{color:white}
+#cats small{margin-left:5px;opacity:.7;font-size:9px}
+.wrap{grid-template-columns:230px minmax(0,1fr)}
+aside{top:var(--head,112px);max-height:calc(100dvh - var(--head,112px))}
+aside section{padding:14px 16px}
+.main{padding:0 16px 30px;min-width:0}
+.main .bar{display:flex;gap:14px;align-items:center;margin:0;padding:12px 0;flex-wrap:wrap}
+#count{font-size:11px;letter-spacing:.08em;color:var(--accent)}
+#search{flex:1;min-width:90px;max-width:360px;margin-left:auto;background:#171717;border:1px solid #333}
+#status{font-size:10px;color:#aaa}
+#grid{gap:9px 4px}
+#grid .spec{gap:0;position:relative;overflow:hidden}
+#grid .tag{display:flex;align-items:center;gap:6px;padding:6px 3px;text-align:left;font-size:10px;min-height:26px;background:#151515}
+#grid .tag:before{content:attr(data-index);font-size:9px;color:#888}
+#grid .spec:is(:hover,:focus-visible) .tag{background:var(--accent);color:#111}
+#grid .spec:is(:hover,:focus-visible) .tag:before{color:#333}
+#grid .spec:is(:hover,:focus-visible) canvas{outline:2px solid var(--accent);outline-offset:-2px}
+#probe{position:fixed;z-index:8;pointer-events:none;background:#111;border:1px solid #555;border-top:2px solid var(--accent);padding:12px;width:min(390px,94vw);box-shadow:0 12px 35px #0009}
+#probe strong,#sweepNote{color:var(--accent);font-size:12px}
+#probe .formula{max-height:235px;overflow:hidden;font-size:13px;margin:9px 0 0}
+#probe math{font-size:14px}
+#probe small{display:none}
+#sweepNote{margin:10px 0;line-height:1.55}
+@media(max-width:850px){
+ body>header{grid-template-columns:1fr auto;gap:0;padding:9px 12px 0}
+ #deck{grid-row:2;grid-column:1/-1;padding:6px 0;gap:8px}
+ #dial{font-size:19px}#openCreate{padding:7px 12px}
+ .wrap{display:block}aside{position:static;max-height:none;display:flex;align-items:center;overflow:auto}
+ aside section{padding:8px;min-width:240px;border:0}
+ aside section:first-child{display:grid;grid-template-columns:74px 150px;gap:5px 9px;min-width:250px}
+ #inputPreview{grid-row:1/3}#inputName,aside h2,aside section:last-child,aside .meta{display:none}
+ .upload{padding:3px;margin:0;font-size:10px}.presets{gap:3px}
+ aside .ctrl{margin:0}.main{padding:0 8px}#status{display:none}
+ #grid{grid-template-columns:repeat(auto-fill,minmax(min(var(--tile),31%),1fr))}
+}
+</style></head><body><header><div class="brand"><i aria-hidden="true"></i><div><h1>Discrete Kernels</h1><div class="sub">IMAGE OPERATOR ATLAS</div></div></div>
+<div id="deck"><label for="sweep">SWEEP</label><output id="dial" for="sweep">00</output><div class="ruler"><div class="ticks"></div><input id="sweep" type="range" min="-100" max="100" value="0" aria-describedby="sweepHelp"><div class="marks"><span>−100</span><b>REFERENCE</b><span>+100</span></div></div><button id="zero">RESET</button></div>
+<div id="createMenu"><button id="openCreate">＋ Create</button></div><nav id="cats" aria-label="Filter categories"></nav></header>
+<div id="probe" hidden><strong id="probeTitle"></strong><div class="formula" id="probeMath"></div></div><div class="wrap"><aside><section><h2>INPUT</h2><canvas id="inputPreview" width="192" height="192"></canvas><div id="inputName">Architecture · 192 × 192</div><div class="presets" id="presets"></div><label class="upload" id="drop" for="file">＋ Load image <input type="file" id="file" accept="image/*"></label></section><section hidden><h2>PARAMETERS</h2><div class="ctrl"><label for="sigma">σ / Gaussian <output id="sigmaVal">1.5</output></label><input type="range" id="sigma" min="0.5" max="6" step="0.5" value="1.5"></div><div class="ctrl"><label for="radius">r / morphology <output id="radiusVal">2</output></label><input type="range" id="radius" min="1" max="6" step="1" value="2"></div><div class="ctrl"><label for="gamma">γ / power <output id="gammaVal">2.2</output></label><input type="range" id="gamma" min="0.2" max="4" step="0.1" value="2.2"></div><div class="ctrl"><label for="threshold">t / threshold <output id="thresholdVal">0.50</output></label><input type="range" id="threshold" min="0.05" max="0.95" step="0.05" value="0.5"></div></section><section><h2>DISPLAY</h2><div class="seg" id="display"><button data-v="out" class="active">Output</button><button data-v="diff">Δ Diff</button><button data-v="abs">|Δ| Abs</button></div><div class="meta" id="displayNote">Output · native response</div><div class="ctrl"><label for="size">Tile size <output id="sizeVal">124</output></label><input type="range" id="size" min="76" max="200" step="4" value="124"></div><div class="seg" id="color"><button data-v="gray" class="active">Gray</button><button data-v="rgb">RGB</button></div><div class="meta">RGB: channel-wise where supported; structural filters use luminance.</div></section><section><h2>ABOUT</h2><div class="meta"><span id="sweepHelp">Sweep previews one change per tile. Reset restores your settings. Hover for the base formula and current value. Composition uses the original settings.</span><br>192² samples · clamp boundaries.<br>Click a specimen to inspect.<br>All processing stays on this device.</div></section></aside><main class="main"><div class="bar"><span id="count">SPECIMENS</span><input id="search" type="search" placeholder="Search operators…" aria-label="Search operators"><span id="status" role="status"></span></div><div id="grid"></div><footer>DISCRETE KERNELS / EXPERIMENTAL 008</footer></main></div><dialog id="detail"><div class="dialoghead"><h3 id="dname"></h3><button id="close" aria-label="Close">×</button></div><div class="compare"><div><canvas id="din" width="192" height="192"></canvas><label>INPUT</label></div><div><canvas id="dout" width="192" height="192"></canvas><label id="dlabel">OUTPUT</label></div></div><div id="opFormula" class="formula" aria-label="Operator formula"></div><div id="sweepNote" hidden></div><div class="detailtext" id="desc"></div><div id="editor" hidden><div class="editor-title">PARAMETER STUDY</div><div id="editorRows"></div><p id="editor-note">Select a specimen or adjust its value. Changes are local to this operator; other parameters are held constant.</p></div><div class="dialogfoot"><button id="edit">Edit parameters</button><button id="backEdit" hidden>Back / cancel</button><button id="resetEdit" hidden>Use defaults</button><button id="applyEdit" hidden>Apply to specimen</button><button id="save">↓ Export PNG</button></div></dialog><dialog id="kernelLab"><div class="dialoghead"><h3>Create / Kernel Editor</h3><button id="closeLab" aria-label="Close">×</button></div>
 <div class="create-tabs"><button id="toComposition">Composition</button><button aria-current="true" disabled>Kernel Editor</button></div><div class="lab-layout"><div><h2>KERNEL</h2><div class="lab-tools"><select id="kernelPresetA" aria-label="Kernel A preset"></select><select id="kernelSizeA" aria-label="Kernel A size"><option>1</option><option>3</option><option>5</option><option>7</option><option>9</option></select><button id="normA">Σ = 1</button></div><div id="matrixA" class="matrix"></div>
 <div id="legacyKernelCombo"><h2 style="margin-top:24px">COMBINATION</h2><div class="lab-tools"><select id="combineMode" aria-label="Combination"><option value="single">A only</option><option value="sequence">B after A</option><option value="sum">A + B</option></select></div><div id="kernelB" hidden><div class="lab-tools"><select id="kernelPresetB" aria-label="Kernel B preset"></select><select id="kernelSizeB" aria-label="Kernel B size"><option>1</option><option>3</option><option>5</option><option>7</option><option>9</option></select><button id="normB">Σ = 1</button></div><div id="matrixB" class="matrix"></div></div></div>
 <div id="labFormula" class="formula"></div><div id="coeffFormula" class="formula"></div><div id="lab-status" role="status"></div><div id="lab-result"></div></div>
@@ -220,7 +281,7 @@ function harris(a){let x=derivative(a,sx,4),y=derivative(a,sy,4),xx=gauss(map(x,
 function dither(a){let o=a.slice();for(let y=0;y<N;y++)for(let x=0;x<N;x++){let k=y*N+x,v=o[k],q=+(v>=.5),e=v-q;o[k]=q;for(const [dx,dy,w] of [[1,0,7],[-1,1,3],[0,1,5],[1,1,1]])if(x+dx>=0&&x+dx<N&&y+dy<N)o[(y+dy)*N+x+dx]+=e*w/16}return o}
 const bayer=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
 function shift(a,dx,dy){return map(a,(_,i)=>a[ix(i%N-dx,(i/N|0)-dy)])}
-function gabor(a,theta){let k=[],r=4,s=2,lambda=4;for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++){let u=x*Math.cos(theta)+y*Math.sin(theta),v=-x*Math.sin(theta)+y*Math.cos(theta);k.push(Math.exp(-(u*u+.5*v*v)/(2*s*s))*Math.cos(2*Math.PI*u/lambda))}let mean=k.reduce((a,b)=>a+b,0)/k.length;k=k.map(v=>v-mean);let z=k.reduce((a,b)=>a+Math.abs(b),0);return conv(a,k.map(v=>v/z))}
+function gabor(a,theta,lambda=4){let k=[],r=4,s=2;for(let y=-r;y<=r;y++)for(let x=-r;x<=r;x++){let u=x*Math.cos(theta)+y*Math.sin(theta),v=-x*Math.sin(theta)+y*Math.cos(theta);k.push(Math.exp(-(u*u+.5*v*v)/(2*s*s))*Math.cos(2*Math.PI*u/lambda))}let mean=k.reduce((a,b)=>a+b,0)/k.length;k=k.map(v=>v-mean);let z=k.reduce((a,b)=>a+Math.abs(b),0);return conv(a,k.map(v=>v/z))}
 const ops=[];function add(id,cat,fn,desc,kind='channel',view='native'){ops.push({id,cat,fn,desc,kind,view})}
 add('id','TONE',a=>a.slice(),'Identity: f(x) = x.');add('inv','TONE',a=>map(a,v=>1-v),'Intensity inversion: 1 − x.');add('gray','TONE',a=>a.slice(),'Rec.709 weighted RGB luma (on encoded samples).','gray');for(const [i,name] of ['r','g','b'].entries())add(name,'TONE',a=>a.slice(),'Original '+name.toUpperCase()+' channel.','channel'+i);
 add('mean3','CONV',a=>box(a,1),'3 × 3 box mean.');add('mean7','CONV',a=>box(a,3),'7 × 7 box mean.');add('gauss1','CONV',a=>gauss(a,1),'Gaussian blur, σ = 1.');add('gauss_σ','CONV',a=>gauss(a,p.sigma),'Gaussian blur, adjustable σ; truncated at 3σ.');add('gauss4','CONV',a=>gauss(a,4),'Gaussian blur, σ = 4.');add('median3','CONV',a=>median(a,1),'Median of a 3 × 3 neighborhood.');add('median5','CONV',a=>median(a,2),'Median of a 5 × 5 neighborhood.');add('bilateral','CONV',bilateral,'5 × 5 bilateral filter: spatial and intensity Gaussian weights.');add('sharpen','CONV',a=>conv(a,[0,-1,0,-1,5,-1,0,-1,0]),'Laplacian sharpening kernel.');add('unsharp','CONV',a=>combine(a,gauss(a,p.sigma),(x,y)=>x+1.5*(x-y)),'Unsharp masking: x + 1.5(x − Gaussian(x)).');add('emboss','CONV',a=>map(conv(a,[-2,-1,0,-1,1,1,0,1,2]),v=>v*.5+.25),'Directional emboss kernel, offset for viewing.');
@@ -428,10 +489,147 @@ function canvas(){let c=document.createElement('canvas');c.width=c.height=N;retu
 function drawPreset(key){let c=canvas(),x=c.getContext('2d');x.fillStyle='#080a0d';x.fillRect(0,0,N,N);if(key==='architecture'){let grad=x.createLinearGradient(0,0,0,N);grad.addColorStop(0,'#3c78aa');grad.addColorStop(1,'#a1c7dc');x.fillStyle=grad;x.fillRect(0,0,N,N);function poly(points,col){x.fillStyle=col;x.beginPath();points.forEach(([a,b],i)=>i?x.lineTo(a,b):x.moveTo(a,b));x.closePath();x.fill()}poly([[0,105],[96,48],[192,97],[192,192],[0,192]],'#d8d6cd');poly([[96,48],[192,97],[192,192],[96,192]],'#eeebe1');poly([[0,122],[96,68],[96,82],[0,136]],'#383e42');poly([[96,68],[192,116],[192,130],[96,82]],'#68777a');poly([[0,157],[96,103],[96,119],[0,173]],'#41484b');poly([[96,103],[192,151],[192,167],[96,119]],'#677677');for(let i=0;i<6;i++){let a=i*16;poly([[a,122-a*.56],[a+2,121-a*.56],[a+2,192],[a,192]],'#b0afa7');let b=96+i*16;poly([[b,68+(b-96)*.5],[b+2,69+(b-96)*.5],[b+2,192],[b,192]],'#c4c1b7')}}else if(key==='disk'){x.fillStyle='#fff';x.beginPath();x.arc(N/2,N/2,43,0,2*Math.PI);x.fill();x.fillRect(20,20,5,5);x.fillRect(145,145,17,17)}else if(key==='stripes'){for(let i=0;i<N;i++){x.fillStyle=i%12<6?'#fff':'#000';x.fillRect(i,0,1,N)}x.fillStyle='#888';x.fillRect(0,80,N,32)}else if(key==='noise'){let d=x.createImageData(N,N),s=42;for(let i=0;i<L;i++){s=(Math.imul(s,1664525)+1013904223)>>>0;let v=s>>>24;d.data.set([v,v,v,255],i*4)}x.putImageData(d,0,0)}else if(key==='checker'){for(let j=0;j<12;j++)for(let i=0;i<12;i++){x.fillStyle=(i+j)%2?'#eee':'#141414';x.fillRect(i*16,j*16,16,16)}}else if(key==='ramp'){let g=x.createLinearGradient(0,0,N,0);g.addColorStop(0,'#000');g.addColorStop(1,'#fff');x.fillStyle=g;x.fillRect(0,0,N,N)}else if(key==='impulse'){x.fillStyle='white';x.fillRect(N/2,N/2,1,1)}else if(key==='color'){let d=x.createImageData(N,N);for(let j=0;j<N;j++)for(let i=0;i<N;i++){let k=(j*N+i)*4;d.data.set([i/(N-1)*255,j/(N-1)*255,(1-i/(N-1))*255,255],k)}x.putImageData(d,0,0)}else if(key==='rings'){x.strokeStyle='#fff';x.lineWidth=2;for(let r=10;r<100;r+=10){x.beginPath();x.arc(N/2,N/2,r,0,Math.PI*2);x.stroke()}}else if(key==='text'){x.fillStyle='#ddd';x.font='bold 100px Georgia';x.textAlign='center';x.textBaseline='middle';x.fillText('Aa',96,96)}return c}
 const presets=['architecture','disk','stripes','noise','checker','ramp','impulse','color','rings','text'];function selectPreset(key){activePreset=key;const c=drawPreset(key);if(key==='architecture'&&photo.complete&&photo.naturalWidth)c.getContext('2d').drawImage(photo,0,0,N,N);setSource(c,key);for(let b of $('#presets').children)b.classList.toggle('active',b.dataset.key===key)}
 function setSource(c,name){$('#inputPreview').getContext('2d').drawImage(c,0,0,N,N);source=readCanvas(c);sourceName=name;$('#inputName').textContent=`${name} · ${N} × ${N}`;schedule()}
-function makeGrid(){const all=$('#cats').querySelector('[data-category=ALL]');if(all)all.textContent='ALL '+ops.length;let q=$('#search').value.toLowerCase().trim(),visible=ops.filter(o=>(cat==='ALL'||o.cat===cat)&&(!q||(o.id+' '+o.desc).toLowerCase().includes(q)));$('#count').textContent=`${String(visible.length).padStart(2,'0')} / ${ops.length} SPECIMENS`;let g=$('#grid');g.replaceChildren();for(let op of visible){let b=document.createElement('button');b.className='spec';b.title=op.desc;b.dataset.id=op.id;let c=canvas(),t=document.createElement('span');t.className='tag';t.textContent=op.id;b.append(c,t);b.onclick=()=>openDetail(op);g.append(b);if(outputs.has(op.id))render(c,shown(outputs.get(op.id)))}if(!visible.length){let e=document.createElement('div');e.className='empty';e.textContent='No matching operators';g.append(e)}markLinked()}
-function schedule(){clearTimeout(timer);$('#status').textContent='Computing…';timer=setTimeout(recompute,45)}
+
+let sweep=0,paintFrame=0,lastPainted=null;
+const deck=$('#sweep'),probe=$('#probe');
+new ResizeObserver(()=>document.documentElement.style.setProperty('--head',$('header').offsetHeight+'px')).observe($('header'));
+function plan(op){
+ const t=sweep/100,id=op.id,spec=paramsFor(op),ov=localOverrides.get(id)||{};
+ const key=op.id==='dog'?'sigma2':Object.keys(spec)[0];
+ if(id==='id')return {label:'Reference input'};
+ if(op.cat==='INTERP')return {phase:(1+t)/2,label:'Phase '+fmt((1+t)/2)+' px'};
+ if(op.tropical)return {weight:2**(3*t),label:'Weight × '+fmt(2**(3*t))};
+ if(op.cat==='WAVE')return {label:t<0?'Output mix '+(100+sweep)+'%':'Tap spacing × '+(1+Math.round(3*t)),scale:t<0?1+t:1};
+ if(/^gab(or)?_/.test(id)&&op.cat==='FREQ')return {wave:4*2**(.9*t),label:'Wavelength '+fmt(4*2**(.9*t))+' px'};
+ if(key){
+  const values={};
+  for(const k in spec)values[k]=effective(op,k,ov);
+  const d=values[key],{min,max,step,label}=spec[key];
+  const target=d+Math.abs(t)*((t<0?min:max)-d);
+  values[key]=+clamp(min+Math.round((target-min)/step)*step,min,max).toFixed(6);
+  return {values,label:label+' = '+fmt(values[key])};
+ }
+ const gain=op.view==='absPeak'||op.view==='peak'||op.cat==='EDGE'||op.cat==='DIFF'||op.cat==='FREQ';
+ return gain?{gain:2**(3*t),label:'Display gain × '+fmt(2**(3*t))}:{mix:1+t,label:'Output mix '+(100+sweep)+'%'};
+}
+function phaseKernel(id,t){
+ const [name,dir]=id.split('_'),r=(Math.sqrt(kernelPresets[id].length)-1)/2;
+ const sinc=x=>Math.abs(x)<1e-10?1:Math.sin(Math.PI*x)/(Math.PI*x);
+ const h=Array.from({length:2*r+1},(_,i)=>{
+  if(!i)return 0;
+  const j=i-r,x=Math.abs(j-t);
+  if(name==='linear')return 1-x;
+  if(name.startsWith('lanczos'))return sinc(x)*sinc(x/r);
+  if(name==='lagrange6'){
+   let v=1;for(let m=1-r;m<=r;m++)if(m!==j)v*=(t-m)/(j-m);return v;
+  }
+  const B=name==='bspline'?1:name==='mitchell'?1/3:0,C=(1-B)/2;
+  return (x<1?(12-9*B-6*C)*x**3+(-18+12*B+6*C)*x*x+6-2*B:
+   (-B-6*C)*x**3+(6*B+30*C)*x*x+(-12*B-48*C)*x+8*B+24*C)/6;
+ });
+ const z=h.reduce((a,b)=>a+b),u=h.map(v=>v/z),e=h.map((_,i)=>+(i===r));
+ return (dir==='x'?e:u).flatMap(y=>(dir==='y'?e:u).map(x=>x*y));
+}
+function preview(op){
+ const base=outputs.get(op.id);
+ if(!sweep||!base||op.id==='id')return base;
+ const q=plan(op);
+ if(q.values&&Object.keys(q.values).every(k=>q.values[k]===effective(op,k,localOverrides.get(op.id)||{})))return base;
+ if(q.values)return calculate(op,q.values);
+ const inputs=mode==='rgb'&&base.length===3?source.rgb:[source.gray];
+ if(q.mix!==undefined||q.gain!==undefined)return base.map((a,c)=>{
+  const b=arr(),f=inputs[c];
+  for(let i=0;i<L;i++)b[i]=q.gain!==undefined?a[i]*q.gain:f[i]+q.mix*(a[i]-f[i]);
+  return b;
+ });
+ if(q.weight)return inputs.map(a=>op.weighted(a,q.weight));
+ if(q.phase!==undefined){
+  const k=phaseKernel(op.id,q.phase);return inputs.map(a=>conv(a,k));
+ }
+ if(q.wave&&op.id.startsWith('gabor_')){
+  const angle=effective(op,'angle',localOverrides.get(op.id)||{});
+  return inputs.map(a=>normalizePreview(gabor(a,angle*Math.PI/180,q.wave)));
+ }
+ let k=kernelPresets[op.id],stride=1;
+ if(q.wave){
+  const rad=Number(op.id.split('_').at(-1))*Math.PI/180,trig=op.id.includes('sin')?Math.sin:Math.cos;
+  k=k.map((_,i)=>{
+   const x=i%9-4,y=Math.floor(i/9)-4;
+   return Math.exp(-(x*x+y*y)/8)*trig(2*Math.PI*(x*Math.cos(rad)+y*Math.sin(rad))/q.wave);
+  });
+  const dc=k.reduce((a,b)=>a+b)/k.length;k=k.map(v=>v-dc);
+ }else stride=1+Math.max(0,Math.round(3*sweep/100));
+ const n=Math.sqrt(k.length),r=n>>1;
+ return inputs.map((a,c)=>{
+  let b=base[c];
+  if(stride!==1||q.wave){
+   b=arr();
+   for(let j=0;j<k.length;j++)if(k[j]){
+    const dx=(j%n-r)*stride,dy=(Math.floor(j/n)-r)*stride;
+    for(let y=0;y<N;y++)for(let x=0;x<N;x++)b[y*N+x]+=k[j]*a[ix(x+dx,y+dy)];
+   }
+   if(op.view!=='native')b=normalizePreview(b);
+  }
+  return q.scale<1?combine(a,b,(u,v)=>u+q.scale*(v-u)):b;
+ });
+}
+function normalizePreview(a){
+ let peak=0;for(const v of a)peak=Math.max(peak,Math.abs(v));
+ return peak>1e-6?map(a,v=>Math.abs(v)/peak):arr();
+}
+function queueTiles(){
+ cancelAnimationFrame(paintFrame);
+ const started=performance.now(),top=$('header').offsetHeight;
+ const tiles=[...$('#grid').children].filter(b=>b.operator);
+ const queue=[],later=[];
+ for(const b of tiles){
+  const box=b.getBoundingClientRect();
+  (box.bottom>=top&&box.top<=innerHeight?queue:later).push(b);
+ }
+ // Resume after the last visible tile while scrubbing, so no row starves.
+ const startAt=queue.indexOf(lastPainted)+1;
+ if(startAt)queue.push(...queue.splice(0,startAt));
+ const visibleCount=queue.length;
+ queue.push(...later);
+ let i=0;
+ function frame(){
+  const end=performance.now()+11;
+  while(i<queue.length){
+   const b=queue[i++],ch=preview(b.operator);
+   if(ch)render(b.firstChild,shown(ch));
+   lastPainted=i<=visibleCount?b:null;
+   if(performance.now()>end)break;
+  }
+  if(i<queue.length){$('#status').textContent=i+' / '+queue.length;paintFrame=requestAnimationFrame(frame)}
+  else $('#status').textContent=Math.round(performance.now()-started)+' ms';
+ }
+ paintFrame=requestAnimationFrame(frame);
+}
+function showProbe(b){
+ if(!matchMedia('(hover:hover)').matches&&!b.matches(':focus-visible'))return;
+ const op=b.operator,rect=b.getBoundingClientRect();
+ if(sweep&&outputs.has(op.id))render(b.firstChild,shown(preview(op)));
+
+ $('#probeTitle').textContent=op.id+'  /  '+plan(op).label+(sweep?' · Base formula':'');
+ renderOpMath($('#probeMath'),op,formulas[op.id]||'',op.desc);
+ probe.hidden=false;
+ probe.style.left=Math.max(6,Math.min(innerWidth-probe.offsetWidth-8,rect.right+10+probe.offsetWidth<innerWidth?rect.right+10:rect.left-probe.offsetWidth-10))+'px';
+ probe.style.top=Math.max(6,Math.min(innerHeight-probe.offsetHeight-8,rect.top))+'px';
+}
+function hideProbe(){probe.hidden=true}
+window.addEventListener('scroll',hideProbe,true);
+function setSweep(value){
+ if(!value)lastPainted=null;
+ sweep=value;deck.value=value;$('#dial').value=(value>0?'+':value<0?'−':'')+String(Math.abs(value)).padStart(2,'0');
+ hideProbe();queueTiles();
+}
+deck.oninput=()=>setSweep(+deck.value);
+deck.ondblclick=$('#zero').onclick=()=>setSweep(0);
+
+function makeGrid(){lastPainted=null;hideProbe();for(const b of $('#cats').children){const key=b.dataset.category,n=key==='ALL'?ops.length:ops.filter(o=>o.cat===key).length;b.innerHTML=key+'<small>'+n+'</small>'}let q=$('#search').value.toLowerCase().trim(),visible=ops.filter(o=>(cat==='ALL'||o.cat===cat)&&(!q||(o.id+' '+o.desc).toLowerCase().includes(q)));$('#count').textContent=`${String(visible.length).padStart(2,'0')} / ${ops.length} SPECIMENS`;let g=$('#grid');g.replaceChildren();for(let op of visible){let b=document.createElement('button');b.className='spec';b.operator=op;b.onmouseenter=b.onfocus=()=>showProbe(b);b.onmouseleave=b.onblur=hideProbe;b.dataset.id=op.id;let c=canvas(),t=document.createElement('span');t.className='tag';t.textContent=op.id;t.dataset.index=String(ops.indexOf(op)+1).padStart(3,'0');b.append(c,t);b.onclick=()=>{hideProbe();openDetail(op)};g.append(b);}if(!visible.length){let e=document.createElement('div');e.className='empty';e.textContent='No matching operators';g.append(e)}markLinked();queueTiles()}
+function schedule(){cancelAnimationFrame(paintFrame);clearTimeout(timer);$('#status').textContent='Computing…';timer=setTimeout(recompute,45)}
 function recompute(){if(!source)return;let start=performance.now();outputs.clear();for(let op of ops){try{outputs.set(op.id,calculate(op))}catch(e){console.error(op.id,e)}}makeGrid();$('#status').textContent=`${Math.round(performance.now()-start)} ms`;if($('#detail').open&&selected){if(editing)renderEditor(true);else fillDetail(selected)}if($('#composition').open){buildPicker();updateChainPreviews()}}
-function fillDetail(op){let ch=outputs.get(op.id);if(!ch)return;$('#dname').textContent=op.id;updateOpFormula(op);render($('#din'),mode==='rgb'?source.rgb:[source.gray]);render($('#dout'),shown(ch));$('#dlabel').textContent=display==='out'?'OUTPUT':display==='diff'?'SIGNED DISPLAY DIFFERENCE':'ABS DISPLAY DIFFERENCE';$('#desc').textContent=op.cat+' / '+op.desc+(localOverrides.has(op.id)?' Local parameters: '+Object.entries(localOverrides.get(op.id)).map(([k,v])=>k+'='+fmt(v)).join(', ')+'.':'')+' '+(op.view==='peak'?'Peak normalization is a display operation. ':'')+'Differences compare clipped/visualized values, not raw signed operator responses.'}
+function fillDetail(op){let ch=preview(op);$('#sweepNote').hidden=!sweep;$('#sweepNote').textContent='SWEEP '+sweep+'  /  '+plan(op).label+' · Preview only. Formula and editor show the reference operator.';if(!ch)return;$('#dname').textContent=op.id;updateOpFormula(op);render($('#din'),mode==='rgb'?source.rgb:[source.gray]);render($('#dout'),shown(ch));$('#dlabel').textContent=display==='out'?'OUTPUT':display==='diff'?'SIGNED DISPLAY DIFFERENCE':'ABS DISPLAY DIFFERENCE';$('#desc').textContent=op.cat+' / '+op.desc+(localOverrides.has(op.id)?' Local parameters: '+Object.entries(localOverrides.get(op.id)).map(([k,v])=>k+'='+fmt(v)).join(', ')+'.':'')+' '+(op.view==='peak'?'Peak normalization is a display operation. ':'')+'Differences compare clipped/visualized values, not raw signed operator responses.'}
 
 function openDetail(op){
  if(editing)exitEditor();
@@ -443,7 +641,7 @@ function openDetail(op){
 function fmt(v){return Number(v.toFixed(3)).toString()}
 function enterEditor(){
  if(!selected||!Object.keys(paramsFor(selected)).length)return;
- editing=true;draft={...(localOverrides.get(selected.id)||{})};
+ $('#sweepNote').hidden=true;editing=true;draft={...(localOverrides.get(selected.id)||{})};
  $('#detail').classList.add('editing');$('#editor').hidden=false;$('#edit').hidden=true;
  for(const id of ['backEdit','resetEdit','applyEdit'])$('#'+id).hidden=false;
  $('#editorRows').replaceChildren();editorRows=[];
@@ -705,19 +903,19 @@ function installFilterBank(){
    const id=(cat==='NONFLAT'?(max?'dil_':'ero_'):(max?'max_':'min_'))+name;
    if(ops.some(o=>o.id===id))continue;
    const sign=max?1:-1;
-   function filter(a){
+   function filter(a,weight=1){
     const out=arr();
     for(let y=0;y<N;y++)for(let x=0;x<N;x++){
      let best=-Infinity;
      for(let j=0;j<taps.length;j++){
       const t=taps[j];
-      best=Math.max(best,sign*a[ix(x-sign*t[0],y-sign*t[1])]+t[2]);
+      best=Math.max(best,sign*a[ix(x-sign*t[0],y-sign*t[1])]+weight*t[2]);
      }
      out[y*N+x]=sign*best;
     }
     return out;
    }
-   ops.push({id,cat,params:[],kind:'channel',view:'native',fn:filter,tropical:{k,n,max},
+   ops.push({id,cat,params:[],kind:'channel',view:'native',fn:a=>filter(a),weighted:filter,tropical:{k,n,max},
     desc:(cat==='NONFLAT'?'Non-flat morphology · ':'')+(max?'Max-plus dilation':'Min-plus erosion')+' · '+name+' · replicated borders. Weights are additive in sample units. Dashes exclude taps.'});
   }
  }
