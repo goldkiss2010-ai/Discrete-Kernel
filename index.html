@@ -323,14 +323,33 @@ html:lang(ja) #composition .chain-link select{width:66px}
 #kernelLab .matrix{font:12px var(--mono);width:100%;min-width:0}
 #kernelLab .matrix input{font:inherit;appearance:textfield;-moz-appearance:textfield;padding:6px 2px}
 #kernelLab input[type=number]::-webkit-inner-spin-button,#kernelLab input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
+#kernelLab [hidden],#matrixPanel.decimal .factorBar,#matrixPanel.decimal .factorHelp,#matrixPanel:not(.decimal) .decimalHelp{display:none!important}
+#representation{margin:12px 0}
+#kernelLab #representation button.active{color:#111;background:var(--accent)}
+#representation button{font-size:12px;padding:9px 3px}
+#returnDraft,#normError{margin:6px 0;color:var(--accent);font-size:11px}
+.genHead,#normalTools{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.genHead{color:var(--accent);margin-top:20px}
+.genHead .tag{width:auto;font-size:14px}
+#generatorEquation{text-align:center;padding:18px 0;font:18px/1.5 "Cambria Math",serif;overflow-wrap:anywhere}
+#functionParams .ctrl{margin-top:14px}
+#normalTools{margin:16px 0 10px;border-top:1px solid #444;padding-top:12px;font-size:12px}
+#normalTools input{accent-color:var(--accent)}
+#normalTools select,#normalTools button{padding:6px}
 </style></head><body><header><div class="brand"><i aria-hidden="true"></i><div><h1>Discrete Kernels</h1><div class="sub">IMAGE OPERATOR ATLAS</div></div></div>
 <div id="deck"><label for="sweep">SWEEP</label><output id="dial" for="sweep">00</output><div class="ruler"><div class="ticks"></div><input id="sweep" type="range" min="-100" max="100" value="0" aria-describedby="sweepHelp"><div class="marks"><span>−100</span><b>REFERENCE</b><span>+100</span></div></div><button id="zero">RESET</button></div>
 <div id="createMenu"><button id="openCreate">＋ Create</button></div><div class="indexRow"><div class="indexMode" id="atlasMode" role="group" aria-label="Browse by"><button>By use</button><button>By math</button></div><nav id="cats" aria-label="Filter categories"></nav></div></header>
-<div id="probe" hidden><div id="probeHeader"><strong id="probeTitle"></strong><div id="probeDesc"></div></div><div class="formula" id="probeMath"></div></div><div class="wrap"><aside><div id="language" role="group" aria-label="Language / 言語"><button lang="ja" data-lang="ja">日本語</button><button lang="en" data-lang="en">English</button></div><section class="source-panel"><h2>INPUT</h2><canvas id="inputPreview" width="192" height="192"></canvas><div id="inputName">Architecture · 192 × 192</div><div class="presets" id="presets"></div><label class="upload" id="drop" for="file">＋ Load image <input type="file" id="file" accept="image/*"></label></section><section hidden><h2>PARAMETERS</h2><div class="ctrl"><label for="sigma">σ / Gaussian <output id="sigmaVal">1.5</output></label><input type="range" id="sigma" min="0.5" max="6" step="0.5" value="1.5"></div><div class="ctrl"><label for="radius">r / morphology <output id="radiusVal">2</output></label><input type="range" id="radius" min="1" max="6" step="1" value="2"></div><div class="ctrl"><label for="gamma">γ / power <output id="gammaVal">2.2</output></label><input type="range" id="gamma" min="0.2" max="4" step="0.1" value="2.2"></div><div class="ctrl"><label for="threshold">t / threshold <output id="thresholdVal">0.50</output></label><input type="range" id="threshold" min="0.05" max="0.95" step="0.05" value="0.5"></div></section><section><h2>DISPLAY</h2><div class="seg" id="display"><button data-v="out" class="active"><span aria-hidden="true">g</span><span>Output</span></button><button data-v="diff"><span aria-hidden="true">Δ</span><span>Diff</span></button><button data-v="abs"><span aria-hidden="true">|Δ|</span><span>Abs</span></button></div><div class="meta" id="displayNote">Output · native response</div><div class="ctrl"><label for="size">Tile size <output id="sizeVal">124</output></label><input type="range" id="size" min="76" max="200" step="4" value="124"></div><div class="seg" id="color"><button data-v="gray" class="active">Gray</button><button data-v="rgb">RGB</button></div><div class="meta">RGB: channel-wise where supported; some operators use encoded luma.</div></section><section><h2>ABOUT</h2><div class="meta"><strong>Learning reference</strong><p>These are teaching examples. Names identify filter families or default settings. Coefficients, scaling and borders may differ from other implementations.</p><p>C is correlation with unit grid spacing. x points right and y down. Raw preserves the operator result, including any absolute value in its formula.</p><span id="sweepHelp">Sweep previews one change per tile. Reset restores your settings. Hover for the base formula and current value. Composition uses the original settings.</span><br>192² samples · replicated borders unless noted.<br>Click a specimen to inspect.<br>All processing stays on this device.</div></section></aside><main class="main"><div class="meta" id="mathHint" hidden></div><div class="bar"><span id="count">SPECIMENS</span><input id="search" type="search" placeholder="Search operators…" aria-label="Search operators"><span id="status" role="status"></span></div><div id="grid"></div><footer>DISCRETE KERNELS / EXPERIMENTAL 008</footer></main></div><dialog id="detail"><div class="dialoghead"><h3 id="dname" aria-live="polite"></h3><div id="detailNav"><button type="button" id="detailPrev" aria-keyshortcuts="ArrowLeft">← Previous</button><span id="detailPosition"></span><button type="button" id="detailNext" aria-keyshortcuts="ArrowRight">Next →</button></div><button id="close" aria-label="Close">×</button></div><div class="compare"><div><canvas id="din" width="192" height="192"></canvas><label>INPUT</label></div><div><canvas id="dout" width="192" height="192"></canvas><label id="dlabel">OUTPUT</label></div></div><div id="opFormula" class="formula" aria-label="Operator formula"></div><div id="sweepNote" hidden></div><div class="detailtext" id="desc"></div><div class="studyNote" id="detailStudy" hidden></div><div id="editor" hidden><div class="editor-title">PARAMETER STUDY</div><div id="editorRows"></div><p id="editor-note">Select a specimen or adjust its value. Changes are local to this operator; other parameters are held constant.</p></div><div class="dialogfoot"><button id="edit">Edit parameters</button><button id="editMatrix">Edit matrix</button><button id="backEdit" hidden>Back / cancel</button><button id="resetEdit" hidden>Use defaults</button><button id="applyEdit" hidden>Apply to specimen</button><button id="save">↓ Export PNG</button></div></dialog><dialog id="kernelLab"><div class="dialoghead"><h3>Create / Kernel Editor</h3><button id="closeLab" aria-label="Close">×</button></div>
-<div class="create-tabs"><button id="toComposition">Composition</button><button aria-current="true" disabled>Kernel Editor</button></div><div class="lab-layout"><div><h2>KERNEL</h2><div class="lab-tools"><select id="kernelPresetA" aria-label="Kernel A preset"></select><select id="kernelSizeA" aria-label="Kernel A size"><option>1</option><option>3</option><option>5</option><option>7</option><option>9</option></select><button id="normA">Σ = 1</button></div><div class="factorBar"><label><span>Common factor</span> 1 / <input type="number" id="divisorA" min="1" max="1000000" step="1" value="1"></label><span>×</span><span>Matrix below</span></div><div id="matrixA" class="matrix"></div><div class="factorHelp">Edit the numerators. The divisor stays fixed until you change it or normalize. Hover for the effective coefficient.</div>
+<div id="probe" hidden><div id="probeHeader"><strong id="probeTitle"></strong><div id="probeDesc"></div></div><div class="formula" id="probeMath"></div></div><div class="wrap"><aside><div id="language" role="group" aria-label="Language / 言語"><button lang="ja" data-lang="ja">日本語</button><button lang="en" data-lang="en">English</button></div><section class="source-panel"><h2>INPUT</h2><canvas id="inputPreview" width="192" height="192"></canvas><div id="inputName">Architecture · 192 × 192</div><div class="presets" id="presets"></div><label class="upload" id="drop" for="file">＋ Load image <input type="file" id="file" accept="image/*"></label></section><section hidden><h2>PARAMETERS</h2><div class="ctrl"><label for="sigma">σ / Gaussian <output id="sigmaVal">1.5</output></label><input type="range" id="sigma" min="0.5" max="6" step="0.5" value="1.5"></div><div class="ctrl"><label for="radius">r / morphology <output id="radiusVal">2</output></label><input type="range" id="radius" min="1" max="6" step="1" value="2"></div><div class="ctrl"><label for="gamma">γ / power <output id="gammaVal">2.2</output></label><input type="range" id="gamma" min="0.2" max="4" step="0.1" value="2.2"></div><div class="ctrl"><label for="threshold">t / threshold <output id="thresholdVal">0.50</output></label><input type="range" id="threshold" min="0.05" max="0.95" step="0.05" value="0.5"></div></section><section><h2>DISPLAY</h2><div class="seg" id="display"><button data-v="out" class="active"><span aria-hidden="true">g</span><span>Output</span></button><button data-v="diff"><span aria-hidden="true">Δ</span><span>Diff</span></button><button data-v="abs"><span aria-hidden="true">|Δ|</span><span>Abs</span></button></div><div class="meta" id="displayNote">Output · native response</div><div class="ctrl"><label for="size">Tile size <output id="sizeVal">124</output></label><input type="range" id="size" min="76" max="200" step="4" value="124"></div><div class="seg" id="color"><button data-v="gray" class="active">Gray</button><button data-v="rgb">RGB</button></div><div class="meta">RGB: channel-wise where supported; some operators use encoded luma.</div></section><section><h2>ABOUT</h2><div class="meta"><strong>Learning reference</strong><p>These are teaching examples. Names identify filter families or default settings. Coefficients, scaling and borders may differ from other implementations.</p><p>C is correlation with unit grid spacing. x points right and y down. Raw preserves the operator result, including any absolute value in its formula.</p><span id="sweepHelp">Sweep previews one change per tile. Reset restores your settings. Hover for the base formula and current value. Composition uses the original settings.</span><br>192² samples · replicated borders unless noted.<br>Click a specimen to inspect.<br>All processing stays on this device.</div></section></aside><main class="main"><div class="meta" id="mathHint" hidden></div><div class="bar"><span id="count">SPECIMENS</span><input id="search" type="search" placeholder="Search operators…" aria-label="Search operators"><span id="status" role="status"></span></div><div id="grid"></div><footer>DISCRETE KERNELS / EXPERIMENTAL 008</footer></main></div><dialog id="detail"><div class="dialoghead"><h3 id="dname" aria-live="polite"></h3><div id="detailNav"><button type="button" id="detailPrev" aria-keyshortcuts="ArrowLeft">← Previous</button><span id="detailPosition"></span><button type="button" id="detailNext" aria-keyshortcuts="ArrowRight">Next →</button></div><button id="close" aria-label="Close">×</button></div><div class="compare"><div><canvas id="din" width="192" height="192"></canvas><label>INPUT</label></div><div><canvas id="dout" width="192" height="192"></canvas><label id="dlabel">OUTPUT</label></div></div><div id="opFormula" class="formula" aria-label="Operator formula"></div><div id="sweepNote" hidden></div><div class="detailtext" id="desc"></div><div class="studyNote" id="detailStudy" hidden></div><div id="editor" hidden><div class="editor-title">PARAMETER STUDY</div><div id="editorRows"></div><p id="editor-note">Select a specimen or adjust its value. Changes are local to this operator; other parameters are held constant.</p></div><div class="dialogfoot"><button id="edit">Edit parameters</button><button id="editMatrix">Edit kernel</button><button id="backEdit" hidden>Back / cancel</button><button id="resetEdit" hidden>Use defaults</button><button id="applyEdit" hidden>Apply to specimen</button><button id="save">↓ Export PNG</button></div></dialog><dialog id="kernelLab"><div class="dialoghead"><h3>Create / Kernel Editor</h3><button id="closeLab" aria-label="Close">×</button></div>
+<div class="create-tabs"><button id="toComposition">Composition</button><button aria-current="true" disabled>Kernel Editor</button></div><div class="lab-layout"><div><h2>KERNEL</h2><div class="lab-tools"><select id="kernelPresetA" aria-label="Kernel A preset"></select><select id="kernelSizeA" aria-label="Kernel A size"><option>1</option><option>3</option><option>5</option><option>7</option><option>9</option></select><button id="normA">Σ = 1</button></div><div id="representation" class="seg" role="group" aria-label="Representation"><button id="useFunction" data-view="function">Function</button><button data-view="factor">Factored</button><button data-view="decimal">Decimals</button></div>
+<button hidden id="returnDraft">Discard matrix edits and regenerate</button>
+<div id="functionPanel" hidden><div class="genHead"><strong id="generatorName" class="tag"></strong><span id="generatedSize"></span></div><div id="generatorEquation"></div><div id="generatorNote" class="meta"></div><div id="functionParams"></div></div>
+<div id="matrixPanel"><div class="factorBar"><label><span>Common factor</span> 1 / <input type="number" id="divisorA" min="1" max="1000000" step="1" value="1"></label><span>×</span><span>Matrix below</span></div><div id="matrixA" class="matrix"></div><div class="factorHelp">Edit the numerators. The divisor stays fixed until you change it or normalize. Hover for the effective coefficient.</div>
+<div class="decimalHelp meta">Displayed values are rounded. Unedited coefficients retain full precision.</div></div>
+<div id="normalTools"><label><span>Normalize</span> <select id="normalMode"><option value="none">None</option><option value="sum">Sum</option><option value="l1">L1</option><option value="l2">L2</option><option value="peak">Peak</option></select></label><label><input type="checkbox" id="subtractMean"> <span>Zero DC</span></label><button id="normalApply">Apply to matrix</button></div><div id="normError" hidden>Cannot normalize: zero divisor or invalid weights.</div>
+<div class="meta">Saved as a fixed matrix at the current settings.</div>
 <div id="legacyKernelCombo"><h2 style="margin-top:24px">COMBINATION</h2><div class="lab-tools"><select id="combineMode" aria-label="Combination"><option value="single">A only</option><option value="sequence">B after A</option><option value="sum">A + B</option></select></div><div id="kernelB" hidden><div class="lab-tools"><select id="kernelPresetB" aria-label="Kernel B preset"></select><select id="kernelSizeB" aria-label="Kernel B size"><option>1</option><option>3</option><option>5</option><option>7</option><option>9</option></select><button id="normB">Σ = 1</button></div><div class="factorBar"><label><span>Common factor</span> 1 / <input type="number" id="divisorB" min="1" max="1000000" step="1" value="1"></label><span>×</span><span>Matrix below</span></div><div id="matrixB" class="matrix"></div><div class="factorHelp">Edit the numerators. The divisor stays fixed until you change it or normalize. Hover for the effective coefficient.</div></div></div>
 <div id="labFormula" class="formula"></div><div id="coeffFormula" class="formula"></div><div class="meta" id="matrixSource" hidden><b class="tag" id="matrixId"></b><div>Editing a copy of the reference coefficients. Sweep, absolute value and display normalization are excluded. Save under a new name.</div></div><div id="lab-status" role="status"></div><div id="lab-result"></div></div>
-<div><div class="compare"><div><canvas id="labIn" width="192" height="192"></canvas><label>INPUT</label></div><div><canvas id="labOut" width="192" height="192"></canvas><label>OUTPUT</label></div></div><div class="lab-tools"><select id="labView" aria-label="Response display"><option value="clip">Clipped</option><option value="signed">Signed · zero = gray</option><option value="abs">Absolute</option></select></div><h2>COEFFICIENT STUDY</h2><div id="coeffLabel" class="meta"></div><div id="coeffSweep" class="sweep"></div></div></div>
+<div><div class="compare"><div><canvas id="labIn" width="192" height="192"></canvas><label>INPUT</label></div><div><canvas id="labOut" width="192" height="192"></canvas><label>OUTPUT</label></div></div><div class="lab-tools"><select id="labView" aria-label="Response display"><option value="clip">Clipped</option><option value="signed">Signed · zero = gray</option><option value="abs">Absolute</option></select></div><div id="coefPanel"><h2>COEFFICIENT STUDY</h2><div id="coeffLabel" class="meta"></div><div id="coeffSweep" class="sweep"></div></div></div></div>
 <div class="lab-tools"><input id="customName" placeholder="Custom kernel name" maxlength="48"><button id="saveKernel">Add to atlas</button><button id="resetLab">Reset</button></div><div class="meta">Custom specimens are saved in this browser when storage is available. Raw linear correlation; clamp boundary sampling.</div></dialog><dialog id="composition"><div class="dialoghead"><h3>Create / Composition</h3><button id="closeComposition" aria-label="Close">×</button></div>
 <div class="create-tabs"><button aria-current="true" disabled>Composition</button><button id="toKernel">Kernel Editor</button></div>
 <div class="composition-layout"><div class="composition-controls"><h2>OPERATOR SEQUENCE</h2><div class="meta">Raw keeps intrinsic absolute values. Normalization uses one maximum absolute value across all channels and pixels.</div><div id="chain"></div><div id="chainFormula" class="formula"></div><div id="stageFormula" class="formula" hidden></div><div class="studyNote" id="stageStudy" hidden></div><div id="chainParams"></div>
@@ -347,6 +366,8 @@ html:lang(ja) #composition .chain-link select{width:66px}
 let locale='ja';
 try{if(localStorage.getItem('dk-language')==='en')locale='en'}catch{}
 const labels={
+"Edit kernel":"カーネルを編集","Function":"生成関数","Factored":"共通係数","Decimals":"実数行列","Discard matrix edits and regenerate":"行列の変更を破棄して再生成","Normalize":"正規化","None":"なし","Sum":"総和","Peak":"最大絶対値","Zero DC":"平均除去","Apply to matrix":"行列に適用","Cannot normalize: zero divisor or invalid weights.":"分母が0または係数が範囲外のため適用できません。","Sharpening a":"強調量 a","Sampling phase t":"標本化位相 t","Wavelength λ":"波長 λ","Orientation θ":"方向 θ","Aspect ratio γ":"縦横比 γ","Phase ψ":"位相 ψ","u, v are axes rotated by θ. Angles are in degrees.":"u、v は角度 θ で回転した座標です。角度の単位は度です。","t is the sampling offset in pixels along the preset axes.":"t は指定方向の標本位置のずれです。単位は画素です。","Radius is rounded up from 3σ.":"半径は3σを切り上げた整数です。","Gσ has unit sum. δ is the identity kernel.":"Gσ は総和1のガウスカーネル、δ は単位カーネルです。","Saved as a fixed matrix at the current settings.":"図鑑には現在の係数を固定行列として保存します。","Displayed values are rounded. Unedited coefficients retain full precision.":"表示値は丸めています。編集していない係数は元の精度を保ちます。","Representation":"表示方式","Generated":"生成関数",
+
  "Common factor":"共通係数","Matrix below":"下の行列",
  "Edit the numerators. The divisor stays fixed until you change it or normalize. Hover for the effective coefficient.":"マスでは分子を編集します。分母は直接変更するか、Σ = 1 で正規化するまで固定です。マスに重ねると実際の係数を確認できます。",
  "Invalid divisor or coefficient out of range.":"分母が無効か、係数が範囲を超えています。",
@@ -600,7 +621,7 @@ function localizeText(node){
  const el=node.parentElement;
  if(!el||el.closest("script,style,math,.tag,#dname,#desc,#language,textarea"))return;
  if(el.matches('option[value]:not([value=""])')) {
-  if(!el.matches('option[value="single"],option[value="sequence"],option[value="clip"],option[value="abs"],option[value="signed"]'))return;
+  if(!el.matches('option[value="single"],option[value="sequence"],option[value="clip"],option[value="abs"],option[value="signed"],#normalMode option'))return;
  }
  const raw=sourceText.get(node)??node.data,key=raw.trim();
  if(!key||!/[a-zA-Z]/.test(key))return;
@@ -1522,7 +1543,7 @@ function syncLabMatrix(side,refactor=true){
    if(inp.value.length>chars){chars=inp.value.length;fit()}
    const value=+inp.value/d;
    if(inp.value!==''&&Number.isFinite(value)&&Math.abs(value)<=10000){
-    lab[side][i]=value;inp.title=String(value);updateCoeffFormula(side,i,true);queueLab(false);
+    editedWeights(side);lab[side][i]=value;inp.title=String(value);updateCoeffFormula(side,i,true);queueLab(false);
    }
   };
   grid.append(inp);
@@ -1546,7 +1567,7 @@ function drawCoeffSweep(){
  if(i>=k.length)return;
  updateCoeffFormula(side,i,!!document.activeElement?.closest('#matrixA,#matrixB'));const grid=$('#coeffSweep');grid.replaceChildren();$('#coeffLabel').textContent='K'+'['+(Math.floor(i/n)-(n>>1))+','+(i%n-(n>>1))+'] · other coefficients fixed';
  const d=divisors[side];
- for(const top of (d===1?[-2,-1,-.5,0,.5,1,2]:[-3,-2,-1,0,1,2,3])){const v=top/d,b=document.createElement('button'),c=canvas(),tag=document.createElement('span');b.className='spec';tag.className='tag';tag.textContent='k = '+top+(d===1?'':'/'+d);b.append(c,tag);b.onclick=()=>{lab[side][i]=v;syncLabMatrix(side,false);renderLab(true)};grid.append(b);render(c,labShown(kernelChannels(coeffConfig(v))))}
+ for(const top of (d===1?[-2,-1,-.5,0,.5,1,2]:[-3,-2,-1,0,1,2,3])){const v=top/d,b=document.createElement('button'),c=canvas(),tag=document.createElement('span');b.className='spec';tag.className='tag';tag.textContent='k = '+top+(d===1?'':'/'+d);b.append(c,tag);b.onclick=()=>{editedWeights(side);lab[side][i]=v;syncLabMatrix(side,false);renderLab(true)};grid.append(b);render(c,labShown(kernelChannels(coeffConfig(v))))}
 }
 function queueLab(full){cancelAnimationFrame(labFrame);labFrame=requestAnimationFrame(()=>renderLab(full))}
 function renderLab(full=true){
@@ -1562,8 +1583,159 @@ function renderLab(full=true){
  $('#lab-status').textContent=n+' × '+n+' combined kernel · Σ = '+Number(k.reduce((a,b)=>a+b,0).toPrecision(6))+(lab.mode==='sequence'?' · Equivalent in the interior; clamp boundaries may differ.':'');
  const box=$('#lab-result');box.replaceChildren();
  if(lab.mode!=='single'){const title=document.createElement('h2');title.textContent='COMBINED COEFFICIENTS';const grid=document.createElement('div');grid.className='matrix';grid.style.gridTemplateColumns='repeat('+n+',minmax(34px,1fr))';for(const v of k){const s=document.createElement('span');s.className='coeff';s.textContent=Number(v.toPrecision(3));s.title=String(v);grid.append(s)}box.append(title,grid)}
- if(full)drawCoeffSweep();
+ if(full&&kernelView!=='function')drawCoeffSweep();
 }
+
+// The matrix in lab.a is always the effective filter. Opening a different
+// representation never rounds or regenerates it. Generators own a separate draft.
+let generator=null,kernelView='factor',matrixChanged=false,initialKernel=null;
+function generatorFor(op){
+ if(!op||op.cat==='CUSTOM')return null;
+ const id=op.id,ov=localOverrides.get(id)||{};
+ if(['gauss1','gauss4','gauss_σ','unsharp','highpass'].includes(id))
+  return {id,type:'gaussian',sigma:effective(op,'sigma',ov),amount:id==='unsharp'?1.5:1,norm:id.startsWith('gauss')?'sum':'none',dc:false};
+ if(op.cat==='INTERP')return {id,type:'phase',phase:.5,norm:'none',dc:false};
+ if(/^gab(or)?_/.test(id)){
+  const original=id.startsWith('gabor_');
+  return {id,type:'gabor',sigma:2,angle:original?effective(op,'angle',ov):+id.split('_').at(-1),
+   wavelength:4,aspect:original?Math.SQRT1_2:1,phase:id.includes('_sin_')?-90:0,norm:'l1',dc:true};
+ }
+ return null;
+}
+function normalizeWeights(k,norm,dc){
+ const mean=dc?k.reduce((a,b)=>a+b,0)/k.length:0;
+ const h=k.map(v=>v-mean);
+ let z=1;
+ if(norm==='sum')z=h.reduce((a,b)=>a+b,0);
+ if(norm==='l1')z=h.reduce((a,b)=>a+Math.abs(b),0);
+ if(norm==='l2')z=Math.hypot(...h);
+ if(norm==='peak')z=Math.max(...h.map(Math.abs));
+ if(Math.abs(z)<1e-10||!Number.isFinite(z))return null;
+ const out=h.map(v=>v/z);
+ return validKernel(out)?out:null;
+}
+function generateWeights(g){
+ let k;
+ if(g.type==='phase')k=phaseKernel(g.id,g.phase);
+ if(g.type==='gaussian'){
+  const r=Math.ceil(3*g.sigma),n=2*r+1;
+  k=Array.from({length:n*n},(_,i)=>Math.exp(-((i%n-r)**2+(Math.floor(i/n)-r)**2)/(2*g.sigma**2)));
+  if(!g.id.startsWith('gauss')){
+   const low=normalizeWeights(k,'sum',false);
+   k=low.map((v,i)=>(i===(low.length>>1)?(g.id==='unsharp'?1+g.amount:1):0)-g.amount*v);
+  }
+ }
+ if(g.type==='gabor'){
+  const t=g.angle*Math.PI/180;
+  k=Array.from({length:81},(_,i)=>{
+   const x=i%9-4,y=Math.floor(i/9)-4;
+   const u=x*Math.cos(t)+y*Math.sin(t),v=-x*Math.sin(t)+y*Math.cos(t);
+   return Math.exp(-(u*u+(g.aspect*v)**2)/(2*g.sigma**2))*Math.cos(2*Math.PI*u/g.wavelength+g.phase*Math.PI/180);
+  });
+ }
+ return normalizeWeights(k,g.norm,g.dc);
+}
+function preferredView(k,g){
+ if(g)return 'function';
+ const d=commonDivisor(k);
+ return k.every(v=>Number.isInteger(numerator(v,d)))?'factor':'decimal';
+}
+function editedWeights(side){
+ if(side==='a'&&generator){
+  matrixChanged=true;
+  $('#returnDraft').hidden=false;
+  $('#useFunction').disabled=true;
+ }
+}
+function showKernelView(view){
+ kernelView=view;
+ const fn=view==='function',factor=view==='factor';
+ for(const b of $('#representation').children){
+  b.classList.toggle('active',b.dataset.view===view);
+  b.setAttribute('aria-pressed',String(b.dataset.view===view));
+ }
+ $('#useFunction').disabled=!generator||matrixChanged;
+ $('#returnDraft').hidden=!matrixChanged;
+ $('#functionPanel').hidden=!fn;
+ $('#matrixPanel').hidden=fn;
+ $('#kernelSizeA').hidden=fn;$('#normA').hidden=fn;
+ $('#matrixPanel').classList.toggle('decimal',!factor);
+ $('#coefPanel').hidden=fn;$('#coeffFormula').hidden=fn;
+ $('#normalApply').hidden=fn;
+ $('#normalMode').value=fn?generator.norm:'none';$('#subtractMean').checked=fn&&generator.dc;
+ $('#normError').hidden=true;
+ if(fn)drawGenerator();
+ else{
+  divisors.a=factor?commonDivisor(lab.a):1;
+  syncLabMatrix('a',false);
+ }
+}
+function loadRepresentation(op){
+ generator=generatorFor(op);matrixChanged=false;
+ initialKernel={op,k:lab.a.slice()};
+ activeCoeff={side:'a',index:lab.a.length>>1};
+ showKernelView(preferredView(lab.a,generator));
+}
+function commitGenerator(next){
+ const k=generateWeights(next);
+ $('#normError').hidden=!!k;
+ if(!k)return false;
+ generator=next;lab.a=k;activeCoeff={side:'a',index:k.length>>1};
+ $('#generatedSize').textContent=Math.sqrt(k.length)+' × '+Math.sqrt(k.length);
+ queueLab(true);return true;
+}
+function drawGenerator(){
+ const g=generator,params=$('#functionParams');
+ params.replaceChildren();
+ $('#generatedSize').textContent=Math.sqrt(lab.a.length)+' × '+Math.sqrt(lab.a.length);
+ $('#generatorName').textContent=g.id;
+ const expr=g.type==='gabor'?'H = exp(−(u² + γ²v²)/(2σ²)) cos(2πu/λ + ψ)':g.type==='phase'?'g(x) = Σᵤ Kₜ(u) f(x + u)':g.id==='unsharp'?'K = δ + a(δ − Gσ)':g.id==='highpass'?'K = δ − Gσ':'H = exp(−(x² + y²)/(2σ²))';
+ $('#generatorEquation').textContent=expr;
+ $('#generatorNote').textContent=g.type==='gabor'?'u, v are axes rotated by θ. Angles are in degrees.':g.type==='phase'?'t is the sampling offset in pixels along the preset axes.':g.id.startsWith('gauss')?'Radius is rounded up from 3σ.':'Gσ has unit sum. δ is the identity kernel.';
+ function slider(key,label,min,max,step){
+  const row=document.createElement('div'),title=document.createElement('label'),out=document.createElement('output'),input=document.createElement('input');
+  row.className='ctrl';title.textContent=label;title.htmlFor=input.id='gen-'+key;
+  input.type='range';input.min=min;input.max=max;input.step=step;input.value=g[key];
+  out.value=fmt(g[key]);title.append(out);row.append(title,input);params.append(row);
+  input.oninput=()=>{
+   if(commitGenerator({...generator,[key]:Number(input.value)}))out.value=fmt(generator[key]);
+   else input.value=generator[key];
+  };
+ }
+ if(g.type!=='phase')slider('sigma','σ / Gaussian',.5,6,.1);
+ if(g.id==='unsharp')slider('amount','Sharpening a',0,4,.05);
+ if(g.type==='phase')slider('phase','Sampling phase t',0,1,.01);
+ if(g.type==='gabor'){
+  slider('wavelength','Wavelength λ',2.1,16,.1);slider('angle','Orientation θ',0,360,1);
+  slider('aspect','Aspect ratio γ',.1,2,.001);slider('phase','Phase ψ',-180,180,1);
+ }
+}
+for(const b of $('#representation').children)b.onclick=()=>{
+ if(b.dataset.view===kernelView)return;
+ showKernelView(b.dataset.view);renderLab();
+};
+$('#returnDraft').onclick=()=>{
+ const k=generateWeights(generator);
+ if(!k)return;
+ lab.a=k;matrixChanged=false;activeCoeff={side:'a',index:k.length>>1};
+ showKernelView('function');renderLab();
+};
+function applyWeightOptions(){
+ const norm=$('#normalMode').value,dc=$('#subtractMean').checked;
+ if(kernelView==='function'){
+  if(!commitGenerator({...generator,norm,dc})){
+   $('#normalMode').value=generator.norm;$('#subtractMean').checked=generator.dc;
+  }
+  return;
+ }
+ const k=normalizeWeights(lab.a,norm,dc);
+ $('#normError').hidden=!!k;
+ if(!k||(!dc&&norm==='none'))return;
+ lab.a=k;editedWeights('a');showKernelView(kernelView);renderLab();
+}
+$('#normalApply').onclick=applyWeightOptions;
+$('#normalMode').onchange=$('#subtractMean').onchange=()=>{if(kernelView==='function')applyWeightOptions()};
+
 function openKernelLab(op=null){
  if(!source)return;
  const matrix=op?editableMatrix(op):null;
@@ -1573,7 +1745,7 @@ function openKernelLab(op=null){
  $('#matrixId').textContent=op?.id||'';
  lab=op?.kernelConfig?{a:op.kernelConfig.a.slice(),b:op.kernelConfig.b.slice(),mode:op.kernelConfig.mode}:{a:matrix||kernelPresets.identity.slice(),b:kernelPresets.gaussian3.slice(),mode:'single'};
  activeCoeff={side:'a',index:lab.a.length>>1};$('#combineMode').value=lab.mode;$('#kernelB').hidden=lab.mode==='single';$('#customName').value='';
- syncLabMatrix('a');syncLabMatrix('b');if($('#detail').open)$('#detail').close();$('#kernelLab').showModal();renderLab();
+ loadRepresentation(op);syncLabMatrix('b');if($('#detail').open)$('#detail').close();$('#kernelLab').showModal();renderLab();
  if(op&&/^(sobel|prewitt|scharr|laplacian)/.test(op.id))$('#lab-status').textContent+=' · Editing raw linear kernel; original specimen takes absolute response.';
 }
 for(const side of ['a','b']){
@@ -1586,17 +1758,33 @@ for(const side of ['a','b']){
   }
   const opt=document.createElement('option');opt.value=id;opt.textContent=id;groups.get(group).append(opt);
  }
- select.onchange=()=>{if(select.value){lab[side]=kernelPresets[select.value].slice();activeCoeff={side,index:lab[side].length>>1};syncLabMatrix(side);renderLab();select.value=''}};
+ if(side==='a'){
+  const group=document.createElement('optgroup');group.label='Generated';
+  for(const id of ['gauss1','gauss_σ','gauss4','gabor_0','gabor_45','gabor_90','unsharp','highpass']){
+   const opt=document.createElement('option');opt.value=id;opt.textContent=id;group.append(opt);
+  }
+  select.prepend(group);select.prepend(blank);
+ }
+ select.onchange=()=>{
+  if(!select.value)return;
+  const op=ops.find(o=>o.id===select.value&&o.cat!=='CUSTOM');
+  lab[side]=kernelPresets[select.value]?.slice()||editableMatrix(op);
+  activeCoeff={side,index:lab[side].length>>1};
+  if(side==='a'){
+   loadRepresentation(op);$('#matrixId').textContent=select.value;
+  }else syncLabMatrix(side);
+  renderLab();select.value='';
+ };
  const den=$('#divisor'+upper);
  den.onchange=()=>{
   if(!setDivisor(side,Number(den.value))){
    den.value=divisors[side];$('#lab-status').textContent='Invalid divisor or coefficient out of range.';return;
   }
-  syncLabMatrix(side,false);renderLab();
+  editedWeights(side);syncLabMatrix(side,false);renderLab();
  };
  den.onkeydown=e=>{if(e.key==='Enter')den.blur()};
- $('#kernelSize'+upper).onchange=e=>{lab[side]=resizeKernel(lab[side],+e.target.value);activeCoeff={side,index:lab[side].length>>1};syncLabMatrix(side,false);renderLab()};
- $('#norm'+upper).onclick=()=>{const s=lab[side].reduce((a,b)=>a+b,0);if(Math.abs(s)<1e-9){$('#lab-status').textContent='Cannot normalize a zero-sum kernel.';return}const k=lab[side].map(v=>v/s);if(!validKernel(k)){ $('#lab-status').textContent='Normalized coefficients exceed the permitted range.';return }lab[side]=k;syncLabMatrix(side);renderLab()};
+ $('#kernelSize'+upper).onchange=e=>{editedWeights(side);lab[side]=resizeKernel(lab[side],+e.target.value);activeCoeff={side,index:lab[side].length>>1};syncLabMatrix(side,false);renderLab()};
+ $('#norm'+upper).onclick=()=>{const s=lab[side].reduce((a,b)=>a+b,0);if(Math.abs(s)<1e-9){$('#lab-status').textContent='Cannot normalize a zero-sum kernel.';return}const k=lab[side].map(v=>v/s);if(!validKernel(k)){ $('#lab-status').textContent='Normalized coefficients exceed the permitted range.';return }lab[side]=k;editedWeights(side);syncLabMatrix(side,side!=='a'||kernelView==='factor');renderLab()};
 }
 $('#combineMode').onchange=e=>{lab.mode=e.target.value;$('#kernelB').hidden=lab.mode==='single';if(lab.mode==='single'&&activeCoeff.side==='b')activeCoeff={side:'a',index:lab.a.length>>1};renderLab()};
 $('#labView').onchange=()=>renderLab();
@@ -1604,7 +1792,11 @@ $('#labView').onchange=()=>renderLab();
 
 $('#closeLab').onclick=()=>$('#kernelLab').close();
 $('#kernelLab').addEventListener('close',()=>{cancelAnimationFrame(labFrame);if(labFromDetail&&selected){labFromDetail=false;openDetail(selected)}});
-$('#resetLab').onclick=()=>{lab={a:(labFromDetail&&editableMatrix(selected))||kernelPresets.identity.slice(),b:kernelPresets.gaussian3.slice(),mode:'single'};activeCoeff={side:'a',index:lab.a.length>>1};$('#combineMode').value='single';$('#kernelB').hidden=true;syncLabMatrix('a');syncLabMatrix('b');renderLab()};
+$('#resetLab').onclick=()=>{
+ lab={a:initialKernel.k.slice(),b:kernelPresets.gaussian3.slice(),mode:'single'};
+ $('#combineMode').value='single';$('#kernelB').hidden=true;
+ loadRepresentation(initialKernel.op);syncLabMatrix('b');renderLab();
+};
 $('#saveKernel').onclick=()=>{
  const id=$('#customName').value.trim();if(!id||ops.some(o=>o.id===id)){ $('#lab-status').textContent='Choose a unique specimen name.';return }
  if(!validConfig(lab)||ops.filter(o=>o.kernelConfig).length>=100){$('#lab-status').textContent='Invalid kernel or custom specimen limit reached.';return}
