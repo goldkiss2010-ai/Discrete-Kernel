@@ -169,7 +169,18 @@ input[type=range]:hover::-moz-range-thumb,input[type=range]:focus-visible::-moz-
  #createMenu{justify-content:flex-start}
  h1{font-size:clamp(18px,6vw,23px);overflow-wrap:anywhere}
 }
-</style></head><body><header><div><h1>Discrete Kernels</h1><div class="sub">IMAGE OPERATOR ATLAS</div></div><div><div id="createMenu"><button id="openCreate">Create</button></div><nav id="cats" aria-label="Filter categories"></nav></div></header><div class="wrap"><aside><section><h2>INPUT</h2><canvas id="inputPreview" width="192" height="192"></canvas><div id="inputName">Architecture · 192 × 192</div><div class="presets" id="presets"></div><label class="upload" id="drop" for="file">＋ Load image <input type="file" id="file" accept="image/*"></label></section><section><h2>PARAMETERS</h2><div class="ctrl"><label for="sigma">σ / Gaussian <output id="sigmaVal">1.5</output></label><input type="range" id="sigma" min="0.5" max="6" step="0.5" value="1.5"></div><div class="ctrl"><label for="radius">r / morphology <output id="radiusVal">2</output></label><input type="range" id="radius" min="1" max="6" step="1" value="2"></div><div class="ctrl"><label for="gamma">γ / power <output id="gammaVal">2.2</output></label><input type="range" id="gamma" min="0.2" max="4" step="0.1" value="2.2"></div><div class="ctrl"><label for="threshold">t / threshold <output id="thresholdVal">0.50</output></label><input type="range" id="threshold" min="0.05" max="0.95" step="0.05" value="0.5"></div></section><section><h2>DISPLAY</h2><div class="seg" id="display"><button data-v="out" class="active">Output</button><button data-v="diff">Δ Diff</button><button data-v="abs">|Δ| Abs</button></div><div class="meta" id="displayNote">Output · native response</div><div class="ctrl"><label for="size">Tile size <output id="sizeVal">112</output></label><input type="range" id="size" min="76" max="200" step="4" value="112"></div><div class="seg" id="color"><button data-v="gray" class="active">Gray</button><button data-v="rgb">RGB</button></div><div class="meta">RGB: channel-wise where supported; structural filters use luminance.</div></section><section><h2>ABOUT</h2><div class="meta">Browser-native image operators.<br>192² samples · clamp boundaries.<br>Click a specimen to inspect.<br>All processing stays on this device.</div></section></aside><main class="main"><div class="bar"><span id="count">SPECIMENS</span><input id="search" type="search" placeholder="Search operators…" aria-label="Search operators"><span id="status" role="status"></span></div><div id="grid"></div><footer>DISCRETE KERNELS / EXPERIMENTAL 006</footer></main></div><dialog id="detail"><div class="dialoghead"><h3 id="dname"></h3><button id="close" aria-label="Close">×</button></div><div class="compare"><div><canvas id="din" width="192" height="192"></canvas><label>INPUT</label></div><div><canvas id="dout" width="192" height="192"></canvas><label id="dlabel">OUTPUT</label></div></div><div id="opFormula" class="formula" aria-label="Operator formula"></div><div class="detailtext" id="desc"></div><div id="editor" hidden><div class="editor-title">PARAMETER STUDY</div><div id="editorRows"></div><p id="editor-note">Select a specimen or adjust its value. Changes are local to this operator; other parameters are held constant.</p></div><div class="dialogfoot"><button id="edit">Edit parameters</button><button id="backEdit" hidden>Back / cancel</button><button id="resetEdit" hidden>Use defaults</button><button id="applyEdit" hidden>Apply to specimen</button><button id="save">↓ Export PNG</button></div></dialog><dialog id="kernelLab"><div class="dialoghead"><h3>Create / Kernel Editor</h3><button id="closeLab" aria-label="Close">×</button></div>
+
+.chain-link{display:flex;flex-direction:column;align-items:center;gap:6px;flex:0 0 66px;padding-top:35px}
+.chain-link .link-arrow{font-size:17px;color:#999;line-height:1}
+#composition .chain-link select{width:66px;padding:5px 3px;border:1px solid #444;border-radius:0;background:#181818;color:#ddd;font:11px var(--mono);cursor:pointer}
+#composition .chain-link select:focus-visible{outline:1px solid var(--accent);outline-offset:2px}
+#composition .chain-link select[data-mode=raw]{color:#aaa;border-color:#333}
+#composition .chain-link select[data-mode=clip],#composition .chain-link select[data-mode=norm]{color:#e6e6e6;border-color:#777}
+#composition .chain-link .link-end{color:#888;font-size:9px;letter-spacing:.03em}
+#compositionRange{font-size:11px;line-height:1.6;color:#bbb;margin:10px 0;overflow-wrap:anywhere}
+#compositionWarning{font-size:11px;line-height:1.6;color:#ddd;border-left:2px solid #999;padding-left:8px;margin-top:8px}
+#compositionWarning[hidden]{display:none}
+</style></head><body><header><div><h1>Discrete Kernels</h1><div class="sub">IMAGE OPERATOR ATLAS</div></div><div><div id="createMenu"><button id="openCreate">Create</button></div><nav id="cats" aria-label="Filter categories"></nav></div></header><div class="wrap"><aside><section><h2>INPUT</h2><canvas id="inputPreview" width="192" height="192"></canvas><div id="inputName">Architecture · 192 × 192</div><div class="presets" id="presets"></div><label class="upload" id="drop" for="file">＋ Load image <input type="file" id="file" accept="image/*"></label></section><section><h2>PARAMETERS</h2><div class="ctrl"><label for="sigma">σ / Gaussian <output id="sigmaVal">1.5</output></label><input type="range" id="sigma" min="0.5" max="6" step="0.5" value="1.5"></div><div class="ctrl"><label for="radius">r / morphology <output id="radiusVal">2</output></label><input type="range" id="radius" min="1" max="6" step="1" value="2"></div><div class="ctrl"><label for="gamma">γ / power <output id="gammaVal">2.2</output></label><input type="range" id="gamma" min="0.2" max="4" step="0.1" value="2.2"></div><div class="ctrl"><label for="threshold">t / threshold <output id="thresholdVal">0.50</output></label><input type="range" id="threshold" min="0.05" max="0.95" step="0.05" value="0.5"></div></section><section><h2>DISPLAY</h2><div class="seg" id="display"><button data-v="out" class="active">Output</button><button data-v="diff">Δ Diff</button><button data-v="abs">|Δ| Abs</button></div><div class="meta" id="displayNote">Output · native response</div><div class="ctrl"><label for="size">Tile size <output id="sizeVal">112</output></label><input type="range" id="size" min="76" max="200" step="4" value="112"></div><div class="seg" id="color"><button data-v="gray" class="active">Gray</button><button data-v="rgb">RGB</button></div><div class="meta">RGB: channel-wise where supported; structural filters use luminance.</div></section><section><h2>ABOUT</h2><div class="meta">Browser-native image operators.<br>192² samples · clamp boundaries.<br>Click a specimen to inspect.<br>All processing stays on this device.</div></section></aside><main class="main"><div class="bar"><span id="count">SPECIMENS</span><input id="search" type="search" placeholder="Search operators…" aria-label="Search operators"><span id="status" role="status"></span></div><div id="grid"></div><footer>DISCRETE KERNELS / EXPERIMENTAL 007</footer></main></div><dialog id="detail"><div class="dialoghead"><h3 id="dname"></h3><button id="close" aria-label="Close">×</button></div><div class="compare"><div><canvas id="din" width="192" height="192"></canvas><label>INPUT</label></div><div><canvas id="dout" width="192" height="192"></canvas><label id="dlabel">OUTPUT</label></div></div><div id="opFormula" class="formula" aria-label="Operator formula"></div><div class="detailtext" id="desc"></div><div id="editor" hidden><div class="editor-title">PARAMETER STUDY</div><div id="editorRows"></div><p id="editor-note">Select a specimen or adjust its value. Changes are local to this operator; other parameters are held constant.</p></div><div class="dialogfoot"><button id="edit">Edit parameters</button><button id="backEdit" hidden>Back / cancel</button><button id="resetEdit" hidden>Use defaults</button><button id="applyEdit" hidden>Apply to specimen</button><button id="save">↓ Export PNG</button></div></dialog><dialog id="kernelLab"><div class="dialoghead"><h3>Create / Kernel Editor</h3><button id="closeLab" aria-label="Close">×</button></div>
 <div class="create-tabs"><button id="toComposition">Composition</button><button aria-current="true" disabled>Kernel Editor</button></div><div class="lab-layout"><div><h2>KERNEL</h2><div class="lab-tools"><select id="kernelPresetA" aria-label="Kernel A preset"></select><select id="kernelSizeA" aria-label="Kernel A size"><option>1</option><option>3</option><option>5</option><option>7</option><option>9</option></select><button id="normA">Σ = 1</button></div><div id="matrixA" class="matrix"></div>
 <div id="legacyKernelCombo"><h2 style="margin-top:24px">COMBINATION</h2><div class="lab-tools"><select id="combineMode" aria-label="Combination"><option value="single">A only</option><option value="sequence">B after A</option><option value="sum">A + B</option></select></div><div id="kernelB" hidden><div class="lab-tools"><select id="kernelPresetB" aria-label="Kernel B preset"></select><select id="kernelSizeB" aria-label="Kernel B size"><option>1</option><option>3</option><option>5</option><option>7</option><option>9</option></select><button id="normB">Σ = 1</button></div><div id="matrixB" class="matrix"></div></div></div>
 <div id="labFormula" class="formula"></div><div id="coeffFormula" class="formula"></div><div id="lab-status" role="status"></div><div id="lab-result"></div></div>
@@ -177,13 +188,13 @@ input[type=range]:hover::-moz-range-thumb,input[type=range]:focus-visible::-moz-
 <div class="lab-tools"><input id="customName" placeholder="Custom kernel name" maxlength="48"><button id="saveKernel">Add to atlas</button><button id="resetLab">Reset</button></div><div class="meta">Custom specimens are saved in this browser when storage is available. Raw linear correlation; clamp boundary sampling.</div></dialog><dialog id="composition"><div class="dialoghead"><h3>Create / Composition</h3><button id="closeComposition" aria-label="Close">×</button></div>
 <div class="create-tabs"><button aria-current="true" disabled>Composition</button><button id="toKernel">Kernel Editor</button></div>
 <div class="composition-layout"><div class="composition-controls"><h2>OPERATOR SEQUENCE</h2><div id="chain"></div><div id="chainFormula" class="formula"></div><div id="stageFormula" class="formula" hidden></div><div id="chainParams"></div>
-<div class="meta">Choose an operator below to append it. Drag stages or use arrows to reorder. Each stage uses the preceding displayed-range output: peak-normalized when specified, then clipped to [0,1]. RGB operations use channels where supported; a grayscale stage reduces subsequent input to grayscale.</div>
+<div class="meta">Choose an operator below to append it. Drag stages or use arrows to reorder. Transfer after each operator: raw = unchanged, clip = clamp to [0,1], norm = divide by the shared maximum absolute value (sign preserved). The final transfer determines the saved operator output. Image display is clipped independently. RGB stages use channels where supported; a grayscale stage reduces subsequent input to grayscale.</div>
 <h2 style="margin-top:24px">AVAILABLE OPERATORS</h2><div id="pickerCats"></div><div id="pickerGrid"></div>
 <div class="lab-tools"><input id="compositionName" maxlength="48" placeholder="New operator name"><button id="saveComposition">Add to atlas</button><button id="clearComposition">Clear</button></div><div id="compositionStatus" role="status"></div></div>
 <div class="composition-preview"><h2>PREVIEW</h2><div class="seg" id="compositionView" aria-label="Preview display"><button class="active" data-v="out" aria-pressed="true">Output</button><button data-v="diff" aria-pressed="false">Δ Diff</button><button data-v="abs" aria-pressed="false">|Δ| Abs</button></div>
 <div class="composition-preview-body"><div><canvas class="preview-image" id="compositionOut" width="192" height="192" aria-label="Final composition output"></canvas><div class="preview-caption"><span id="compositionOutLabel">OUTPUT</span><span id="compositionStageCount">0 stages</span></div></div>
 <div class="preview-input"><canvas class="preview-image" id="compositionIn" width="192" height="192" aria-label="Original input"></canvas><div class="preview-caption">INPUT</div></div></div>
-<div id="compositionPreviewInfo" class="meta">Identity · no stages</div></div></div></dialog><script>
+<div id="compositionPreviewInfo" class="meta">Identity · no stages</div><div id="compositionRange" aria-live="off"></div><div id="compositionWarning" role="status" hidden></div></div></div></dialog><script>
 'use strict';
 const N=192,L=N*N, $=s=>document.querySelector(s), clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), ix=(x,y)=>clamp(y,0,N-1)*N+clamp(x,0,N-1), arr=()=>new Float32Array(L), map=(a,f)=>Float32Array.from(a,f), combine=(a,b,f)=>map(a,(v,i)=>f(v,b[i])), p={sigma:1.5,radius:2,gamma:2.2,threshold:.5};
 let mode='gray', display='out',cat='ALL',activePreset='architecture', source=null, sourceName='', outputs=new Map(), current=null, timer=0, selected=null;
@@ -606,9 +617,9 @@ $('#saveKernel').onclick=()=>{
  const op=makeCustom(id,lab);const saved=saveCustom();outputs.set(id,calculate(op));makeGrid();$('#lab-status').textContent=saved?'Added and saved: '+id:'Added for this session; browser storage unavailable.';
 };
 
-function snapshotStage(op){return {id:op.id,values:Object.fromEntries(Object.keys(paramsFor(op)).map(k=>[k,effective(op,k,localOverrides.get(op.id)||{})]))}}
+function snapshotStage(op){return {id:op.id,post:'raw',values:Object.fromEntries(Object.keys(paramsFor(op)).map(k=>[k,effective(op,k,localOverrides.get(op.id)||{})]))}}
 function validStage(s){
- const op=s&&ops.find(o=>o.id===s.id&&!o.chainConfig);if(!op||!s.values||typeof s.values!=='object')return false;
+ const op=s&&ops.find(o=>o.id===s.id&&!o.chainConfig);if(!op||!s.values||typeof s.values!=='object'||!['raw','clip','norm','legacy'].includes(s.post??'legacy'))return false;
  return Object.entries(paramsFor(op)).every(([k,v])=>typeof s.values[k]==='number'&&Number.isFinite(s.values[k])&&s.values[k]>=v.min&&s.values[k]<=v.max);
 }
 function stageInput(ch,op){
@@ -623,20 +634,40 @@ function evaluateStage(ch,stage){
   if(fixed)out=inp.map(a=>fixed.run(a,stage.values));
   else{for(const k of op.params)p[k]=stage.values[k];out=inp.map(op.fn)}
  }finally{Object.assign(p,saved)}
- return out.map(a=>{let peak=0;if(op.view==='peak')for(const v of a)peak=Math.max(peak,v);return map(a,v=>clamp(peak>0?v/peak:v))});
+
+ return out;
 }
-function runChain(stages,input){const list=[input];for(const s of stages)list.push(evaluateStage(list.at(-1),s));return list}
+function transferStage(out,post,op){
+ if(post==='raw')return out;
+ if(post==='clip')return out.map(a=>map(a,v=>clamp(v)));
+ if(post==='norm'){
+  let peak=0;for(const a of out)for(const v of a){if(!Number.isFinite(v))return out;peak=Math.max(peak,Math.abs(v))}
+  return peak>0?out.map(a=>map(a,v=>v/peak)):out;
+ }
+ if(post==='legacy'||post==null)return out.map(a=>{let peak=0;if(op.view==='peak')for(const v of a)peak=Math.max(peak,v);return map(a,v=>clamp(peak>0?v/peak:v))});
+ throw Error('Unknown transfer mode: '+post);
+}
+function runChain(stages,input){
+ const list=[input];
+ for(const s of stages){const op=ops.find(o=>o.id===s.id&&!o.chainConfig),raw=evaluateStage(list.at(-1),s);list.push(transferStage(raw,s.post,op))}
+ return list;
+}
+function rangeStats(ch){
+ let min=Infinity,max=-Infinity,invalid=0,finite=0;
+ for(const a of ch)for(const v of a){if(Number.isFinite(v)){min=Math.min(min,v);max=Math.max(max,v);finite++}else invalid++}
+ return {min,max,invalid,finite};
+}
 function makeComposition(id,stages){
- const config=stages.map(s=>({id:s.id,values:{...s.values}}));
- const op={id,cat:'CUSTOM',kind:'channel',view:'native',params:[],chainConfig:config,desc:'Sequential composition: '+config.map(s=>s.id).join(' → ')+'; stage outputs clipped.',fn:a=>runChain(config,[a]).at(-1)[0]};ops.push(op);return op;
+ const config=stages.map(s=>({id:s.id,post:s.post??'legacy',values:{...s.values}}));
+ const op={id,cat:'CUSTOM',kind:'channel',view:'native',params:[],chainConfig:config,desc:'Sequential composition: '+config.map(s=>s.id).join(' → ')+'; explicit transfer modes: '+config.map(s=>s.post).join(' → ')+'.',fn:a=>runChain(config,[a]).at(-1)[0]};ops.push(op);return op;
 }
 function readCompositions(){try{const items=JSON.parse(localStorage.getItem('discrete-kernels-chains-v1')||'[]');if(Array.isArray(items))for(const item of items.slice(0,100))if(typeof item.id==='string'&&item.id.length<=48&&!ops.some(o=>o.id===item.id)&&Array.isArray(item.stages)&&item.stages.length>0&&item.stages.length<=12&&item.stages.every(validStage))makeComposition(item.id,item.stages)}catch(e){}}
 function saveCompositions(){try{localStorage.setItem('discrete-kernels-chains-v1',JSON.stringify(ops.filter(o=>o.chainConfig).map(o=>({id:o.id,stages:o.chainConfig}))));return true}catch(e){return false}}
 let stages=[],stageIndex=-1,pickerCat='ALL',chainFrame=0,dragIndex=-1;
 function showChainMath(el,steps){
  if(!steps.length){displayMath(el,eqM(G,F),'Select an operator to begin.');return}
- const expr=[];for(let i=steps.length;i>0;i--){if(expr.length)expr.push(mo('∘'));expr.push(subm(mi('P'),mn(i)))}
- displayMath(el,eqM(G,mr(par(...expr),par(F))),steps.map((s,i)=>'P'+(i+1)+' = '+s.id).join(' · ')+' · P includes stage output mapping.');
+ const expr=[];for(let i=steps.length;i>0;i--){if(expr.length)expr.push(mo('∘'));expr.push(subm(mi('φ'),mn(i)),mo('∘'),subm(mi('T'),mn(i)))}
+ displayMath(el,eqM(G,mr(par(...expr),par(F))),steps.map((s,i)=>'T'+(i+1)+' = '+s.id+'; φ'+(i+1)+' = '+(s.post??'legacy')).join(' · ')+' · raw: identity; clip: clamp to [0,1]; norm: divide by maximum absolute value across channels; legacy: original per-operator display mapping.');
 }
 function buildPicker(){
  const cats=$('#pickerCats');cats.replaceChildren();
@@ -666,7 +697,19 @@ function buildChain(){
   wrap.append(d);
  }
  item('input',-1);
- stages.forEach((s,i)=>{const arrow=document.createElement('span');arrow.className='chain-arrow';arrow.textContent='→';wrap.append(arrow);item(s.id,i)});
+ if(stages.length){const arrow=document.createElement('span');arrow.className='chain-arrow';arrow.textContent='→';wrap.append(arrow)}
+ stages.forEach((s,i)=>{
+  item(s.id,i);
+  const link=document.createElement('div');link.className='chain-link';
+  const arrow=document.createElement('span');arrow.className='link-arrow';arrow.textContent='→';
+  const select=document.createElement('select');select.setAttribute('aria-label','Transfer after '+s.id+' (stage '+(i+1)+')');
+  const modes=[['raw','Unchanged raw values'],['clip','Clamp to [0,1]'],['norm','Divide by maximum absolute value across channels']];
+  if(s.post==='legacy')modes.push(['legacy','Original saved behavior']);
+  for(const [value,title] of modes){const opt=document.createElement('option');opt.value=value;opt.textContent=value;opt.title=title;select.append(opt)}
+  select.value=s.post??'raw';select.dataset.mode=select.value;select.title=modes.find(m=>m[0]===select.value)?.[1]||'Transfer mode';
+  select.onchange=()=>{s.post=select.value;select.dataset.mode=select.value;select.title=modes.find(m=>m[0]===select.value)?.[1]||'Transfer mode';showChainMath($('#chainFormula'),stages);cancelAnimationFrame(chainFrame);chainFrame=requestAnimationFrame(updateChainPreviews)};
+  link.append(arrow,select);if(i===stages.length-1){const end=document.createElement('span');end.className='link-end';end.textContent='OUTPUT';link.append(end)}wrap.append(link);
+ });
  const plus=document.createElement('button');plus.textContent='＋';plus.className='chain-arrow';plus.style.padding='12px';plus.onclick=()=>$('#pickerCats').scrollIntoView({block:'nearest'});wrap.append(plus);
  showChainMath($('#chainFormula'),stages);
  const controls=$('#chainParams'),formula=$('#stageFormula');controls.replaceChildren();formula.hidden=stageIndex<0;
@@ -687,12 +730,16 @@ function compositionDifference(input,output,view){
 }
 function drawCompositionOutput(){
  if(!compositionPreviewCache||!$('#composition').open)return;
- const {input,output}=compositionPreviewCache;
+ const {input,output,ranges}=compositionPreviewCache;
  render($('#compositionIn'),input);
  render($('#compositionOut'),compositionDifference(input,output,compositionView));
  $('#compositionOutLabel').textContent={out:'OUTPUT',diff:'SIGNED DIFFERENCE',abs:'ABS DIFFERENCE'}[compositionView];
  $('#compositionStageCount').textContent=stages.length+' '+(stages.length===1?'stage':'stages');
- $('#compositionPreviewInfo').textContent=(stages.length?stages.map(s=>s.id).join(' → '):'Identity · no stages')+(compositionView==='diff'?' · zero = middle gray':compositionView==='abs'?' · zero = black':'');
+ $('#compositionPreviewInfo').textContent=(stages.length?stages.map(s=>s.id+' ['+(s.post??'legacy')+']').join(' → '):'Identity · no stages')+(compositionView==='diff'?' · display difference; zero = middle gray':compositionView==='abs'?' · display difference; zero = black':'');
+ const stats=rangeStats(output),num=x=>Number(x.toPrecision(6)).toString();
+ $('#compositionRange').textContent='Output samples · '+(stats.finite?'min '+num(stats.min)+' / max '+num(stats.max):'no finite samples')+(stats.invalid?' / non-finite '+stats.invalid:'');
+ const bad=ranges.map((s,i)=>s.invalid?stages[i-1].id+' ('+s.invalid+')':null).filter(Boolean);
+ const warning=$('#compositionWarning');warning.hidden=!bad.length;warning.textContent=bad.length?'Non-finite samples in '+bad.join(', ')+'. Operator domain or overflow; preview cannot represent NaN/∞. Raw values are not silently replaced.':'';
 }
 for(const b of $('#compositionView').children)b.onclick=()=>{
  compositionView=b.dataset.v;
@@ -703,7 +750,7 @@ function updateChainPreviews(){
  if(!source||!$('#composition').open)return;
  const result=runChain(stages,mode==='rgb'?source.rgb:[source.gray]);
  for(const c of $('#chain').querySelectorAll('canvas')){const i=+c.parentElement.dataset.preview;render(c,result[i+1])}
- compositionPreviewCache={input:result[0],output:result.at(-1)};drawCompositionOutput();
+ compositionPreviewCache={input:result[0],output:result.at(-1),ranges:result.map(rangeStats)};drawCompositionOutput();
 }
 function openComposition(){if(!source)return;if(!$('#composition').open)$('#composition').showModal();buildPicker();buildChain()}
 $('#openCreate').onclick=openComposition;
