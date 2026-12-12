@@ -238,10 +238,19 @@ aside section{padding:14px 16px}
  aside .ctrl{margin:0}.main{padding:0 8px}#status{display:none}
  #grid{grid-template-columns:repeat(auto-fill,minmax(min(var(--tile),31%),1fr))}
 }
+
+#language{display:flex;gap:2px;padding:12px 16px 0}
+#language button{flex:1;font-size:11px;padding:6px 8px;white-space:nowrap}
+html:lang(ja) body{font-family:var(--mono),"Yu Gothic UI","Meiryo",sans-serif}
+html:lang(ja) .meta,html:lang(ja) .detailtext{line-height:1.7}
+html:lang(ja) #cats button{letter-spacing:0}
+html:lang(ja) #deck label,html:lang(ja) #zero{white-space:nowrap;letter-spacing:0}
+html:lang(ja) #composition .chain-link select{width:66px}
+@media(max-width:850px){#language{flex-direction:column;padding:5px;min-width:74px}aside section.source-panel{display:grid;grid-template-columns:74px 150px;gap:5px 9px;min-width:250px}}
 </style></head><body><header><div class="brand"><i aria-hidden="true"></i><div><h1>Discrete Kernels</h1><div class="sub">IMAGE OPERATOR ATLAS</div></div></div>
 <div id="deck"><label for="sweep">SWEEP</label><output id="dial" for="sweep">00</output><div class="ruler"><div class="ticks"></div><input id="sweep" type="range" min="-100" max="100" value="0" aria-describedby="sweepHelp"><div class="marks"><span>−100</span><b>REFERENCE</b><span>+100</span></div></div><button id="zero">RESET</button></div>
 <div id="createMenu"><button id="openCreate">＋ Create</button></div><nav id="cats" aria-label="Filter categories"></nav></header>
-<div id="probe" hidden><strong id="probeTitle"></strong><div class="formula" id="probeMath"></div></div><div class="wrap"><aside><section><h2>INPUT</h2><canvas id="inputPreview" width="192" height="192"></canvas><div id="inputName">Architecture · 192 × 192</div><div class="presets" id="presets"></div><label class="upload" id="drop" for="file">＋ Load image <input type="file" id="file" accept="image/*"></label></section><section hidden><h2>PARAMETERS</h2><div class="ctrl"><label for="sigma">σ / Gaussian <output id="sigmaVal">1.5</output></label><input type="range" id="sigma" min="0.5" max="6" step="0.5" value="1.5"></div><div class="ctrl"><label for="radius">r / morphology <output id="radiusVal">2</output></label><input type="range" id="radius" min="1" max="6" step="1" value="2"></div><div class="ctrl"><label for="gamma">γ / power <output id="gammaVal">2.2</output></label><input type="range" id="gamma" min="0.2" max="4" step="0.1" value="2.2"></div><div class="ctrl"><label for="threshold">t / threshold <output id="thresholdVal">0.50</output></label><input type="range" id="threshold" min="0.05" max="0.95" step="0.05" value="0.5"></div></section><section><h2>DISPLAY</h2><div class="seg" id="display"><button data-v="out" class="active">Output</button><button data-v="diff">Δ Diff</button><button data-v="abs">|Δ| Abs</button></div><div class="meta" id="displayNote">Output · native response</div><div class="ctrl"><label for="size">Tile size <output id="sizeVal">124</output></label><input type="range" id="size" min="76" max="200" step="4" value="124"></div><div class="seg" id="color"><button data-v="gray" class="active">Gray</button><button data-v="rgb">RGB</button></div><div class="meta">RGB: channel-wise where supported; structural filters use luminance.</div></section><section><h2>ABOUT</h2><div class="meta"><span id="sweepHelp">Sweep previews one change per tile. Reset restores your settings. Hover for the base formula and current value. Composition uses the original settings.</span><br>192² samples · clamp boundaries.<br>Click a specimen to inspect.<br>All processing stays on this device.</div></section></aside><main class="main"><div class="bar"><span id="count">SPECIMENS</span><input id="search" type="search" placeholder="Search operators…" aria-label="Search operators"><span id="status" role="status"></span></div><div id="grid"></div><footer>DISCRETE KERNELS / EXPERIMENTAL 008</footer></main></div><dialog id="detail"><div class="dialoghead"><h3 id="dname"></h3><button id="close" aria-label="Close">×</button></div><div class="compare"><div><canvas id="din" width="192" height="192"></canvas><label>INPUT</label></div><div><canvas id="dout" width="192" height="192"></canvas><label id="dlabel">OUTPUT</label></div></div><div id="opFormula" class="formula" aria-label="Operator formula"></div><div id="sweepNote" hidden></div><div class="detailtext" id="desc"></div><div id="editor" hidden><div class="editor-title">PARAMETER STUDY</div><div id="editorRows"></div><p id="editor-note">Select a specimen or adjust its value. Changes are local to this operator; other parameters are held constant.</p></div><div class="dialogfoot"><button id="edit">Edit parameters</button><button id="backEdit" hidden>Back / cancel</button><button id="resetEdit" hidden>Use defaults</button><button id="applyEdit" hidden>Apply to specimen</button><button id="save">↓ Export PNG</button></div></dialog><dialog id="kernelLab"><div class="dialoghead"><h3>Create / Kernel Editor</h3><button id="closeLab" aria-label="Close">×</button></div>
+<div id="probe" hidden><strong id="probeTitle"></strong><div class="formula" id="probeMath"></div></div><div class="wrap"><aside><div id="language" role="group" aria-label="Language / 言語"><button lang="ja" data-lang="ja">日本語</button><button lang="en" data-lang="en">English</button></div><section class="source-panel"><h2>INPUT</h2><canvas id="inputPreview" width="192" height="192"></canvas><div id="inputName">Architecture · 192 × 192</div><div class="presets" id="presets"></div><label class="upload" id="drop" for="file">＋ Load image <input type="file" id="file" accept="image/*"></label></section><section hidden><h2>PARAMETERS</h2><div class="ctrl"><label for="sigma">σ / Gaussian <output id="sigmaVal">1.5</output></label><input type="range" id="sigma" min="0.5" max="6" step="0.5" value="1.5"></div><div class="ctrl"><label for="radius">r / morphology <output id="radiusVal">2</output></label><input type="range" id="radius" min="1" max="6" step="1" value="2"></div><div class="ctrl"><label for="gamma">γ / power <output id="gammaVal">2.2</output></label><input type="range" id="gamma" min="0.2" max="4" step="0.1" value="2.2"></div><div class="ctrl"><label for="threshold">t / threshold <output id="thresholdVal">0.50</output></label><input type="range" id="threshold" min="0.05" max="0.95" step="0.05" value="0.5"></div></section><section><h2>DISPLAY</h2><div class="seg" id="display"><button data-v="out" class="active">Output</button><button data-v="diff">Δ Diff</button><button data-v="abs">|Δ| Abs</button></div><div class="meta" id="displayNote">Output · native response</div><div class="ctrl"><label for="size">Tile size <output id="sizeVal">124</output></label><input type="range" id="size" min="76" max="200" step="4" value="124"></div><div class="seg" id="color"><button data-v="gray" class="active">Gray</button><button data-v="rgb">RGB</button></div><div class="meta">RGB: channel-wise where supported; structural filters use luminance.</div></section><section><h2>ABOUT</h2><div class="meta"><span id="sweepHelp">Sweep previews one change per tile. Reset restores your settings. Hover for the base formula and current value. Composition uses the original settings.</span><br>192² samples · clamp boundaries.<br>Click a specimen to inspect.<br>All processing stays on this device.</div></section></aside><main class="main"><div class="bar"><span id="count">SPECIMENS</span><input id="search" type="search" placeholder="Search operators…" aria-label="Search operators"><span id="status" role="status"></span></div><div id="grid"></div><footer>DISCRETE KERNELS / EXPERIMENTAL 008</footer></main></div><dialog id="detail"><div class="dialoghead"><h3 id="dname"></h3><button id="close" aria-label="Close">×</button></div><div class="compare"><div><canvas id="din" width="192" height="192"></canvas><label>INPUT</label></div><div><canvas id="dout" width="192" height="192"></canvas><label id="dlabel">OUTPUT</label></div></div><div id="opFormula" class="formula" aria-label="Operator formula"></div><div id="sweepNote" hidden></div><div class="detailtext" id="desc"></div><div id="editor" hidden><div class="editor-title">PARAMETER STUDY</div><div id="editorRows"></div><p id="editor-note">Select a specimen or adjust its value. Changes are local to this operator; other parameters are held constant.</p></div><div class="dialogfoot"><button id="edit">Edit parameters</button><button id="backEdit" hidden>Back / cancel</button><button id="resetEdit" hidden>Use defaults</button><button id="applyEdit" hidden>Apply to specimen</button><button id="save">↓ Export PNG</button></div></dialog><dialog id="kernelLab"><div class="dialoghead"><h3>Create / Kernel Editor</h3><button id="closeLab" aria-label="Close">×</button></div>
 <div class="create-tabs"><button id="toComposition">Composition</button><button aria-current="true" disabled>Kernel Editor</button></div><div class="lab-layout"><div><h2>KERNEL</h2><div class="lab-tools"><select id="kernelPresetA" aria-label="Kernel A preset"></select><select id="kernelSizeA" aria-label="Kernel A size"><option>1</option><option>3</option><option>5</option><option>7</option><option>9</option></select><button id="normA">Σ = 1</button></div><div id="matrixA" class="matrix"></div>
 <div id="legacyKernelCombo"><h2 style="margin-top:24px">COMBINATION</h2><div class="lab-tools"><select id="combineMode" aria-label="Combination"><option value="single">A only</option><option value="sequence">B after A</option><option value="sum">A + B</option></select></div><div id="kernelB" hidden><div class="lab-tools"><select id="kernelPresetB" aria-label="Kernel B preset"></select><select id="kernelSizeB" aria-label="Kernel B size"><option>1</option><option>3</option><option>5</option><option>7</option><option>9</option></select><button id="normB">Σ = 1</button></div><div id="matrixB" class="matrix"></div></div></div>
 <div id="labFormula" class="formula"></div><div id="coeffFormula" class="formula"></div><div id="lab-status" role="status"></div><div id="lab-result"></div></div>
@@ -257,6 +266,298 @@ aside section{padding:14px 16px}
 <div class="preview-input"><canvas class="preview-image" id="compositionIn" width="192" height="192" aria-label="Original input"></canvas><div class="preview-caption">INPUT</div></div></div>
 <div id="compositionPreviewInfo" class="meta">Identity · no stages</div><div id="compositionRange" aria-live="off"></div><div id="compositionWarning" role="status" hidden></div></div></div></dialog><script>
 'use strict';
+
+// Translate UI text in place. Keep identifiers, MathML and editable values intact.
+let locale='ja';
+try{if(localStorage.getItem('dk-language')==='en')locale='en'}catch{}
+const labels={
+ "PARAMETERS":"パラメータ","r / morphology":"r / 形態演算","DISCRETE KERNELS / EXPERIMENTAL 008":"DISCRETE KERNELS / 実験版 008",
+ "IMAGE OPERATOR ATLAS": "画像演算子図鑑",
+ "SWEEP": "スイープ",
+ "REFERENCE": "基準",
+ "RESET": "リセット",
+ "＋ Create": "＋ 作成",
+ "INPUT": "入力",
+ "＋ Load image": "＋ 画像を開く",
+ "DISPLAY": "表示",
+ "Output": "出力",
+ "Δ Diff": "Δ 差分",
+ "|Δ| Abs": "|Δ| 絶対差",
+ "Output · native response": "出力 · 演算結果",
+ "Tile size": "タイルサイズ",
+ "Gray": "グレー",
+ "RGB: channel-wise where supported; structural filters use luminance.": "RGB対応の演算は各チャンネルで処理します。構造の検出には輝度を使います。",
+ "ABOUT": "使い方",
+ "Sweep previews one change per tile. Reset restores your settings. Hover for the base formula and current value. Composition uses the original settings.": "スイープで各演算子の変化を比較できます。リセットで基準値に戻ります。タイルにポインターを重ねると、基準の数式と現在値が表示されます。合成には基準値を使います。",
+ "192² samples · clamp boundaries.": "192 × 192 画素。画像の外側には端の画素を複製します。",
+ "Click a specimen to inspect.": "タイルをクリックすると詳細が開きます。",
+ "All processing stays on this device.": "処理はすべてこの端末内で行います。",
+ "SPECIMENS": "演算子",
+ "OUTPUT": "出力",
+ "PARAMETER STUDY": "パラメータの比較",
+ "Select a specimen or adjust its value. Changes are local to this operator; other parameters are held constant.": "見本を選ぶか、数値を調整してください。変更はこの演算子だけに適用され、他のパラメータは固定されます。",
+ "Edit parameters": "パラメータを編集",
+ "Back / cancel": "変更せずに戻る",
+ "Use defaults": "初期値に戻す",
+ "Apply to specimen": "この演算子に適用",
+ "↓ Export PNG": "↓ PNGを書き出す",
+ "Create / Kernel Editor": "作成 / カーネル編集",
+ "Create / Composition": "作成 / 合成",
+ "Composition": "合成",
+ "Kernel Editor": "カーネル編集",
+ "KERNEL": "カーネル",
+ "COMBINATION": "組み合わせ",
+ "A only": "Aのみ",
+ "B after A": "Aの後にB",
+ "Clipped": "クリップ",
+ "Signed · zero = gray": "符号付き · 0は中間グレー",
+ "Absolute": "絶対値",
+ "COEFFICIENT STUDY": "係数の比較",
+ "Add to atlas": "図鑑に追加",
+ "Reset": "リセット",
+ "Custom specimens are saved in this browser when storage is available. Raw linear correlation; clamp boundary sampling.": "保存領域が利用できる場合、作成した演算子はこのブラウザに保存されます。線形相関の値をそのまま使い、境界では端の画素を複製します。",
+ "OPERATOR SEQUENCE": "演算の順序",
+ "AVAILABLE OPERATORS": "追加できる演算子",
+ "Clear": "すべて外す",
+ "PREVIEW": "プレビュー",
+ "Identity · no stages": "恒等変換 · 演算なし",
+ "Filter categories": "演算子の分類",
+ "Search operators…": "演算子を検索…",
+ "Search operators": "演算子を検索",
+ "Close": "閉じる",
+ "Operator formula": "演算子の数式",
+ "Kernel A preset": "カーネルAのプリセット",
+ "Kernel A size": "カーネルAのサイズ",
+ "Combination": "組み合わせ",
+ "Kernel B preset": "カーネルBのプリセット",
+ "Kernel B size": "カーネルBのサイズ",
+ "Response display": "応答の表示",
+ "Custom kernel name": "カーネル名",
+ "New operator name": "新しい演算子名",
+ "Preview display": "プレビュー表示",
+ "Final composition output": "合成の最終出力",
+ "Original input": "元の入力画像",
+ "ALL": "すべて",
+ "CONV": "フィルタ",
+ "MORPH": "形態演算",
+ "EDGE": "エッジ",
+ "TONE": "階調",
+ "FREQ": "周波数",
+ "GEOM": "幾何変換",
+ "BLUR": "ぼかし",
+ "DIFF": "微分",
+ "COMPASS": "方向検出",
+ "LAWS": "Laws",
+ "WAVE": "ウェーブレット",
+ "INTERP": "補間",
+ "NONFLAT": "非平坦",
+ "MAXPLUS": "Max-Plus",
+ "CUSTOM": "カスタム",
+ "BASIC": "基本",
+ "architecture": "建築",
+ "disk": "円盤",
+ "stripes": "縞模様",
+ "noise": "ノイズ",
+ "checker": "市松模様",
+ "ramp": "グラデーション",
+ "impulse": "インパルス",
+ "color": "カラー",
+ "rings": "同心円",
+ "text": "文字",
+ "No matching operators": "該当する演算子がありません",
+ "Computing…": "計算中…",
+ "Image could not be opened": "画像を開けませんでした",
+ "SIGNED DISPLAY DIFFERENCE": "表示差分（符号付き）",
+ "ABS DISPLAY DIFFERENCE": "表示差分の絶対値",
+ "SIGNED DIFFERENCE": "符号付き差分",
+ "ABS DIFFERENCE": "絶対差",
+ "No adjustable parameter for this operator": "調整できるパラメータはありません",
+ "Compare representative values": "代表値を比較",
+ "Output · native or normalized response": "出力 · 演算結果または正規化した応答",
+ "Δ · 0 = middle gray": "Δ · 0は中間グレー",
+ "|Δ| · 0 = black": "|Δ| · 0は黒",
+ "Choose preset": "プリセットを選択",
+ "COMBINED COEFFICIENTS": "合成後の係数",
+ "Cannot normalize a zero-sum kernel.": "係数の和が0のため正規化できません。",
+ "Normalized coefficients exceed the permitted range.": "正規化後の係数が許容範囲を超えています。",
+ "Choose a unique specimen name.": "未使用の名前を入力してください。",
+ "Choose a unique operator name.": "未使用の演算子名を入力してください。",
+ "Invalid kernel or custom specimen limit reached.": "カーネルが無効か、保存数が上限に達しています。",
+ "Added for this session; browser storage unavailable.": "保存領域を利用できないため、今回のみ追加しました。",
+ "Added for this session; storage unavailable.": "保存領域を利用できないため、今回のみ追加しました。",
+ "Maximum 12 stages.": "合成は最大12段です。",
+ "Add valid stages first, or check custom composition limit.": "有効な演算を追加し、合成の保存数が上限に達していないか確認してください。",
+ "Select an operator to begin.": "演算子を選択してください。",
+ "Unchanged raw values": "値をそのまま渡す",
+ "Clamp to [0,1]": "0〜1にクリップ",
+ "Divide by maximum absolute value across channels": "全チャンネル共通の最大絶対値で割る",
+ "Original saved behavior": "保存時の動作",
+ "Transfer mode": "受け渡し方式",
+ "Selected coefficient’s contribution": "選択した係数の寄与",
+ "C uses f(x+u), with clamp boundaries.": "相関 C は f(x+u) を用い、画像の端の画素を複製します。",
+ "B is centered. Dashes mark excluded offsets. Values shown to four significant digits.": "Bの原点は中央です。横線は対象外の位置を示します。係数は有効数字4桁で表示します。",
+ "C denotes correlation: C(K,f)(x) = Σᵤ K(u) f(x+u).": "C は相関演算です。C(K,f)(x) = Σᵤ K(u) f(x+u)。",
+ "Dᵣ and Eᵣ denote neighborhood maximum and minimum.": "Dᵣ は近傍の最大値、Eᵣ は最小値を表します。",
+ "Angle in degrees; rotate coordinates, remove kernel mean and normalize L1 norm.": "角度の単位は度です。座標を回転し、係数の平均を引いてL1ノルムで正規化します。",
+ "Formal equation not yet documented for this operator.": "この演算子の数式は準備中です。",
+ "C(K,f)(x) = Σᵤ K(u) f(x+u); clamp boundaries.": "C(K,f)(x) = Σᵤ K(u) f(x+u)。境界では端の画素を複製します。",
+ "Choose an operator below to append it. Drag stages or use arrows to reorder. Transfer after each operator: raw = unchanged, clip = clamp to [0,1], norm = divide by the shared maximum absolute value (sign preserved). The final transfer determines the saved operator output. Image display is clipped independently. RGB stages use channels where supported; a grayscale stage reduces subsequent input to grayscale.": "下の演算子を選んで追加し、ドラッグまたは矢印で並べ替えます。各段の出力は raw（そのまま）、clip（0〜1に制限）、norm（符号を保ち、全チャンネル共通の最大絶対値で割る）から選べます。最終段の設定が保存する演算子の出力を決めます。表示時のクリップは独立しています。グレーの演算を通すと、以降はグレーで処理します。",
+ "R channel from the original RGB input.": "元画像の赤チャンネルです。",
+ "G channel from the original RGB input.": "元画像の緑チャンネルです。",
+ "B channel from the original RGB input.": "元画像の青チャンネルです。",
+ "K = [[−2,−1,0],[−1,1,1],[0,1,2]]. The 0.25 offset and 0.5 gain are part of this operator.": "K = [[−2,−1,0],[−1,1,1],[0,1,2]]。ゲイン0.5とオフセット0.25を含みます。",
+ "NMS uses four quantized gradient directions. Kx and Ky are Sobel kernels divided by 4. Hysteresis retains weak pixels connected to strong pixels by 8-neighborhood adjacency.": "4方向で非極大抑制を行います。Kx、KyはSobel係数の1/4です。8近傍で強い輪郭につながる弱い輪郭を残します。",
+ "M = Gaussian σ=1.5 of the second-moment matrix of Sobel derivatives divided by 4. Positive response is peak-normalized for display.": "Sobel微分を4で割って二次モーメント行列を求め、σ=1.5でガウス平滑化します。正の応答を最大値で正規化して表示します。",
+ "q is the clipped, quantized input. ω and μ are class weights and means. Empty classes are skipped; first maximizing threshold is retained.": "qはクリップ後に量子化した入力、ωとμはクラスの重みと平均です。空のクラスを除き、最初に最大値を取る閾値を採用します。",
+ "h is the 256-bin histogram, L is the pixel count, Cmin is the first nonzero cumulative count. Constant quantized images return the input unchanged.": "hは256階級のヒストグラム、Lは画素数、Cminは最初の非ゼロ累積度数です。量子化後に一定なら入力をそのまま返します。",
+ "Minimum and maximum are over all samples; a constant image is returned unchanged.": "全画素の最小値と最大値を使います。一定値の画像はそのまま返します。",
+ "a is the running error-diffused image, initialized with f. Scan left to right, top to bottom. w at (1,0), (−1,1), (0,1), (1,1) is respectively 7,3,5,1 divided by 16; out-of-bounds updates are skipped.": "aは入力fで初期化し、左から右、上から下に誤差を拡散します。右、左下、下、右下の重みは順に7/16、3/16、5/16、1/16です。画像外には拡散しません。",
+ "B is the 4 × 4 Bayer rank matrix (0–15), indexed by row and column.": "Bは0〜15の順位を並べた4×4のBayer行列です。",
+ "5 × 5 neighborhood; spatial denominator 8, intensity denominator 0.045; clamp boundaries.": "5×5近傍。空間項の分母は8、画素値の項は0.045です。境界では端の画素を複製します。",
+ "If no background pixel exists, returns 1; the response is peak-normalized for display.": "背景画素がなければ1を返します。表示時に最大値で正規化します。",
+ "Rec.709 coefficients applied to encoded RGB samples (not linear-light luminance).": "符号化されたRGBにRec.709の係数を適用したルーマです。"
+};
+const phrases={
+ "σ / Gaussian": "σ / ガウス",
+ "r / radius": "r / 半径",
+ "γ / power": "γ / 指数",
+ "t / threshold": "t / 閾値",
+ "Levels": "階調数",
+ "Local mean radius": "局所平均の半径",
+ "Local offset": "局所オフセット",
+ "Slope": "傾き",
+ "Midpoint": "中心",
+ "Strength": "強度",
+ "Angle (deg)": "角度（度）",
+ "Offset (px)": "移動量（px）",
+ "Block size": "ブロックサイズ",
+ "Reference input": "基準入力",
+ "Phase ": "位相 ",
+ "Weight × ": "重み × ",
+ "Output mix ": "出力の混合率 ",
+ "Tap spacing × ": "係数間隔 × ",
+ "Wavelength ": "波長 ",
+ "Display gain × ": "表示ゲイン × ",
+ "Base formula": "基準の数式",
+ "SWEEP ": "スイープ ",
+ "Preview only. Formula and editor show the reference operator.": "プレビューのみ。数式と編集画面は基準の演算を示します。",
+ "coefficients as implemented.": "実装で使用する係数です。",
+ "other coefficients fixed": "他の係数は固定",
+ " combined kernel": " 合成カーネル",
+ "Equivalent in the interior; clamp boundaries may differ.": "内部では等価ですが、境界では結果が異なる場合があります。",
+ "Editing raw linear kernel; original specimen takes absolute response.": "線形カーネルを編集しています。元の演算子は応答の絶対値を取ります。",
+ "raw: identity; clip: clamp to [0,1]; norm: divide by maximum absolute value across channels; legacy: original per-operator display mapping.": "raw はそのまま、clip は0〜1に制限、norm は全チャンネル共通の最大絶対値で正規化、legacy は保存時の表示処理です。",
+ "Identity · no stages": "恒等変換 · 演算なし",
+ "display difference; zero = middle gray": "表示差分 · 0は中間グレー",
+ "display difference; zero = black": "表示差分 · 0は黒",
+ "Output samples · ": "出力値 · ",
+ "min ": "最小 ",
+ "max ": "最大 ",
+ "no finite samples": "有限値なし",
+ " / non-finite ": " / 非有限値 ",
+ "Non-finite samples in ": "非有限値を検出した段：",
+ ". Operator domain or overflow; preview cannot represent NaN/∞. Raw values are not silently replaced.": "。定義域外またはオーバーフローです。NaNや∞は表示できません。元の値は保持します。"
+};
+const jaNames={
+ id:'恒等変換。入力をそのまま返します。',inv:'階調反転。1から入力値を引きます。',gray:'符号化されたRGB値からRec.709の係数でグレーを作ります。',r:'赤チャンネル',g:'緑チャンネル',b:'青チャンネル',
+ mean3:'3×3の移動平均',mean7:'7×7の移動平均',gauss1:'ガウスぼかし σ=1',gauss4:'ガウスぼかし σ=4','gauss_σ':'標準偏差を調整できるガウスぼかし。半径は3σを切り上げます。',median3:'3×3の中央値フィルタ',median5:'5×5の中央値フィルタ',bilateral:'空間距離と画素値の差に応じて重みを変えるバイラテラルフィルタ',sharpen:'ラプラシアンによる鮮鋭化',unsharp:'ガウスぼかしとの差を1.5倍して加えるアンシャープマスク',emboss:'方向性のあるエンボス処理',
+ sobel_mag:'Sobel勾配のユークリッドノルム',laplacian:'4近傍ラプラシアンを4で割った絶対値',log:'ガウスぼかし後のラプラシアンの絶対値',canny:'Canny法による輪郭検出。平滑化、勾配、非極大抑制、ヒステリシスを順に適用します。',harris:'Harrisコーナー検出。正の応答を最大値で正規化します。',roberts:'Roberts交差差分による勾配強度',
+ dilate:'正方形近傍による膨張（最大値）',erode:'正方形近傍による収縮（最小値）',dilate_disk:'円盤による膨張',erode_disk:'円盤による収縮',dilate_cross:'十字形による膨張',opening:'オープニング。収縮してから膨張します。',closing:'クロージング。膨張してから収縮します。',top_hat:'白トップハット。入力からオープニングを引きます。',black_hat:'黒トップハット。クロージングから入力を引きます。',morph_grad:'形態学的勾配。膨張と収縮の差です。',internal_grad:'内部勾配。入力と収縮の差です。',external_grad:'外部勾配。膨張と入力の差です。',distance:'二値化後、最も近い背景画素までのユークリッド距離を画像幅で割ります。',skeleton:'Zhang–Suen法による反復細線化',
+ threshold:'指定した閾値で二値化',otsu:'大津の方法による自動二値化',adaptive:'局所平均からオフセットを引いた閾値で適応的に二値化','gamma0.5':'ガンマ補正（平方根）','gamma_γ':'指数を調整できるガンマ補正',log_tone:'対数による階調変換',sigmoid:'シグモイド曲線による階調変換',eq_hist:'累積分布によるヒストグラム平坦化',stretch:'最小値と最大値によるコントラスト伸張',quant4:'4階調に量子化',quant8:'8階調に量子化',dither_fs:'Floyd–Steinberg法による誤差拡散',dither_bayer:'4×4のBayer行列による組織的ディザ',
+ dog:'標準偏差の異なるガウスぼかしの差の絶対値',highpass:'入力とガウスぼかしの差の絶対値（高域通過）',haar_x:'水平方向の1画素差分の絶対値',haar_y:'垂直方向の1画素差分の絶対値',shift_x:'右に16画素平行移動',shift_y:'下に16画素平行移動',flip_x:'左右反転',rot90:'時計回りに90度回転',pixelate:'ブロックの代表画素を使ったモザイク処理',
+ box5:'ボックス平均',tent5:'三角形の重みによる平滑化',binomial:'二項係数によるガウス近似',disk:'円盤状のぼかし',diamond:'ひし形のぼかし',motion:'直線状のモーションブラー',sg5:'Savitzky–Golay法による二次曲面の当てはめ',
+ forward:'前進差分',backward:'後退差分',central:'中心差分',central5:'4次精度の1階微分',second:'2階微分',second5:'4次精度の2階微分',sob5:'Sobel勾配（単位傾斜）',frei:'Frei–Chen勾配',farid:'Farid–Simoncelli微分',mixed_xy:'ヘッセ行列の混合偏微分',lap4_raw:'4近傍ラプラシアン',lap8:'8近傍ラプラシアン',lap_iso:'9点の等方的ラプラシアン',biharmonic:'双調和演算子（ラプラシアンの二乗）',sharp8:'8近傍の鮮鋭化',boost3:'入力の2倍から二項ぼかしを引く高域強調',kirsch:'Kirsch方向検出',line:'明線の検出',
+ linear:'線形補間',catrom:'Catmull–Rom補間（半画素では正規化Lanczos 2と同じ）',mitchell:'Mitchell–Netravali補間（B=C=1/3）',bspline:'3次Bスプライン基底（事前フィルタなし）',lagrange6:'5次ラグランジュ補間',lanczos3:'Lanczos 3補間',lanczos4:'Lanczos 4補間',
+ cone:'円錐',parabola:'放物面',dome:'半球',pyramid:'四角錐',ridge_x:'横長の尾根',ridge_y:'縦長の尾根',l1:'マンハッタン距離',chamfer:'面取り距離',east:'東',south:'南',se:'南東',sw:'南西'
+};
+function jaDesc(o){
+ if(o.chainConfig)return 'カスタム合成：'+o.chainConfig.map(s=>s.id+' ['+(s.post??'legacy')+']').join(' → ');
+ if(o.kernelConfig)return 'ユーザーが作成したカーネル。線形相関を使い、画像の端の画素を複製します。';
+ const id=o.id,[a,b,c]=id.split('_'),k=kernelPresets[id],dir=({x:'水平',y:'垂直',xy:'水平・垂直',down:'右下がり',up:'右上がり',n:'北',ne:'北東',e:'東',se:'南東',s:'南',sw:'南西',w:'西',nw:'北西',v:'垂直',h:'水平'})[b];
+ if(o.tropical)return (o.tropical.max?'Max-Plus 膨張':'Min-Plus 収縮')+' · '+jaNames[id.slice(4)]+'。重みは画素値と同じ単位です。境界では端の画素を複製します。';
+ if(['sobel','prewitt','scharr'].includes(a)&&dir)return a+'による'+dir+'方向の微分の絶対値';
+ if(a==='gabor')return 'ガボールフィルタの実部の絶対値。周波数軸は'+b+'°です。';
+ let name=jaNames[id]||jaNames[a]||jaNames[a.replace(/\d+$/,'')];
+ if(a==='laws')name='Lawsのテクスチャマスク。縦 '+b[0]+'5、横 '+b[1]+'5。L1ノルムで正規化。';
+ else if(a==='gab')name='直流成分を除いたガボールフィルタ（'+(b==='sin'?'正弦':'余弦')+'、'+c+'°、σ=2、波長4画素）';
+ else if(a==='starlet')name='Starletウェーブレット。間隔'+b+'のBスプライン平滑化と入力の差。';
+ else if(o.cat==='WAVE')name=({haar:'Haar',db2:'Daubechies 2',cdf53:'CDF 5/3'})[a]+' ウェーブレット（間引きなし）。縦 '+b[0]+'、横 '+b[1]+'。Lは低域、Hは高域。';
+ else if(o.cat==='INTERP')name+='。'+dir+'方向に半画素ずらして再標本化。';
+ else if(dir&&!jaNames[id])name+='（'+dir+'）';
+ if(!k||o.cat==='EDGE'||o.cat==='CONV')return name||o.desc;
+ const n=Math.sqrt(k.length);
+ return name+' · '+n+' × '+n+' の相関演算。境界では端の画素を複製します。'+(o.view==='absPeak'?'一覧では応答の絶対値を最大値で正規化し、合成では符号を保持します。':'');
+}
+function translate(en){
+ if(Object.hasOwn(labels,en))return labels[en];
+ if(/^\d+ stages?$/.test(en))return en.split(' ')[0]+' 段';
+ if(en.endsWith(' SPECIMENS'))return en.replace(' SPECIMENS',' 件');
+ if(en.includes('  /  ')&&!en.startsWith('SWEEP ')){
+  const i=en.lastIndexOf('  /  ')+5;return en.slice(0,i)+translate(en.slice(i));
+ }
+ if(en.startsWith('Added and saved: '))return '追加して保存しました：'+en.slice(17);
+ if(en.startsWith('Append '))return '追加：'+en.slice(7);
+ if(en.startsWith('Transfer after '))return en.replace(/^Transfer after (.*) \(stage (\d+)\)$/,'第$2段 $1 の出力処理');
+ if(/^[AB] row /.test(en))return en.replace(/ row (\d+) column (\d+)/,' $1行 $2列');
+ if(en.endsWith(' · 192 × 192')){
+  const key=en.split(' · ')[0].toLowerCase();
+  return presets.includes(key)?labels[key]+' · 192 × 192':en;
+ }
+ let text=en;
+ for(const [word,ja] of Object.entries(phrases))if(text.includes(word))text=text.replaceAll(word,ja);
+ return text;
+}
+const sourceText=new WeakMap(),sourceAttrs=new WeakMap();
+function localizeText(node){
+ const el=node.parentElement;
+ if(!el||el.closest("script,style,math,.tag,#dname,#desc,#language,textarea"))return;
+ if(el.matches('option[value]:not([value=""])')) {
+  if(!el.matches('option[value="single"],option[value="sequence"],option[value="clip"],option[value="abs"],option[value="signed"]'))return;
+ }
+ const raw=sourceText.get(node)??node.data,key=raw.trim();
+ if(!key||!/[a-zA-Z]/.test(key))return;
+ const value=locale==='ja'?raw.replace(key,()=>translate(key)):raw;
+ if(value!==node.data){sourceText.set(node,raw);node.data=value}
+}
+const attrs=['title','placeholder','aria-label','label'];
+function localizeAttr(el,key){
+ const value=el.getAttribute(key);if(!value)return;
+ let cache=sourceAttrs.get(el);
+ if(!cache){cache={};sourceAttrs.set(el,cache)}
+ const prior=cache[key],raw=prior&&prior.value===value?prior.raw:value;
+ const next=locale==='ja'?translate(raw):raw;
+ cache[key]={raw,value:next};
+ if(value!==next)el.setAttribute(key,next);
+}
+function localizeTree(root){
+ if(root.nodeType===3)return localizeText(root);
+ if(root.nodeType!==1||root.matches('math,script,style,canvas'))return;
+ for(const attr of attrs)if(root.hasAttribute(attr))localizeAttr(root,attr);
+ for(const child of root.childNodes)localizeTree(child);
+}
+function applyLanguage(lang){
+ locale=lang;document.documentElement.lang=lang;
+ document.title=lang==='ja'?'Discrete Kernels — 画像演算子図鑑':'Discrete Kernels — Image Operator Atlas';
+ for(const b of $('#language').children){
+  const active=b.dataset.lang===lang;b.classList.toggle('active',active);b.setAttribute('aria-pressed',String(active));
+ }
+ localizeTree(document.body);
+ if($('#detail').open&&selected&&!editing)fillDetail(selected);
+}
+function startLanguage(){
+ for(const b of $('#language').children)b.onclick=()=>{
+  try{localStorage.setItem('dk-language',b.dataset.lang)}catch{}
+  applyLanguage(b.dataset.lang);
+ };
+ applyLanguage(locale);
+ new MutationObserver(records=>{
+  for(const r of records){
+   if(r.type==='attributes')localizeAttr(r.target,r.attributeName);
+   else if(locale==='ja')for(const node of r.addedNodes)localizeTree(node);
+  }
+ }).observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:attrs});
+}
+
 const N=192,L=N*N, $=s=>document.querySelector(s), clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x)), ix=(x,y)=>clamp(y,0,N-1)*N+clamp(x,0,N-1), arr=()=>new Float32Array(L), map=(a,f)=>Float32Array.from(a,f), combine=(a,b,f)=>map(a,(v,i)=>f(v,b[i])), p={sigma:1.5,radius:2,gamma:2.2,threshold:.5};
 let mode='gray', display='out',cat='ALL',activePreset='architecture', source=null, sourceName='', outputs=new Map(), current=null, timer=0, selected=null;
 function conv(a,k,w=k.length**.5){const out=arr(),r=w>>1;for(let y=0;y<N;y++)for(let x=0;x<N;x++){let s=0;for(let j=-r;j<=r;j++)for(let i=-r;i<=r;i++)s+=a[ix(x+i,y+j)]*k[(j+r)*w+i+r];out[y*N+x]=s}return out}
@@ -626,10 +927,10 @@ function setSweep(value){
 deck.oninput=()=>setSweep(+deck.value);
 deck.ondblclick=$('#zero').onclick=()=>setSweep(0);
 
-function makeGrid(){lastPainted=null;hideProbe();for(const b of $('#cats').children){const key=b.dataset.category,n=key==='ALL'?ops.length:ops.filter(o=>o.cat===key).length;b.innerHTML=key+'<small>'+n+'</small>'}let q=$('#search').value.toLowerCase().trim(),visible=ops.filter(o=>(cat==='ALL'||o.cat===cat)&&(!q||(o.id+' '+o.desc).toLowerCase().includes(q)));$('#count').textContent=`${String(visible.length).padStart(2,'0')} / ${ops.length} SPECIMENS`;let g=$('#grid');g.replaceChildren();for(let op of visible){let b=document.createElement('button');b.className='spec';b.operator=op;b.onmouseenter=b.onfocus=()=>showProbe(b);b.onmouseleave=b.onblur=hideProbe;b.dataset.id=op.id;let c=canvas(),t=document.createElement('span');t.className='tag';t.textContent=op.id;t.dataset.index=String(ops.indexOf(op)+1).padStart(3,'0');b.append(c,t);b.onclick=()=>{hideProbe();openDetail(op)};g.append(b);}if(!visible.length){let e=document.createElement('div');e.className='empty';e.textContent='No matching operators';g.append(e)}markLinked();queueTiles()}
+function makeGrid(){lastPainted=null;hideProbe();for(const b of $('#cats').children){const key=b.dataset.category,n=key==='ALL'?ops.length:ops.filter(o=>o.cat===key).length;b.innerHTML=key+'<small>'+n+'</small>'}let q=$('#search').value.toLowerCase().trim(),visible=ops.filter(o=>(cat==='ALL'||o.cat===cat)&&(!q||(o.id+' '+o.desc+' '+jaDesc(o)+' '+labels[o.cat]).toLowerCase().includes(q)));$('#count').textContent=`${String(visible.length).padStart(2,'0')} / ${ops.length} SPECIMENS`;let g=$('#grid');g.replaceChildren();for(let op of visible){let b=document.createElement('button');b.className='spec';b.operator=op;b.onmouseenter=b.onfocus=()=>showProbe(b);b.onmouseleave=b.onblur=hideProbe;b.dataset.id=op.id;let c=canvas(),t=document.createElement('span');t.className='tag';t.textContent=op.id;t.dataset.index=String(ops.indexOf(op)+1).padStart(3,'0');b.append(c,t);b.onclick=()=>{hideProbe();openDetail(op)};g.append(b);}if(!visible.length){let e=document.createElement('div');e.className='empty';e.textContent='No matching operators';g.append(e)}markLinked();queueTiles()}
 function schedule(){cancelAnimationFrame(paintFrame);clearTimeout(timer);$('#status').textContent='Computing…';timer=setTimeout(recompute,45)}
 function recompute(){if(!source)return;let start=performance.now();outputs.clear();for(let op of ops){try{outputs.set(op.id,calculate(op))}catch(e){console.error(op.id,e)}}makeGrid();$('#status').textContent=`${Math.round(performance.now()-start)} ms`;if($('#detail').open&&selected){if(editing)renderEditor(true);else fillDetail(selected)}if($('#composition').open){buildPicker();updateChainPreviews()}}
-function fillDetail(op){let ch=preview(op);$('#sweepNote').hidden=!sweep;$('#sweepNote').textContent='SWEEP '+sweep+'  /  '+plan(op).label+' · Preview only. Formula and editor show the reference operator.';if(!ch)return;$('#dname').textContent=op.id;updateOpFormula(op);render($('#din'),mode==='rgb'?source.rgb:[source.gray]);render($('#dout'),shown(ch));$('#dlabel').textContent=display==='out'?'OUTPUT':display==='diff'?'SIGNED DISPLAY DIFFERENCE':'ABS DISPLAY DIFFERENCE';$('#desc').textContent=op.cat+' / '+op.desc+(localOverrides.has(op.id)?' Local parameters: '+Object.entries(localOverrides.get(op.id)).map(([k,v])=>k+'='+fmt(v)).join(', ')+'.':'')+' '+(op.view==='peak'?'Peak normalization is a display operation. ':'')+'Differences compare clipped/visualized values, not raw signed operator responses.'}
+function fillDetail(op){let ch=preview(op);$('#sweepNote').hidden=!sweep;$('#sweepNote').textContent='SWEEP '+sweep+'  /  '+plan(op).label+' · Preview only. Formula and editor show the reference operator.';if(!ch)return;$('#dname').textContent=op.id;updateOpFormula(op);render($('#din'),mode==='rgb'?source.rgb:[source.gray]);render($('#dout'),shown(ch));$('#dlabel').textContent=display==='out'?'OUTPUT':display==='diff'?'SIGNED DISPLAY DIFFERENCE':'ABS DISPLAY DIFFERENCE';$('#desc').textContent=locale==='ja'?labels[op.cat]+' / '+jaDesc(op)+(localOverrides.has(op.id)?' 個別設定：'+Object.entries(localOverrides.get(op.id)).map(([k,v])=>k+'='+fmt(v)).join('、')+'。':'')+(op.view==='peak'?' 最大値による正規化は表示時のみ行います。':'')+' 差分は表示処理後の値で比較します。':op.cat+' / '+op.desc+(localOverrides.has(op.id)?' Local parameters: '+Object.entries(localOverrides.get(op.id)).map(([k,v])=>k+'='+fmt(v)).join(', ')+'.':'')+' '+(op.view==='peak'?'Peak normalization is a display operation. ':'')+'Differences compare clipped/visualized values, not raw signed operator responses.'}
 
 function openDetail(op){
  if(editing)exitEditor();
@@ -1174,4 +1475,5 @@ function seg(id,fn){for(let b of $('#'+id).children)b.onclick=()=>{for(let c of 
 function loadFile(f){if(!f)return;let url=URL.createObjectURL(f),im=new Image();im.onload=()=>{let c=canvas(),x=c.getContext('2d'),s=Math.min(im.width,im.height);x.fillStyle='#000';x.fillRect(0,0,N,N);x.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,N,N);URL.revokeObjectURL(url);activePreset=null;for(let b of $('#presets').children)b.classList.remove('active');setSource(c,f.name)};im.onerror=()=>{URL.revokeObjectURL(url);$('#status').textContent='Image could not be opened'};im.src=url}
 $('#file').onchange=e=>{loadFile(e.target.files[0]);e.target.value=''};let drop=$('#drop');drop.ondragover=e=>{e.preventDefault();drop.classList.add('drag')};drop.ondragleave=()=>drop.classList.remove('drag');drop.ondrop=e=>{e.preventDefault();drop.classList.remove('drag');loadFile(e.dataTransfer.files[0])};$('#close').onclick=()=>$('#detail').close();$('#save').onclick=()=>{let a=document.createElement('a');a.download=`${selected.id}-${display}.png`;a.href=$('#dout').toDataURL('image/png');a.click()};
 const photo=new Image();photo.onload=()=>{let b=$('#presets').querySelector('[data-key=architecture] canvas');if(b)b.getContext('2d').drawImage(photo,0,0,N,N);if(activePreset==='architecture')selectPreset('architecture')};photo.src='data:image/jpeg;base64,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';selectPreset('architecture');
+startLanguage();
 </script></body></html>
