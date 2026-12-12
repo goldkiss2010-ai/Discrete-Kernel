@@ -302,17 +302,20 @@ html:lang(ja) #composition .chain-link select{width:66px}
 .matrixBody span{text-align:center;min-width:1.3em}
 .matrixBody .zero{color:#999}
 .matrixBody .omitted{color:#727272}
+.studyNote{margin:12px 0 0;border-left:2px solid var(--accent);padding:4px 12px;color:#c6c6c6;font:12px/1.65 system-ui,sans-serif}
+.studyNote div+div{margin-top:6px}
+#detail.editing .studyNote{display:none}
 </style></head><body><header><div class="brand"><i aria-hidden="true"></i><div><h1>Discrete Kernels</h1><div class="sub">IMAGE OPERATOR ATLAS</div></div></div>
 <div id="deck"><label for="sweep">SWEEP</label><output id="dial" for="sweep">00</output><div class="ruler"><div class="ticks"></div><input id="sweep" type="range" min="-100" max="100" value="0" aria-describedby="sweepHelp"><div class="marks"><span>−100</span><b>REFERENCE</b><span>+100</span></div></div><button id="zero">RESET</button></div>
 <div id="createMenu"><button id="openCreate">＋ Create</button></div><div class="indexRow"><div class="indexMode" id="atlasMode" role="group" aria-label="Browse by"><button>By use</button><button>By math</button></div><nav id="cats" aria-label="Filter categories"></nav></div></header>
-<div id="probe" hidden><strong id="probeTitle"></strong><div class="formula" id="probeMath"></div></div><div class="wrap"><aside><div id="language" role="group" aria-label="Language / 言語"><button lang="ja" data-lang="ja">日本語</button><button lang="en" data-lang="en">English</button></div><section class="source-panel"><h2>INPUT</h2><canvas id="inputPreview" width="192" height="192"></canvas><div id="inputName">Architecture · 192 × 192</div><div class="presets" id="presets"></div><label class="upload" id="drop" for="file">＋ Load image <input type="file" id="file" accept="image/*"></label></section><section hidden><h2>PARAMETERS</h2><div class="ctrl"><label for="sigma">σ / Gaussian <output id="sigmaVal">1.5</output></label><input type="range" id="sigma" min="0.5" max="6" step="0.5" value="1.5"></div><div class="ctrl"><label for="radius">r / morphology <output id="radiusVal">2</output></label><input type="range" id="radius" min="1" max="6" step="1" value="2"></div><div class="ctrl"><label for="gamma">γ / power <output id="gammaVal">2.2</output></label><input type="range" id="gamma" min="0.2" max="4" step="0.1" value="2.2"></div><div class="ctrl"><label for="threshold">t / threshold <output id="thresholdVal">0.50</output></label><input type="range" id="threshold" min="0.05" max="0.95" step="0.05" value="0.5"></div></section><section><h2>DISPLAY</h2><div class="seg" id="display"><button data-v="out" class="active"><span aria-hidden="true">g</span><span>Output</span></button><button data-v="diff"><span aria-hidden="true">Δ</span><span>Diff</span></button><button data-v="abs"><span aria-hidden="true">|Δ|</span><span>Abs</span></button></div><div class="meta" id="displayNote">Output · native response</div><div class="ctrl"><label for="size">Tile size <output id="sizeVal">124</output></label><input type="range" id="size" min="76" max="200" step="4" value="124"></div><div class="seg" id="color"><button data-v="gray" class="active">Gray</button><button data-v="rgb">RGB</button></div><div class="meta">RGB: channel-wise where supported; structural filters use luminance.</div></section><section><h2>ABOUT</h2><div class="meta"><span id="sweepHelp">Sweep previews one change per tile. Reset restores your settings. Hover for the base formula and current value. Composition uses the original settings.</span><br>192² samples · clamp boundaries.<br>Click a specimen to inspect.<br>All processing stays on this device.</div></section></aside><main class="main"><div class="meta" id="mathHint" hidden></div><div class="bar"><span id="count">SPECIMENS</span><input id="search" type="search" placeholder="Search operators…" aria-label="Search operators"><span id="status" role="status"></span></div><div id="grid"></div><footer>DISCRETE KERNELS / EXPERIMENTAL 008</footer></main></div><dialog id="detail"><div class="dialoghead"><h3 id="dname" aria-live="polite"></h3><div id="detailNav"><button type="button" id="detailPrev" aria-keyshortcuts="ArrowLeft">← Previous</button><span id="detailPosition"></span><button type="button" id="detailNext" aria-keyshortcuts="ArrowRight">Next →</button></div><button id="close" aria-label="Close">×</button></div><div class="compare"><div><canvas id="din" width="192" height="192"></canvas><label>INPUT</label></div><div><canvas id="dout" width="192" height="192"></canvas><label id="dlabel">OUTPUT</label></div></div><div id="opFormula" class="formula" aria-label="Operator formula"></div><div id="sweepNote" hidden></div><div class="detailtext" id="desc"></div><div id="editor" hidden><div class="editor-title">PARAMETER STUDY</div><div id="editorRows"></div><p id="editor-note">Select a specimen or adjust its value. Changes are local to this operator; other parameters are held constant.</p></div><div class="dialogfoot"><button id="edit">Edit parameters</button><button id="editMatrix">Edit matrix</button><button id="backEdit" hidden>Back / cancel</button><button id="resetEdit" hidden>Use defaults</button><button id="applyEdit" hidden>Apply to specimen</button><button id="save">↓ Export PNG</button></div></dialog><dialog id="kernelLab"><div class="dialoghead"><h3>Create / Kernel Editor</h3><button id="closeLab" aria-label="Close">×</button></div>
+<div id="probe" hidden><strong id="probeTitle"></strong><div class="formula" id="probeMath"></div></div><div class="wrap"><aside><div id="language" role="group" aria-label="Language / 言語"><button lang="ja" data-lang="ja">日本語</button><button lang="en" data-lang="en">English</button></div><section class="source-panel"><h2>INPUT</h2><canvas id="inputPreview" width="192" height="192"></canvas><div id="inputName">Architecture · 192 × 192</div><div class="presets" id="presets"></div><label class="upload" id="drop" for="file">＋ Load image <input type="file" id="file" accept="image/*"></label></section><section hidden><h2>PARAMETERS</h2><div class="ctrl"><label for="sigma">σ / Gaussian <output id="sigmaVal">1.5</output></label><input type="range" id="sigma" min="0.5" max="6" step="0.5" value="1.5"></div><div class="ctrl"><label for="radius">r / morphology <output id="radiusVal">2</output></label><input type="range" id="radius" min="1" max="6" step="1" value="2"></div><div class="ctrl"><label for="gamma">γ / power <output id="gammaVal">2.2</output></label><input type="range" id="gamma" min="0.2" max="4" step="0.1" value="2.2"></div><div class="ctrl"><label for="threshold">t / threshold <output id="thresholdVal">0.50</output></label><input type="range" id="threshold" min="0.05" max="0.95" step="0.05" value="0.5"></div></section><section><h2>DISPLAY</h2><div class="seg" id="display"><button data-v="out" class="active"><span aria-hidden="true">g</span><span>Output</span></button><button data-v="diff"><span aria-hidden="true">Δ</span><span>Diff</span></button><button data-v="abs"><span aria-hidden="true">|Δ|</span><span>Abs</span></button></div><div class="meta" id="displayNote">Output · native response</div><div class="ctrl"><label for="size">Tile size <output id="sizeVal">124</output></label><input type="range" id="size" min="76" max="200" step="4" value="124"></div><div class="seg" id="color"><button data-v="gray" class="active">Gray</button><button data-v="rgb">RGB</button></div><div class="meta">RGB: channel-wise where supported; some operators use encoded luma.</div></section><section><h2>ABOUT</h2><div class="meta"><strong>Learning reference</strong><p>These are teaching examples. Names identify filter families or default settings. Coefficients, scaling and borders may differ from other implementations.</p><p>C is correlation with unit grid spacing. x points right and y down. Raw preserves the operator result, including any absolute value in its formula.</p><span id="sweepHelp">Sweep previews one change per tile. Reset restores your settings. Hover for the base formula and current value. Composition uses the original settings.</span><br>192² samples · replicated borders unless noted.<br>Click a specimen to inspect.<br>All processing stays on this device.</div></section></aside><main class="main"><div class="meta" id="mathHint" hidden></div><div class="bar"><span id="count">SPECIMENS</span><input id="search" type="search" placeholder="Search operators…" aria-label="Search operators"><span id="status" role="status"></span></div><div id="grid"></div><footer>DISCRETE KERNELS / EXPERIMENTAL 008</footer></main></div><dialog id="detail"><div class="dialoghead"><h3 id="dname" aria-live="polite"></h3><div id="detailNav"><button type="button" id="detailPrev" aria-keyshortcuts="ArrowLeft">← Previous</button><span id="detailPosition"></span><button type="button" id="detailNext" aria-keyshortcuts="ArrowRight">Next →</button></div><button id="close" aria-label="Close">×</button></div><div class="compare"><div><canvas id="din" width="192" height="192"></canvas><label>INPUT</label></div><div><canvas id="dout" width="192" height="192"></canvas><label id="dlabel">OUTPUT</label></div></div><div id="opFormula" class="formula" aria-label="Operator formula"></div><div id="sweepNote" hidden></div><div class="detailtext" id="desc"></div><div class="studyNote" id="detailStudy" hidden></div><div id="editor" hidden><div class="editor-title">PARAMETER STUDY</div><div id="editorRows"></div><p id="editor-note">Select a specimen or adjust its value. Changes are local to this operator; other parameters are held constant.</p></div><div class="dialogfoot"><button id="edit">Edit parameters</button><button id="editMatrix">Edit matrix</button><button id="backEdit" hidden>Back / cancel</button><button id="resetEdit" hidden>Use defaults</button><button id="applyEdit" hidden>Apply to specimen</button><button id="save">↓ Export PNG</button></div></dialog><dialog id="kernelLab"><div class="dialoghead"><h3>Create / Kernel Editor</h3><button id="closeLab" aria-label="Close">×</button></div>
 <div class="create-tabs"><button id="toComposition">Composition</button><button aria-current="true" disabled>Kernel Editor</button></div><div class="lab-layout"><div><h2>KERNEL</h2><div class="lab-tools"><select id="kernelPresetA" aria-label="Kernel A preset"></select><select id="kernelSizeA" aria-label="Kernel A size"><option>1</option><option>3</option><option>5</option><option>7</option><option>9</option></select><button id="normA">Σ = 1</button></div><div id="matrixA" class="matrix"></div>
 <div id="legacyKernelCombo"><h2 style="margin-top:24px">COMBINATION</h2><div class="lab-tools"><select id="combineMode" aria-label="Combination"><option value="single">A only</option><option value="sequence">B after A</option><option value="sum">A + B</option></select></div><div id="kernelB" hidden><div class="lab-tools"><select id="kernelPresetB" aria-label="Kernel B preset"></select><select id="kernelSizeB" aria-label="Kernel B size"><option>1</option><option>3</option><option>5</option><option>7</option><option>9</option></select><button id="normB">Σ = 1</button></div><div id="matrixB" class="matrix"></div></div></div>
 <div id="labFormula" class="formula"></div><div id="coeffFormula" class="formula"></div><div class="meta" id="matrixSource" hidden><b class="tag" id="matrixId"></b><div>Editing a copy of the reference coefficients. Sweep, absolute value and display normalization are excluded. Save under a new name.</div></div><div id="lab-status" role="status"></div><div id="lab-result"></div></div>
 <div><div class="compare"><div><canvas id="labIn" width="192" height="192"></canvas><label>INPUT</label></div><div><canvas id="labOut" width="192" height="192"></canvas><label>OUTPUT</label></div></div><div class="lab-tools"><select id="labView" aria-label="Response display"><option value="clip">Clipped</option><option value="signed">Signed · zero = gray</option><option value="abs">Absolute</option></select></div><h2>COEFFICIENT STUDY</h2><div id="coeffLabel" class="meta"></div><div id="coeffSweep" class="sweep"></div></div></div>
 <div class="lab-tools"><input id="customName" placeholder="Custom kernel name" maxlength="48"><button id="saveKernel">Add to atlas</button><button id="resetLab">Reset</button></div><div class="meta">Custom specimens are saved in this browser when storage is available. Raw linear correlation; clamp boundary sampling.</div></dialog><dialog id="composition"><div class="dialoghead"><h3>Create / Composition</h3><button id="closeComposition" aria-label="Close">×</button></div>
 <div class="create-tabs"><button aria-current="true" disabled>Composition</button><button id="toKernel">Kernel Editor</button></div>
-<div class="composition-layout"><div class="composition-controls"><h2>OPERATOR SEQUENCE</h2><div id="chain"></div><div id="chainFormula" class="formula"></div><div id="stageFormula" class="formula" hidden></div><div id="chainParams"></div>
+<div class="composition-layout"><div class="composition-controls"><h2>OPERATOR SEQUENCE</h2><div class="meta">Raw keeps intrinsic absolute values. Normalization uses one maximum absolute value across all channels and pixels.</div><div id="chain"></div><div id="chainFormula" class="formula"></div><div id="stageFormula" class="formula" hidden></div><div class="studyNote" id="stageStudy" hidden></div><div id="chainParams"></div>
 <div class="meta">Choose an operator below to append it. Drag stages or use arrows to reorder. Transfer after each operator: raw = unchanged, clip = clamp to [0,1], norm = divide by the shared maximum absolute value (sign preserved). The final transfer determines the saved operator output. Image display is clipped independently. RGB stages use channels where supported; a grayscale stage reduces subsequent input to grayscale.</div>
 <h2 style="margin-top:24px">AVAILABLE OPERATORS</h2><div class="indexMode" id="pickerMode" role="group" aria-label="Browse by"><button>By use</button><button>By math</button></div><div id="pickerCats"></div><div id="pickerGrid"></div>
 <div class="lab-tools"><input id="compositionName" maxlength="48" placeholder="New operator name"><button id="saveComposition">Add to atlas</button><button id="clearComposition">Clear</button></div><div id="compositionStatus" role="status"></div></div>
@@ -326,6 +329,8 @@ html:lang(ja) #composition .chain-link select{width:66px}
 let locale='ja';
 try{if(localStorage.getItem('dk-language')==='en')locale='en'}catch{}
 const labels={
+"Learning reference":"学習用の参考例","These are teaching examples. Names identify filter families or default settings. Coefficients, scaling and borders may differ from other implementations.":"学習用の実装例です。名称は方式や初期設定を示します。係数・倍率・境界処理は他の実装と異なる場合があります。","C is correlation with unit grid spacing. x points right and y down. Raw preserves the operator result, including any absolute value in its formula.":"C は相関です。格子間隔は1、右が x 正方向、下が y 正方向です。raw は式の絶対値処理も含めた演算結果をそのまま渡します。","192² samples · replicated borders unless noted.":"192×192画素。特記がなければ画像端を複製します。","Default settings: ":"初期設定：","H is the sampled carrier with its envelope. K = (H − mean(H)) / ‖H − mean(H)‖₁ on a 9×9 grid.":"H は包絡を掛けた波形です。9×9の格子上で K = (H − mean(H)) / ‖H − mean(H)‖₁ とします。","Raw keeps intrinsic absolute values. Normalization uses one maximum absolute value across all channels and pixels.":"raw でも演算自体に含まれる絶対値処理は残ります。norm は全画素・全チャンネルに共通の最大絶対値で割ります。",
+
  "Edit matrix":"行列を編集",
  "Open a copy of the reference matrix":"基準の係数行列をコピーして編集します",
  "No editable correlation matrix for this operator":"この演算子には編集可能な相関行列がありません",
@@ -348,7 +353,7 @@ const labels={
  "Gray": "モノクロ",
  "Diff": "差分",
  "Abs": "絶対差",
- "RGB: channel-wise where supported; structural filters use luminance.": "RGB対応の演算は各チャンネルで処理します。構造の検出には輝度を使います。",
+ "RGB: channel-wise where supported; some operators use encoded luma.": "RGB対応の演算は各チャンネルで処理します。一部の演算は符号化RGBから求めたルーマを使います。",
  "ABOUT": "使い方",
  "Sweep previews one change per tile. Reset restores your settings. Hover for the base formula and current value. Composition uses the original settings.": "スイープで各演算子の変化を比較できます。リセットで基準値に戻ります。タイルにポインターを重ねると、基準の数式と現在値が表示されます。合成には基準値を使います。",
  "192² samples · clamp boundaries.": "192 × 192 画素。画像の外側には端の画素を複製します。",
@@ -734,7 +739,7 @@ const boxEquation=eqM(gx,fracm(sumM(mr(subm(normM(U),mo('∞')),mo('≤'),R),fu)
 const medEquation=eqM(gx,mr(mi('median'),mo('{'),fu,mo(':'),subm(normM(U),mo('∞')),mo('≤'),R,mo('}')));
 const mathById={
  id:eqM(gx,fx),inv:eqM(gx,minus(one,fx)),
- gray:eqM(mi('Y'),mr(mn(.2126),mi('R'),mo('+'),mn(.7152),mi('G'),mo('+'),mn(.0722),mi('B'))),
+ gray:eqM(mi('Y′'),mr(mn(.2126),mi('R′'),mo('+'),mn(.7152),mi('G′'),mo('+'),mn(.0722),mi('B′'))),
  threshold:eqM(gx,indicator(mr(fx,mo('≥'),T))),
  'gamma_γ':eqM(gx,powm(fx,gammaM)), 'gamma0.5':eqM(gx,powm(fx,gammaM)),
  mean3:boxEquation,mean7:boxEquation,median3:medEquation,median5:medEquation,
@@ -761,7 +766,7 @@ for(const id of dependencies.radius){
 }
 for(const id of ['gabor_0','gabor_45','gabor_90']){
  const k=subm(mi('K'),vm('angle','θ')),u=mi('u′'),v=mi('v′');
- mathById[id]=mr(eqM(G,absM(corr(k))),mo(','),callM(k,U,mi('v')),mo('∝'),callM('exp',fracm(mr(mo('−'),par(sq(u),mo('+'),mn(.5),sq(v))),mn(8))),callM('cos',fracm(mr(two,mi('π'),u),mn(4))));
+ mathById[id]=mr(eqM(G,absM(corr(k))),mo(','),callM(subm(mi('H'),mi('θ')),U,mi('v')),mo('='),callM('exp',fracm(mr(mo('−'),par(sq(u),mo('+'),mn(.5),sq(v))),mn(8))),callM('cos',fracm(mr(two,mi('π'),u),mn(4))));
 }
 
 const coord=(f,x=X,y=Y)=>callM(f,x,y),N1=minus(mi('N'),one),Fxy=coord(F),Gxy=coord(G);
@@ -784,6 +789,7 @@ const e=mi('e'),a=mi('a');
 mathById.dither_fs=mr(eqM(gx,indicator(mr(callM(a,X),mo('≥'),mn(.5)))),mo(','),eqM(e,minus(callM(a,X),gx)),mo(','),callM(a,mr(X,mo('+'),U)),mo('←'),mr(callM(a,mr(X,mo('+'),U)),mo('+'),callM('w',U),e));
 mathById.dither_bayer=eqM(Gxy,indicator(mr(Fxy,mo('>'),fracm(mr(callM('B',mr(Y,mo('mod'),mn(4)),mr(X,mo('mod'),mn(4))),mo('+'),mn(.5)),mn(16)))));
 const mathNotes={
+ ...Object.fromEntries(['gabor_0','gabor_45','gabor_90'].map(id=>[id,'H is the sampled carrier with its envelope. K = (H − mean(H)) / ‖H − mean(H)‖₁ on a 9×9 grid.'])),
  r:'R channel from the original RGB input.',g:'G channel from the original RGB input.',b:'B channel from the original RGB input.',
  emboss:'K = [[−2,−1,0],[−1,1,1],[0,1,2]]. The 0.25 offset and 0.5 gain are part of this operator.',
  canny:'NMS uses four quantized gradient directions. Kx and Ky are Sobel kernels divided by 4. Hysteresis retains weak pixels connected to strong pixels by 8-neighborhood adjacency.',
@@ -1067,7 +1073,7 @@ function makeGrid(){
  lastPainted=null;hideProbe();for(const b of $('#cats').children){const key=b.dataset.category,n=key==='ALL'?ops.length:ops.filter(o=>belongs(o,key)).length;b.innerHTML=key+'<small>'+n+'</small>'}let q=$('#search').value.toLowerCase().trim(),visible=ops.filter(o=>belongs(o,cat)&&(!q||(o.id+' '+o.desc+' '+jaDesc(o)+' '+labels[o.cat]+' '+mathSearch(o)).toLowerCase().includes(q)));$('#count').textContent=`${String(visible.length).padStart(2,'0')} / ${ops.length} SPECIMENS`;let g=$('#grid');g.replaceChildren();for(let op of visible){let b=document.createElement('button');b.className='spec';b.operator=op;b.onmouseenter=b.onfocus=()=>showProbe(b);b.onmouseleave=b.onblur=hideProbe;b.dataset.id=op.id;let c=canvas(),t=document.createElement('span');t.className='tag';t.textContent=op.id;t.dataset.index=String(ops.indexOf(op)+1).padStart(3,'0');b.append(c,t);b.onclick=()=>{hideProbe();openDetail(op)};g.append(b);}if(!visible.length){let e=document.createElement('div');e.className='empty';e.textContent='No matching operators';g.append(e)}markLinked();queueTiles();if($('#detail').open)updateDetailNav()}
 function schedule(){cancelAnimationFrame(paintFrame);clearTimeout(timer);$('#status').textContent='Computing…';timer=setTimeout(recompute,45)}
 function recompute(){if(!source)return;let start=performance.now();outputs.clear();for(let op of ops){try{outputs.set(op.id,calculate(op))}catch(e){console.error(op.id,e)}}makeGrid();$('#status').textContent=`${Math.round(performance.now()-start)} ms`;if($('#detail').open&&selected){if(editing)renderEditor(true);else fillDetail(selected)}if($('#composition').open){buildPicker();updateChainPreviews()}}
-function fillDetail(op){let ch=preview(op);$('#sweepNote').hidden=!sweep;$('#sweepNote').textContent='SWEEP '+sweep+'  /  '+plan(op).label+' · Preview only. Formula and editor show the reference operator.';if(!ch)return;$('#dname').textContent=op.id;updateOpFormula(op);render($('#din'),mode==='rgb'?source.rgb:[source.gray]);render($('#dout'),shown(ch));$('#dlabel').textContent=display==='out'?'OUTPUT':display==='diff'?'SIGNED DISPLAY DIFFERENCE':'ABS DISPLAY DIFFERENCE';$('#desc').textContent=locale==='ja'?labels[op.cat]+' / '+jaDesc(op)+(localOverrides.has(op.id)?' 個別設定：'+Object.entries(localOverrides.get(op.id)).map(([k,v])=>k+'='+fmt(v)).join('、')+'。':'')+(op.view==='peak'?' 最大値による正規化は表示時のみ行います。':'')+' 差分は表示処理後の値で比較します。':op.cat+' / '+op.desc+(localOverrides.has(op.id)?' Local parameters: '+Object.entries(localOverrides.get(op.id)).map(([k,v])=>k+'='+fmt(v)).join(', ')+'.':'')+' '+(op.view==='peak'?'Peak normalization is a display operation. ':'')+'Differences compare clipped/visualized values, not raw signed operator responses.'}
+function fillDetail(op){showStudy($("#detailStudy"),op);let ch=preview(op);$('#sweepNote').hidden=!sweep;$('#sweepNote').textContent='SWEEP '+sweep+'  /  '+plan(op).label+' · Preview only. Formula and editor show the reference operator.';if(!ch)return;$('#dname').textContent=op.id;updateOpFormula(op);render($('#din'),mode==='rgb'?source.rgb:[source.gray]);render($('#dout'),shown(ch));$('#dlabel').textContent=display==='out'?'OUTPUT':display==='diff'?'SIGNED DISPLAY DIFFERENCE':'ABS DISPLAY DIFFERENCE';$('#desc').textContent=locale==='ja'?labels[op.cat]+' / '+(localOverrides.has(op.id)?'初期設定：':'')+jaDesc(op)+(localOverrides.has(op.id)?' 個別設定：'+Object.entries(localOverrides.get(op.id)).map(([k,v])=>k+'='+fmt(v)).join('、')+'。':'')+(op.view==='peak'?' 最大値による正規化は表示時のみ行います。':'')+' 差分は表示処理後の値で比較します。':op.cat+' / '+(localOverrides.has(op.id)?'Default settings: ':'')+op.desc+(localOverrides.has(op.id)?' Local parameters: '+Object.entries(localOverrides.get(op.id)).map(([k,v])=>k+'='+fmt(v)).join(', ')+'.':'')+' '+(op.view==='peak'?'Peak normalization is a display operation. ':'')+'Differences compare clipped/visualized values, not raw signed operator responses.'}
 
 function detailList(){
  return Array.from($('#grid').children,b=>b.operator).filter(Boolean);
@@ -1447,8 +1453,12 @@ function queueLab(full){cancelAnimationFrame(labFrame);labFrame=requestAnimation
 function renderLab(full=true){
  if(!source)return;
  render($('#labIn'),mode==='rgb'?source.rgb:[source.gray]);render($('#labOut'),labShown(kernelChannels(lab)));
- const formula=lab.mode==='single'?'g(x) = Σᵤ {a|A}(u) f(x+u)':lab.mode==='sequence'?'g = C({b|B}, C({a|A}, f)); K = {a|A} ∗ {b|B}':'g = C({a|A} + {b|B}, f)';
- if(full)displayMath($('#labFormula'),eqM(gx,sumM(U,mr(callM(vm('a','K'),U),fu))),'C uses f(x+u), with clamp boundaries.');
+
+ if(full){
+  const A=vm('a','A'),B=vm('b','B');
+  const expr=lab.mode==='sequence'?eqM(G,corr(B,corr(A))):lab.mode==='sum'?eqM(G,corr(mr(A,mo('+'),B))):eqM(gx,sumM(U,mr(callM(vm('a','K'),U),fu)));
+  displayMath($('#labFormula'),expr,'C uses f(x+u), with clamp boundaries.');
+ }
  const k=combineKernels(lab.a,lab.b,lab.mode),n=Math.sqrt(k.length);
  $('#lab-status').textContent=n+' × '+n+' combined kernel · Σ = '+Number(k.reduce((a,b)=>a+b,0).toPrecision(6))+(lab.mode==='sequence'?' · Equivalent in the interior; clamp boundaries may differ.':'');
  const box=$('#lab-result');box.replaceChildren();
@@ -1586,8 +1596,9 @@ function buildChain(){
  const plus=document.createElement('button');plus.textContent='＋';plus.className='chain-arrow';plus.style.padding='12px';plus.onclick=()=>$('#pickerCats').scrollIntoView({block:'nearest'});wrap.append(plus);
  showChainMath($('#chainFormula'),stages);
  const controls=$('#chainParams'),formula=$('#stageFormula');controls.replaceChildren();formula.hidden=stageIndex<0;
+ showStudy($('#stageStudy'),stageIndex<0?null:ops.find(o=>o.id===stages[stageIndex].id));
  if(stageIndex>=0){
-  const stage=stages[stageIndex],op=ops.find(o=>o.id===stage.id);renderOpMath(formula,op,formulas[op.id]||'',op.desc);
+  const stage=stages[stageIndex],op=ops.find(o=>o.id===stage.id);renderOpMath(formula,op,formulas[op.id]||'',locale==='ja'?jaDesc(op):op.desc);
   for(const [key,spec] of Object.entries(paramsFor(op))){
    const div=document.createElement('div'),label=document.createElement('label'),out=document.createElement('output'),input=document.createElement('input');div.className='ctrl';input.type='range';input.id='stage-'+key;input.min=spec.min;input.max=spec.max;input.step=spec.step;input.value=stage.values[key];out.value=fmt(stage.values[key]);label.htmlFor=input.id;label.textContent=spec.label;label.append(out);div.append(label,input);controls.append(div);bindFormulaControl(div,formula,key);
    input.oninput=()=>{stage.values[key]=+input.value;out.value=fmt(stage.values[key]);cancelAnimationFrame(chainFrame);chainFrame=requestAnimationFrame(updateChainPreviews)};
@@ -1642,6 +1653,65 @@ $('#saveComposition').onclick=()=>{
 // This second index describes mathematical operations used by an operator.
 // Membership is intentionally many-to-many and never changes the execution category.
 const families=['ALL','CONV','MORPH','EDGE','TONE','FREQ','GEOM','BLUR','DIFF','COMPASS','LAWS','WAVE','INTERP','NONFLAT','MAXPLUS','CUSTOM'];
+
+// Teaching notes describe the actual conventions of this atlas, not a reference library.
+const studyNotes=new Map();
+function study(ids,en,ja){
+ labels[en]=ja;
+ for(const op of ops){
+  if(op.cat==='CUSTOM'||!(typeof ids==='string'?ids.split(' ').includes(op.id):ids(op)))continue;
+  if(!studyNotes.has(op.id))studyNotes.set(op.id,[]);
+  studyNotes.get(op.id).push(en);
+ }
+}
+function showStudy(el,op){
+ const notes=studyNotes.get(op?.id)||[];
+ el.replaceChildren();el.hidden=!notes.length;
+ for(const text of notes){
+  const row=document.createElement('div');row.textContent=text;el.append(row);
+ }
+}
+study('sobel_x sobel_y prewitt_x prewitt_y scharr_x scharr_y sobel_mag',
+ 'Unit slope along the measured axis gives 2 in the interior. Absolute value or magnitude is part of the operator, even in raw mode.',
+ '測定方向に1画素あたり1増える画像では、内部の応答は2です。絶対値または勾配の大きさを取る処理は raw でも残ります。');
+study('sob5_x sob5_y frei_x frei_y farid_x farid_y',
+ 'Signed derivative in raw mode. Unit slope gives 1 for these Sobel and Frei–Chen masks and about 0.992 for Farid. The atlas displays normalized magnitude.',
+ 'raw では符号付きの微分です。単位傾斜に対する応答は5×5のSobelとFrei–Chenで1、Faridで約0.992です。一覧では絶対値を正規化します。');
+study('central5_x central5_y second5_x second5_y',
+ 'Fourth-order accuracy refers to truncation error for smooth functions. The derivative itself is first or second order.',
+ '「4次精度」は滑らかな関数に対する打切り誤差の次数です。微分の階数は1階または2階です。');
+study('laplacian lap4_raw lap8 lap_iso',
+ 'At unit spacing the leading factors relative to Δ are 1 for lap4_raw and lap_iso and 3 for lap8. The laplacian card returns |Δ₄f|/4.',
+ '格子間隔1で連続ラプラシアンに対応する主要項の倍率は lap4_raw と lap_iso が1、lap8 が3です。laplacian は4近傍の応答を |Δ₄f|/4 に変換します。');
+study('lap_iso','Isotropy concerns the leading error term. Rotation invariance is approximate on a square grid.','等方性は主要な誤差項についての性質です。正方格子で任意の回転に対して完全に不変という意味ではありません。');
+study('biharmonic','Two lap4_raw passes agree in the interior. Repeating border extension can change the edge pixels.','内部では lap4_raw の2回適用と一致します。各段で境界を延長すると端の値が異なる場合があります。');
+study('log dog highpass','The absolute value discards polarity. LoG here uses Gaussian smoothing followed by a discrete Laplacian. DoG is a distinct filter.','絶対値を取るため極性は失われます。ここでのLoGはガウス平滑化後の離散ラプラシアンです。DoGとは別の演算です。');
+study('roberts','Diagonal differences are anchored on a 2×2 cell. A horizontal unit ramp gives √2.','2×2画素の対角差を組み合わせます。水平方向の単位傾斜に対する応答は√2です。');
+study('canny','Teaching variant with four gradient directions, fixed thresholds 0.08 and 0.20 and no border candidates.','勾配方向を4方向に量子化した簡略版です。閾値は0.08と0.20に固定し、最外周は候補から除きます。');
+study('harris','Only the positive part of the corner response is returned. No peak selection or keypoint localization is performed.','コーナー応答の正の部分を返します。極大点の選別や特徴点座標の決定は行いません。');
+study('skeleton','Zhang–Suen thinning retains the outer border. The result need not be the Euclidean medial axis.','Zhang–Suen法による細線化で、最外周を残します。ユークリッド距離に基づく中軸とは一致しない場合があります。');
+study('distance','Distance is measured between pixel centers and divided by image width. A fully foreground image returns 1 by convention.','画素中心間の距離を画像幅で割ります。背景がないときの1は、この図鑑で定めた値です。');
+study('otsu','The histogram uses 256 levels. If no split yields two nonempty classes, the threshold defaults to bin 0.','256階級のヒストグラムを使います。全画素が同じ階級に入り二分できないときは、実装上の閾値を0とします。');
+study('gray r g b','The input is encoded RGB. Gray uses Rec.709 weights without linearization. A color channel lost in an earlier gray stage cannot be recovered.','入力は符号化されたRGBです。モノクロ変換は線形化せずにRec.709の重みを使います。前段で失った色情報は復元できません。');
+study('gamma0.5 gamma_γ log_tone','Designed for samples in [0,1]. A negative raw input may leave the real domain of the power or logarithm.','入力は0〜1を想定しています。raw で負値を渡すと、べき乗や対数が実数で定義できない場合があります。');
+study('mean3 mean7 gauss1 gauss_σ gauss4 median3 median5 unsharp',
+ 'The name indicates the default setting. Gaussian weights are truncated at radius ceil(3σ) and normalized. Median filtering is nonlinear.',
+ '名称中の数値は初期設定です。ガウス重みは半径を3σの切り上げにして正規化します。中央値フィルタは非線形です。');
+study('bilateral','The 5×5 weights depend on the input, so there is no single fixed correlation matrix.','5×5の重みが入力値によって変わるため、固定の行列1枚では表せません。');
+study('dilate erode opening closing top_hat black_hat morph_grad internal_grad external_grad',
+ 'The default element is a flat square of side 2r+1. A morphological gradient is a neighborhood contrast, not a signed spatial derivative.',
+ '構造要素は一辺2r+1の平坦な正方形です。形態学的勾配は近傍の明暗差を表し、方向や符号のある空間微分とは異なります。');
+study('haar_x haar_y','An absolute one-pixel difference. The signed Haar filter bank is listed separately under WAVE.','1画素差分の絶対値です。符号付きHaarフィルタはウェーブレット分類に別途収録しています。');
+study(o=>o.cat==='WAVE','Single-scale undecimated analysis. Scaling, sign and phase follow the displayed coefficients. No synthesis or perfect reconstruction is implied.','間引きを行わない単一スケールの解析例です。倍率・符号・位相は表示係数に従います。合成や完全再構成は検証対象外です。');
+study('starlet_1 starlet_2','Each detail uses the current input. Tap spacing 2 alone does not produce level 2 of a recursive decomposition.','各詳細成分はその時点の入力から計算します。係数間隔を2にしただけでは再帰的な分解の第2レベルにはなりません。');
+study(o=>o.cat==='INTERP','Fixed-resolution fractional sampling. The matrix shows the +0.5 pixel reference phase. Sweep varies the phase, not the image size.','解像度を保った小数画素位置の標本化です。行列は基準位相の+0.5画素を示します。スイープでは位相を動かします。');
+study(o=>o.id.startsWith('bspline_'),'Raw samples are used as spline coefficients. Without prefiltering, integer-phase samples are generally smoothed.','画素値を直接スプライン係数として使います。事前フィルタがないため、整数位置でも通常は平滑化されます。');
+study(o=>o.cat==='LAWS','Laws masks only. Local averaging of magnitude or squared response for texture energy is not included.','Lawsのマスク応答までを示します。テクスチャエネルギーを求める絶対値や二乗の局所平均は含みません。');
+study(o=>o.cat==='COMPASS','A single signed directional response in raw mode. No maximum over orientations is taken.','raw では1方向の符号付き応答を返します。複数方向の最大値を取る処理は含みません。');
+study(o=>o.cat==='MAXPLUS','One finite neighborhood update. Direction names follow the weight grid. Dilation reflects the offset and erosion does not. This is not a full distance transform.','有限近傍での1回の更新です。方位は重み行列上の向きで、膨張では参照位置を反転し、収縮では反転しません。画像全体の距離変換とは異なります。');
+study(o=>o.cat==='NONFLAT','The height and scale of the structuring function are illustrative choices in sample units.','構造関数の高さや傾きは学習用に選んだ例で、画素値と同じ単位です。');
+study(o=>o.id.startsWith('gab_')||o.id.startsWith('gabor_'),'Angles specify the frequency axis, perpendicular to the stripes. gabor uses an anisotropic envelope and absolute response. gab uses a circular envelope and signed raw response.','角度は縞に直交する周波数軸です。gabor は異方的な包絡と絶対応答、gab は円形の包絡と符号付きの raw 応答を使います。');
+
 const mathIndex=new Map();
 function concept(en,ja,ids,note,help){
  const members=new Set(ids.split(' '));
