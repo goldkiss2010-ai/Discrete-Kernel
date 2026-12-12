@@ -95,7 +95,7 @@ footer{color:#777}
 #pickerGrid .spec:hover canvas{outline:1px solid #777;outline-offset:2px}
 #compositionStatus{font-size:11px;color:#aaa;min-height:16px}
 #compositionName{padding:8px;min-width:100px;flex:1;background:#171717;border:1px solid #444}
-#legacyKernelCombo{display:none}
+#legacyKernelCombo,.formula[hidden]{display:none}
 #kernelLab h2{margin-bottom:10px}
 </style></head><body><header><div><h1>Discrete Kernels</h1><div class="sub">IMAGE OPERATOR ATLAS</div></div><div><div id="createMenu"><button id="openCreate">Create</button></div><nav id="cats" aria-label="Filter categories"></nav></div></header><div class="wrap"><aside><section><h2>INPUT</h2><canvas id="inputPreview" width="192" height="192"></canvas><div id="inputName">Architecture · 192 × 192</div><div class="presets" id="presets"></div><label class="upload" id="drop" for="file">＋ Load image <input type="file" id="file" accept="image/*"></label></section><section><h2>PARAMETERS</h2><div class="ctrl"><label for="sigma">σ / Gaussian <output id="sigmaVal">1.5</output></label><input type="range" id="sigma" min="0.5" max="6" step="0.5" value="1.5" style="accent-color:#8fbbe8"></div><div class="ctrl"><label for="radius">r / morphology <output id="radiusVal">2</output></label><input type="range" id="radius" min="1" max="6" step="1" value="2" style="accent-color:#b3a4ed"></div><div class="ctrl"><label for="gamma">γ / power <output id="gammaVal">2.2</output></label><input type="range" id="gamma" min="0.2" max="4" step="0.1" value="2.2" style="accent-color:#e6a8bf"></div><div class="ctrl"><label for="threshold">t / threshold <output id="thresholdVal">0.50</output></label><input type="range" id="threshold" min="0.05" max="0.95" step="0.05" value="0.5" style="accent-color:#96cdb1"></div></section><section><h2>DISPLAY</h2><div class="seg" id="display"><button data-v="out" class="active">Output</button><button data-v="diff">Δ Diff</button><button data-v="abs">|Δ| Abs</button></div><div class="meta" id="displayNote">Output · native response</div><div class="ctrl"><label for="size">Tile size <output id="sizeVal">112</output></label><input type="range" id="size" min="76" max="200" step="4" value="112"></div><div class="seg" id="color"><button data-v="gray" class="active">Gray</button><button data-v="rgb">RGB</button></div><div class="meta">RGB: channel-wise where supported; structural filters use luminance.</div></section><section><h2>ABOUT</h2><div class="meta">Browser-native image operators.<br>192² samples · clamp boundaries.<br>Click a specimen to inspect.<br>All processing stays on this device.</div></section></aside><main class="main"><div class="bar"><span id="count">SPECIMENS</span><input id="search" type="search" placeholder="Search operators…" aria-label="Search operators"><span id="status" role="status"></span></div><div id="grid"></div><footer>DISCRETE KERNELS / EXPERIMENTAL 005</footer></main></div><dialog id="detail"><div class="dialoghead"><h3 id="dname"></h3><button id="close" aria-label="Close">×</button></div><div class="compare"><div><canvas id="din" width="192" height="192"></canvas><label>INPUT</label></div><div><canvas id="dout" width="192" height="192"></canvas><label id="dlabel">OUTPUT</label></div></div><div id="opFormula" class="formula" aria-label="Operator formula"></div><div class="detailtext" id="desc"></div><div id="editor" hidden><div class="editor-title">PARAMETER STUDY</div><div id="editorRows"></div><p id="editor-note">Select a specimen or adjust its value. Changes are local to this operator; other parameters are held constant.</p></div><div class="dialogfoot"><button id="edit">Edit parameters</button><button id="backEdit" hidden>Back / cancel</button><button id="resetEdit" hidden>Use defaults</button><button id="applyEdit" hidden>Apply to specimen</button><button id="save">↓ Export PNG</button></div></dialog><dialog id="kernelLab"><div class="dialoghead"><h3>Create / Kernel Editor</h3><button id="closeLab" aria-label="Close">×</button></div>
 <div class="create-tabs"><button id="toComposition">Composition</button><button aria-current="true" disabled>Kernel Editor</button></div><div class="lab-layout"><div><h2>KERNEL</h2><div class="lab-tools"><select id="kernelPresetA" aria-label="Kernel A preset"></select><select id="kernelSizeA" aria-label="Kernel A size"><option>1</option><option>3</option><option>5</option><option>7</option><option>9</option></select><button id="normA">Σ = 1</button></div><div id="matrixA" class="matrix"></div>
@@ -158,7 +158,7 @@ const commonParams={
  gamma:{label:'γ / power',min:.2,max:4,step:.1,values:[.2,.5,1,1.5,2,2.2,3,4]},
  threshold:{label:'t / threshold',min:.05,max:.95,step:.05,values:[.05,.1,.2,.3,.4,.5,.6,.7,.8,.9,.95]}
 };
-const fixedEditors={};
+const fixedEditors=Object.create(null);
 function fixed(id,params,run){fixedEditors[id]={params,run}}
 function def(key,value,extra={}){return {...commonParams[key],default:value,...extra}}
 function field(label,min,max,step,value,values){return {label,min,max,step,default:value,values}}
@@ -251,6 +251,40 @@ for(const id of ['gabor_0','gabor_45','gabor_90']){
  const k=subm(mi('K'),vm('angle','θ')),u=mi('u′'),v=mi('v′');
  mathById[id]=mr(eqM(G,absM(corr(k))),mo(','),callM(k,U,mi('v')),mo('∝'),callM('exp',fracm(mr(mo('−'),par(sq(u),mo('+'),mn(.5),sq(v))),mn(8))),callM('cos',fracm(mr(two,mi('π'),u),mn(4))));
 }
+
+const coord=(f,x=X,y=Y)=>callM(f,x,y),N1=minus(mi('N'),one),Fxy=coord(F),Gxy=coord(G);
+for(const id of ['r','g','b'])mathById[id]=eqM(gx,callM(subm(F,mi(id.toUpperCase())),X));
+mathById.haar_x=eqM(Gxy,absM(minus(Fxy,coord(F,minus(X,one),Y))));
+mathById.haar_y=eqM(Gxy,absM(minus(Fxy,coord(F,X,minus(Y,one)))));
+mathById.flip_x=eqM(Gxy,coord(F,minus(N1,X),Y));
+mathById.rot90=eqM(Gxy,coord(F,Y,minus(N1,X)));
+mathById.emboss=eqM(G,mr(mn(.5),corr(mi('K')),mo('+'),mn(.25)));
+const W=callM('w',X,U),neighborhood=mr(subm(normM(U),mo('∞')),mo('≤'),two);
+mathById.bilateral=mr(eqM(gx,fracm(sumM(neighborhood,mr(W,fu)),sumM(neighborhood,W))),mo(','),eqM(W,callM('exp',mr(mo('−'),fracm(sq(normM(U)),mn(8)),mo('−'),fracm(sq(par(minus(fu,fx))),mn(.045))))));
+mathById.canny=mr(eqM(mi('h'),corr(subm(mi('G'),mn(1.2)))),mo(','),eqM(mi('m'),rootm(mr(sq(corr(subm(mi('K'),X),mi('h'))),mo('+'),sq(corr(subm(mi('K'),Y),mi('h')))))),mo(','),eqM(G,callM('Hysteresis',callM('NMS',mi('m')),mn(.08),mn(.20))));
+mathById.harris=eqM(G,callM('max',mn(0),mr(callM('det',mi('M')),mo('−'),mn(.04),sq(par(callM('tr',mi('M')))))));
+const q=callM('q',X),qdef=eqM(q,callM('round',mr(mn(255),callM('clip',fx)))),th=mi('t');
+mathById.otsu=mr(qdef,mo(','),eqM(th,mr('<munder>'+mi('argmax')+mi('t')+'</munder>',subm(mi('ω'),mn(0)),subm(mi('ω'),one),sq(par(minus(subm(mi('μ'),mn(0)),subm(mi('μ'),one)))))),mo(','),eqM(gx,indicator(mr(q,mo('>'),th))));
+const H=mi('H'),Cmin=subm(mi('C'),mi('min'));
+mathById.eq_hist=mr(eqM(callM(H,th),sumM(mr(mi('k'),mo('≤'),th),callM('h',mi('k')))),mo(','),eqM(gx,fracm(minus(callM(H,q),Cmin),minus(mi('L'),Cmin))));
+mathById.stretch=eqM(gx,fracm(minus(fx,subm(F,mi('min'))),minus(subm(F,mi('max')),subm(F,mi('min')))));
+const e=mi('e'),a=mi('a');
+mathById.dither_fs=mr(eqM(gx,indicator(mr(callM(a,X),mo('≥'),mn(.5)))),mo(','),eqM(e,minus(callM(a,X),gx)),mo(','),callM(a,mr(X,mo('+'),U)),mo('←'),mr(callM(a,mr(X,mo('+'),U)),mo('+'),callM('w',U),e));
+mathById.dither_bayer=eqM(Gxy,indicator(mr(Fxy,mo('>'),fracm(mr(callM('B',mr(Y,mo('mod'),mn(4)),mr(X,mo('mod'),mn(4))),mo('+'),mn(.5)),mn(16)))));
+const mathNotes={
+ r:'R channel from the original RGB input.',g:'G channel from the original RGB input.',b:'B channel from the original RGB input.',
+ emboss:'K = [[−2,−1,0],[−1,1,1],[0,1,2]]. The 0.25 offset and 0.5 gain are part of this operator.',
+ canny:'NMS uses four quantized gradient directions. Kx and Ky are Sobel kernels divided by 4. Hysteresis retains weak pixels connected to strong pixels by 8-neighborhood adjacency.',
+ harris:'M = Gaussian σ=1.5 of the second-moment matrix of Sobel derivatives divided by 4. Positive response is peak-normalized for display.',
+ otsu:'q is the clipped, quantized input. ω and μ are class weights and means. Empty classes are skipped; first maximizing threshold is retained.',
+ eq_hist:'h is the 256-bin histogram, L is the pixel count, Cmin is the first nonzero cumulative count. Constant quantized images return the input unchanged.',
+ stretch:'Minimum and maximum are over all samples; a constant image is returned unchanged.',
+ dither_fs:'a is the running error-diffused image, initialized with f. Scan left to right, top to bottom. w at (1,0), (−1,1), (0,1), (1,1) is respectively 7,3,5,1 divided by 16; out-of-bounds updates are skipped.',
+ dither_bayer:'B is the 4 × 4 Bayer rank matrix (0–15), indexed by row and column.',
+ bilateral:'5 × 5 neighborhood; spatial denominator 8, intensity denominator 0.045; clamp boundaries.',
+ distance:'If no background pixel exists, returns 1; the response is peak-normalized for display.',
+ gray:'Rec.709 coefficients applied to encoded RGB samples (not linear-light luminance).'
+};
 function displayMath(el,markup,note=''){
  el.replaceChildren();const math=document.createElementNS(MNS,'math');math.setAttribute('display','block');math.innerHTML=markup;el.append(math);
  if(note){const small=document.createElement('small');small.textContent=note;el.append(small)}
@@ -305,7 +339,7 @@ const presets=['architecture','disk','stripes','noise','checker','ramp','impulse
 function setSource(c,name){$('#inputPreview').getContext('2d').drawImage(c,0,0,N,N);source=readCanvas(c);sourceName=name;$('#inputName').textContent=`${name} · ${N} × ${N}`;schedule()}
 function makeGrid(){const all=$('#cats').querySelector('[data-category=ALL]');if(all)all.textContent='ALL '+ops.length;let q=$('#search').value.toLowerCase().trim(),visible=ops.filter(o=>(cat==='ALL'||o.cat===cat)&&(!q||(o.id+' '+o.desc).toLowerCase().includes(q)));$('#count').textContent=`${String(visible.length).padStart(2,'0')} / ${ops.length} SPECIMENS`;let g=$('#grid');g.replaceChildren();for(let op of visible){let b=document.createElement('button');b.className='spec';b.title=op.desc;b.dataset.id=op.id;let c=canvas(),t=document.createElement('span');t.className='tag';t.textContent=op.id;b.append(c,t);b.onclick=()=>openDetail(op);g.append(b);if(outputs.has(op.id))render(c,shown(outputs.get(op.id)))}if(!visible.length){let e=document.createElement('div');e.className='empty';e.textContent='No matching operators';g.append(e)}markLinked()}
 function schedule(){clearTimeout(timer);$('#status').textContent='Computing…';timer=setTimeout(recompute,45)}
-function recompute(){if(!source)return;let start=performance.now();outputs.clear();for(let op of ops){try{outputs.set(op.id,calculate(op))}catch(e){console.error(op.id,e)}}makeGrid();$('#status').textContent=`${Math.round(performance.now()-start)} ms`;if($('#detail').open&&selected){if(editing)renderEditor(true);else fillDetail(selected)}}
+function recompute(){if(!source)return;let start=performance.now();outputs.clear();for(let op of ops){try{outputs.set(op.id,calculate(op))}catch(e){console.error(op.id,e)}}makeGrid();$('#status').textContent=`${Math.round(performance.now()-start)} ms`;if($('#detail').open&&selected){if(editing)renderEditor(true);else fillDetail(selected)}if($('#composition').open){buildPicker();updateChainPreviews()}}
 function fillDetail(op){let ch=outputs.get(op.id);if(!ch)return;$('#dname').textContent=op.id;updateOpFormula(op);render($('#din'),mode==='rgb'?source.rgb:[source.gray]);render($('#dout'),shown(ch));$('#dlabel').textContent=display==='out'?'OUTPUT':display==='diff'?'SIGNED DISPLAY DIFFERENCE':'ABS DISPLAY DIFFERENCE';$('#desc').textContent=op.cat+' / '+op.desc+(localOverrides.has(op.id)?' Local parameters: '+Object.entries(localOverrides.get(op.id)).map(([k,v])=>k+'='+fmt(v)).join(', ')+'.':'')+' '+(op.view==='peak'?'Peak normalization is a display operation. ':'')+'Differences compare clipped/visualized values, not raw signed operator responses.'}
 
 function openDetail(op){
@@ -390,11 +424,11 @@ function kernelForOperator(op){
  const ov=localOverrides.get(op.id)||{};
  if(['mean3','mean7'].includes(op.id)){const r=effective(op,'radius',ov),n=2*r+1;return Array(n*n).fill(1/(n*n))}
  if(['gauss1','gauss_σ','gauss4'].includes(op.id))return gaussianMatrix(effective(op,'sigma',ov));
- return kernelPresets[op.id]?.slice()||null;
+ return Object.hasOwn(kernelPresets,op.id)?kernelPresets[op.id].slice():null;
 }
 function updateOpFormula(op){
  const k=kernelForOperator(op);
- let formula=formulas[op.id],note='';
+ let formula=Object.hasOwn(formulas,op.id)?formulas[op.id]:null,note='';
  if(op.chainConfig){showChainMath($('#opFormula'),op.chainConfig);return}
  if(op.kernelConfig){formula=op.kernelConfig.mode==='sequence'?'g = C(B, C(A, f))':op.kernelConfig.mode==='sum'?'g = C(A+B, f)':'g = C(K, f)';note='C(K,f)(x) = Σᵤ K(u) f(x+u); clamp boundaries.'}
  else if(k&&!formula){formula=op.id==='laplacian'||/^(sobel|prewitt|scharr)_/.test(op.id)?'g(x) = |Σᵤ K(u) f(x+u)|':'g(x) = Σᵤ K(u) f(x+u)';note='K: '+Math.sqrt(k.length)+' × '+Math.sqrt(k.length)+' · coefficients as implemented.'}
@@ -404,9 +438,9 @@ function updateOpFormula(op){
 }
 function renderOpMath(el,op,formula='',note=''){
  if(op.chainConfig){showChainMath(el,op.chainConfig);return}
- if(mathById[op.id]){displayMath(el,mathById[op.id],note);return}
+ if(Object.hasOwn(mathById,op.id)){displayMath(el,mathById[op.id],mathNotes[op.id]||note);return}
  if(op.kernelConfig){const k=op.kernelConfig.mode==='sequence'?corr(mi('B'),corr(mi('A'))):corr(op.kernelConfig.mode==='sum'?mr(mi('A'),mo('+'),mi('B')):mi('K'));displayMath(el,eqM(G,k),note);return}
- if(kernelForOperator(op)){const s=sumM(U,mr(callM('K',U),fu));displayMath(el,eqM(gx,/^(sobel|prewitt|scharr|laplacian)/.test(op.id)?absM(s):s),note);return}
+ if(kernelForOperator(op)){const s=sumM(U,mr(callM('K',U),fu)),k=kernelForOperator(op),n=Math.sqrt(k.length);const matrix=mo(',')+eqM(mi('K'),mr(mo('['),'<mtable>'+Array.from({length:n},(_,y)=>'<mtr>'+k.slice(y*n,(y+1)*n).map(v=>'<mtd>'+mn(Number(v.toPrecision(4)))+'</mtd>').join('')+'</mtr>').join('')+'</mtable>',mo(']')));displayMath(el,mr(eqM(gx,/^(sobel|prewitt|scharr|laplacian)/.test(op.id)?absM(s):s),matrix),note);return}
  // For equations not yet typeset, preserve the documented formula as a centered block.
  if(formula)showFormula(el,formula,note);else showFormula(el,'','Formal equation not yet documented for this operator.');
 }
@@ -453,7 +487,7 @@ function drawCoeffSweep(){
  if(!$('#kernelLab').open||!source)return;
  const side=activeCoeff.side,k=lab[side],n=Math.sqrt(k.length),i=activeCoeff.index;
  if(i>=k.length)return;
- updateCoeffFormula(side,i,!!document.activeElement?.closest('#matrixA,#matrixB'));const grid=$('#coeffSweep');grid.replaceChildren();$('#coeffLabel').textContent=side.toUpperCase()+'['+(Math.floor(i/n)-(n>>1))+','+(i%n-(n>>1))+'] · other coefficients fixed';
+ updateCoeffFormula(side,i,!!document.activeElement?.closest('#matrixA,#matrixB'));const grid=$('#coeffSweep');grid.replaceChildren();$('#coeffLabel').textContent='K'+'['+(Math.floor(i/n)-(n>>1))+','+(i%n-(n>>1))+'] · other coefficients fixed';
  for(const v of [-2,-1,-.5,0,.5,1,2]){const b=document.createElement('button'),c=canvas(),tag=document.createElement('span');b.className='spec';tag.className='tag';tag.textContent='k = '+v;b.append(c,tag);b.onclick=()=>{lab[side][i]=v;syncLabMatrix(side);renderLab(true)};grid.append(b);render(c,labShown(kernelChannels(coeffConfig(v))))}
 }
 function queueLab(full){cancelAnimationFrame(labFrame);labFrame=requestAnimationFrame(()=>renderLab(full))}
